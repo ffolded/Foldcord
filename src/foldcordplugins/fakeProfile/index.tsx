@@ -1,44 +1,50 @@
 /*
- * Vencord, a Discord client mod
- * Copyright (c) 2026 Vendicated and contributors
+ * CloudCord Fake Profile
+ * Copyright (c) 2026 xohus and CloudCord contributors
+ * Based on the Custom Profile / FakeProfile plugin from Sincord, the same code also
+ * ships as customProfile in Endcord (github.com/Endcord/Endcord, since 2026-07-15).
+ * Portions copyright (c) 2026 Sincord contributors and Endcord contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { logger } from "./logger";
+import { profileStorage, ProfileStorageKey } from "./storage";
 import "./style.css";
 import "./editor.css";
 import "./premium.css";
+import decorationCatalog from "./decorations.json";
+import { CustomSocialEditor, openSocialDetail } from "./CustomSocial";
+import { ColorField, DiscordProfileCard, Grid2, ImageField, ProfilePreview, Section, SelectField, Switch, TabId, TabList, TextField } from "./editorUi";
+import { Current, installPresenceHooks, installTagIconSwap, loadCatalog, NameplateEditor, PickerGrid, onCatalogLoaded, ProfileEffectEditor, profileEffectFor, ProfileFrameEditor, refreshPresence, StatusEditor, TagIconEditor, uninstallPresenceHooks, uninstallTagIconSwap } from "./cosmetics";
+import { popNotice, showNotice } from "@api/Notices";
+import { installNativeSocialHooks } from "./lib/nativeSocialHooks";
+import { appearanceOptions, availableServerTags, Catalog, customDiscordMediaURL, nameplateAssetURL, nativeCollectibles, customSocialValidationErrors, nativeSocialProfile, nativeProfileAppearance, normalizeProfileAppearance, ProfileAppearance } from "./lib/profileAppearance";
+import { findByCodeLazy, findByProps, findStoreLazy } from "@webpack";
+import { fetchProfileResponse } from "./lib/profileSyncNetwork";
 
 import { ProfileBadge } from "@api/Badges";
+import { applyBadgeLayout, badgeLayoutKey, defaultBadgeOrder, moveBadgeOrder } from "./lib/BadgeLayout";
 import { addContextMenuPatch, NavContextMenuPatchCallback, removeContextMenuPatch } from "@api/ContextMenu";
 import { addHeaderBarButton, HeaderBarButton, removeHeaderBarButton } from "@api/HeaderBar";
 import { DataStore } from "@api/index";
-import { popNotice, showNotice } from "@api/Notices";
 import { localStorage } from "@utils/localStorage";
-import { ModalContent as _ModalContent, ModalFooter as _ModalFooter, ModalHeader as _ModalHeader, ModalRoot as _ModalRoot, openModal } from "@utils/modal";
-import { findByCodeLazy, findByProps, findStoreLazy } from "@webpack";
-
-import { Current, installPresenceHooks, installTagIconSwap, loadCatalog, nameplateAssetURL, NameplateEditor, onCatalogLoaded, PickerGrid, ProfileEffectEditor, profileEffectFor, ProfileFrameEditor, refreshPresence, StatusEditor, TagIconEditor, uninstallPresenceHooks, uninstallTagIconSwap } from "./cosmetics";
-import { CustomSocialEditor, openSocialDetail } from "./CustomSocial";
-import decorationCatalog from "./decorations.json";
-import { ColorField, DiscordProfileCard, Grid2, ImageField, ProfilePreview, Section, SelectField, Switch, TabId, TabList, TextField } from "./editorUi";
-import { addFakeRequest, fakeGiftFor, hasFakeRequest, isFakeNitroActive, refreshFakeNitro, removeFakeRequest, setProfileNitroSource, startExtras, stopExtras } from "./extras";
-import { applyBadgeLayout, badgeLayoutKey, defaultBadgeOrder, moveBadgeOrder } from "./lib/BadgeLayout";
-import { installNativeSocialHooks } from "./lib/nativeSocialHooks";
-import { appearanceOptions, availableServerTags, Catalog, customDiscordMediaURL, customSocialValidationErrors, nativeCollectibles, nativeProfileAppearance, nativeSocialProfile, normalizeProfileAppearance, ProfileAppearance } from "./lib/profileAppearance";
-import { fetchProfileResponse } from "./lib/profileSyncNetwork";
 import { isRealProfileView, setRealProfileView } from "./lib/realProfileView";
-import { logger } from "./logger";
-import { profileStorage, ProfileStorageKey } from "./storage";
+
+import { addFakeRequest, fakeGiftFor, hasFakeRequest, isFakeNitroActive, refreshFakeNitro, removeFakeRequest, setProfileNitroSource, startExtras, stopExtras } from "./extras";
+import { ModalContent as _ModalContent, ModalFooter as _ModalFooter, ModalHeader as _ModalHeader, ModalRoot as _ModalRoot, openModal } from "@utils/modal";
 
 const ModalRoot = _ModalRoot as any;
 const ModalHeader = _ModalHeader as any;
 const ModalContent = _ModalContent as any;
 const ModalFooter = _ModalFooter as any;
-// CloudCord staff badges are not shown in Lolcord.
+// CloudCord staff badges are not shown in Foldcord.
 const CLOUDCORD_STAFF_ROLES: Record<string, string> = {};
-import { Button } from "@components/Button";
 import definePlugin from "@utils/types";
-import { AuthenticationStore, ChannelActionCreators, FluxDispatcher, IconUtils, Menu, openUserProfileModal, React, RelationshipStore, RestAPI, Select, SnowflakeUtils, UserProfileStore, UserStore } from "@webpack/common";
+import { AuthenticationStore, RelationshipStore, ChannelActionCreators, FluxDispatcher, RestAPI, FriendsStore, IconUtils, Menu, Popout, React, Select, SnowflakeUtils, UserProfileStore, UserStore } from "@webpack/common";
+import { showToast, Toasts } from "./lib/toast";
+import { Button } from "@components/Button";
+import { openUserProfileModal } from "@webpack/common";
+
 import nitroBronze from "file://./nitro/bronze.png?base64";
 import nitroDiamond from "file://./nitro/diamond.png?base64";
 import nitroEmerald from "file://./nitro/emerald.png?base64";
@@ -47,8 +53,6 @@ import nitroOpal from "file://./nitro/opal.png?base64";
 import nitroPlatinum from "file://./nitro/platinum.png?base64";
 import nitroRuby from "file://./nitro/ruby.png?base64";
 import nitroSilver from "file://./nitro/silver.png?base64";
-
-import { showToast, Toasts } from "./lib/toast";
 
 const pngDataUrl = (source: string) => source.startsWith("data:") ? source : `data:image/png;base64,${source}`;
 
@@ -415,6 +419,7 @@ function isLightProfileColor(value: number | undefined): boolean {
 function shortProfileDate(date: Date): string {
     return date.toLocaleDateString("en-GB", { month: "2-digit", day: "2-digit", year: "numeric" });
 }
+
 
 // Discord's own badge IDs, so fake badges are handled exactly like real ones
 // (native tooltips, ordering and click actions). Gifting has no native ID.
@@ -949,7 +954,7 @@ function onPendingProfileChange(action: any) {
     setTimeout(() => {
         try { FluxDispatcher.dispatch({ type: "USER_PROFILE_SETTINGS_SET_PENDING_CHANGES", pendingAvatar: undefined, pendingBanner: undefined }); } catch (e) { logger.warn("Clearing pending avatar/banner failed", e); }
     }, 0);
-    try { showToast(isImageUri(banner) && isImageUri(avatar) ? "Saved as your Lolcord picture and banner." : isImageUri(banner) ? "Saved as your Lolcord banner." : "Saved as your Lolcord profile picture.", Toasts.Type.SUCCESS); } catch (e) { logger.warn("Showing save toast failed", e); }
+    try { showToast(isImageUri(banner) && isImageUri(avatar) ? "Saved as your CloudCord picture and banner." : isImageUri(banner) ? "Saved as your CloudCord banner." : "Saved as your CloudCord profile picture.", Toasts.Type.SUCCESS); } catch (e) { logger.warn("Showing save toast failed", e); }
 }
 
 function queueSharedPublish() {
@@ -1457,7 +1462,7 @@ async function loadData() {
 function realProfileMenuItem(userId: string) {
     const viewingReal = isRealProfileView(userId);
     if (!viewingReal && (!sharedProfiles.has(userId) || storedData.hideOtherProfiles)) return null;
-    return <Menu.MenuItem id="cloudcord-profile-view" label={viewingReal ? "Return to shared profile preview" : "Show real profile"} action={() => {
+    return <Menu.MenuItem id="cloudcord-profile-view" label={viewingReal ? "Return to CloudCord profile" : "Show real profile"} action={() => {
         setRealProfileView(userId, !viewingReal);
         invalidateOwnUser();
         try { UserProfileStore.emitChange?.(); } catch (e) { logger.warn("Refreshing UserProfileStore failed", e); }
@@ -1512,7 +1517,7 @@ function copyProfileItems(user: any) {
     }
     const hasCloudProfile = hasCloudCordProfile(user.id);
     const sources: [CopySource, string][] = hasCloudProfile
-        ? [["discord", "Copy Discord profile"], ["cloudcord", "Copy shared profile"]]
+        ? [["discord", "Copy Discord profile"], ["cloudcord", "Copy CloudCord profile"]]
         : [["discord", "Copy this profile"]];
     return sources.map(([source, label]) => (
         <Menu.MenuItem key={source} id={`copy-user-profile-${source}`} label={label}
@@ -1704,6 +1709,7 @@ function BadgePicker({ selected, onChange, nitroType, onNitroType, giftLevel, on
     </div>;
 }
 
+
 function badgeLayoutRows(data: CustomProfileData, userId: string): ProfileBadge[] {
     let native: ProfileBadge[] = [];
     try {
@@ -1732,7 +1738,7 @@ function badgeLayoutRows(data: CustomProfileData, userId: string): ProfileBadge[
     for (const badge of special) if (data.customBadgeIds?.includes(badge.id)) rows.push({ id: badge.id, description: badge.label, iconSrc: badge.icon });
     rows.push(...uploadedUserBadges(userId));
     const role = CLOUDCORD_STAFF_ROLES[userId];
-    if (role) rows.unshift({ id: `cloudcord-official-${role.toLowerCase()}`, description: `Lolcord ${role}` });
+    if (role) rows.unshift({ id: `cloudcord-official-${role.toLowerCase()}`, description: `CloudCord ${role}` });
     const unique = new Map<string, ProfileBadge>();
     for (const badge of rows) { const key = badgeLayoutKey(badge); if (key && !unique.has(key)) unique.set(key, { ...badge, id: key }); }
     for (const id of data.hiddenBadgeIds || []) if (!unique.has(id)) unique.set(id, { id, description: id });
@@ -1846,7 +1852,6 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
     }
 
     async function reset() {
-        if (saving) return;
         if (!myId || activeUserId() !== myId) {
             setSaveError("Your Discord account changed. Close and reopen the profile editor before resetting.");
             return;
@@ -1868,7 +1873,7 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
     const panels: Record<TabId, React.ReactNode> = {
         profile: <>
             <CopyProfileSection onCopy={copied => setData(previous => ({ ...previous, ...copied }))} />
-            <Section title="Pictures" description="Shown in this client and to compatible clients when you choose to share your profile.">
+            <Section title="Pictures" description="Shown on your profile, in chat and in member lists for CloudCord users.">
                 <ImageField key={`avatar-${selectedAccountId}`} label="Profile picture" value={data.avatar ?? ""} hint="PNG, JPG, WebP or an animated GIF (up to 8 MB)." onChange={value => set("avatar", value)} />
                 <Switch label="Simulate Nitro" description="Unlocks profile colors. Your banner works with or without it." checked={data.nitro ?? false} onChange={value => set("nitro", value)} />
                 <ImageField key={`banner-${selectedAccountId}`} label="Banner" shape="banner" value={data.banner ?? ""} hint="Animated GIF banners work too." onChange={value => set("banner", value)} />
@@ -1921,7 +1926,7 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
                     </Grid2>
                 </> : <p className="cpx-hint">Discord's name styles aren't available in this Discord version.</p>)}
             </Section>
-            <Section title="Server tag" description="The small tag next to your name in compatible clients. It does not change your Discord account.">
+            <Section title="Server tag" description="The small tag next to your name. Only changes what CloudCord users see.">
                 <Switch label="Custom server tag" checked={data.serverTag != null} onChange={value => set("serverTag", value ? tag : null)} />
                 {data.serverTag != null && <>
                     {knownTags.length > 0 && <SelectField label="Start from a tag you've seen" value=""
@@ -1952,9 +1957,9 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
         status: <Section title="Status & activity"><StatusEditor data={data} set={set as any} /></Section>,
         badges: <>
             <Section title="Badges" description="Pick the badges shown on your profile.">
-                <Switch label="Hide shared preview badges in local-only mode" description="When you save on this device only, hide badges added by shared profile previews." checked={data.hideBadgesWhenSyncOff === true} onChange={value => set("hideBadgesWhenSyncOff", value)} />
+                <Switch label="Hide CloudCord badges while sync is off" description="When you save on this device only, show no CloudCord badges on your profile." checked={data.hideBadgesWhenSyncOff === true} onChange={value => set("hideBadgesWhenSyncOff", value)} />
                 <Switch label="Use Discord's Edit Profile for picture and banner" description="While your custom profile is on, a picture or banner you pick in Discord's own Edit Profile is saved here instead, GIFs included." checked={data.nativeEditorImages !== false} onChange={value => set("nativeEditorImages", value)} />
-                <Switch label="Hide other shared profile previews" description="Show everyone with their real Discord profile. You can still open one person's real profile from the three-dot menu on their profile." checked={data.hideOtherProfiles === true} onChange={value => set("hideOtherProfiles", value)} />
+                <Switch label="Hide other CloudCord profiles" description="Show everyone with their real Discord profile. You can still open one person's real profile from the three-dot menu on their profile." checked={data.hideOtherProfiles === true} onChange={value => set("hideOtherProfiles", value)} />
                 <BadgePicker selected={data.badgeFlags ?? 0} onChange={v => set("badgeFlags", v)} nitroType={nitroLevel} onNitroType={v => { set("nitroLevel", v); set("nitro", v >= 0); }} giftLevel={giftLevel} onGiftLevel={v => set("giftLevel", v)} boostLevel={boostLevel} onBoostLevel={v => set("boostMonths", v)} customIds={customIds} onCustomIds={v => set("customBadgeIds", v)} oldName={oldName} onOldName={v => set("oldName", v)} replaceRealBadges={data.replaceRealBadges === true} onReplaceRealBadges={v => set("replaceRealBadges", v)} activityAmounts={data.activityAmounts ?? {}} onActivityAmounts={v => set("activityAmounts", v)} />
             </Section>
             <Section title="Badge order" description="Hide badges or change their order.">
@@ -1967,7 +1972,7 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
             decorationFor={asset => (decorations.find(item => item.id === asset) || ALL_DECORATIONS.find(item => item.id === asset) || liveDecorations.find(item => item.id === asset))?.url}
             effectFor={skuId => catalogData?.effects.find(item => item.skuId === skuId)?.title} frameFor={skuId => catalogData?.frames.find(item => item.skuId === skuId)?.label} />,
         connections: <>
-            <Section title="Connections" description="Accounts shown on your profile. These are previews, not verified connections. Resolving an account may fetch its shared profile from getcloudcord.com.">
+            <Section title="Connections" description="Accounts shown on your profile. These are previews, not verified connections.">
                 <CustomSocialEditor data={data} onChange={value => setData(current => ({ ...current, ...value }))} resolveUser={async userId => {
                     let shared = sharedProfiles.get(userId);
                     if (!shared && !isMe(userId)) {
@@ -1983,7 +1988,7 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
                     return { username: shared?.username || user?.username || "", displayName: shared?.globalName || user?.globalName || "", avatar: shared?.avatar || (user ? IconUtils.getUserAvatarURL(user) : ""), banner: shared?.banner || customDiscordMediaURL("banners", userId, profile?.banner ?? (user as any)?.banner), bio: shared?.bio || profile?.bio || "", badges: user ? badgeLayoutRows(shared || {}, userId).map(badge => ({ name: badge.description || badge.key || "Badge", icon: badge.iconSrc || "" })) : [] };
                 }} />
             </Section>
-            <Section title="Custom images & badges" description="Upload cosmetic badges, profile pictures and banners to getcloudcord.com for compatible profile previews.">
+            <Section title="Custom images & badges" description="Upload your own badge, profile picture or banner on the CloudCord website.">
                 <div className="cpx-inline"><button type="button" className="cpx-btn" onClick={() => window.open("https://getcloudcord.com/upload", "_blank", "noopener,noreferrer")}>Open upload page</button></div>
             </Section>
         </>
@@ -1994,8 +1999,8 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
             <div className="cpx-header-title">
                 <span className="cpx-header-badge"><EditIcon size={18} /></span>
                 <span className="cpx-header-text">
-                    <span>Lolcord Profile Studio</span>
-                    <span className="cpx-header-sub">Cosmetic preview · local by default</span>
+                    <span>Custom Profile</span>
+                    <span className="cpx-header-sub">by CloudCord · synced with getcloudcord.com</span>
                 </span>
             </div>
             {accounts.length > 1 && <div className="cpx-account">
@@ -2008,41 +2013,31 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
                     renderOptionValue={(selected: any[]) => { const option = selected[0]; if (!option) return <span>Select account</span>; return <div className="cpx-account-option"><img src={IconUtils.getUserAvatarURL(accounts.find((a: any) => a.id === option.value), false, 20)} alt="" />{option.label}</div>; }}
                 />
             </div>}
-            <button type="button" className="cpx-close" aria-label="Close" title="Close" onClick={rootProps.onClose} disabled={saving}><CloseIcon /></button>
+            <button type="button" className="cpx-close" aria-label="Close" title="Close" onClick={rootProps.onClose}><CloseIcon /></button>
         </ModalHeader>
 
         <ModalContent className="cpx-content" scrollerClassName="cpx-scroller">
             <div className="cpx-layout">
                 <TabList value={tab} onChange={setTab} />
                 <div className="cpx-panel" id="cpx-panel" role="tabpanel" aria-labelledby={`cpx-tab-${tab}`} key={tab}>{panels[tab]}</div>
-                <ProfilePreview
-                    data={data}
-                    fallbackName={selectedUser?.globalName || selectedUser?.username || "You"}
-                    fallbackUsername={selectedUser?.username || "username"}
-                    fallbackAvatar={fallbackAvatar}
-                    decorationUrl={currentDecoration?.url}
-                    nameplateUrl={data.nameplate?.asset ? nameplateAssetURL(data.nameplate.asset) : undefined}
-                    effectName={catalogData?.effects.find(item => item.skuId === data.profileEffect?.skuId)?.title}
-                    frameName={catalogData?.frames.find(item => item.skuId === data.profileFrame?.skuId)?.label}
-                />
             </div>
         </ModalContent>
 
-        <div className="cpx-notice" role="note">
-            <strong>Cosmetic preview only.</strong> These edits change how profiles appear in compatible clients; they do not update your Discord account or grant real Nitro, subscriptions, or official badges. <strong>Save on this device</strong> stays local. <strong>Save everywhere</strong> uploads your Discord user ID, profile customization, and images to getcloudcord.com so compatible clients can load the shared profile. If you save for a different signed-in account, the profile stays on this device until you switch to that account.
+        <div className="cpx-notice">
+            Fake Profile © 2026 xohus (CloudCord). The CloudCord profile sync service, name and branding may only be used with permission from xohus.
         </div>
 
         <ModalFooter className="cpx-footer">
             {saveError && <div className="cpx-footer-error" role="alert">{saveError}</div>}
             <div className="cpx-footer-left">
                 {confirmReset
-                    ? <><span className="cpx-hint">Reset this device? Your shared profile stays unchanged.</span><button type="button" className="cpx-btn cpx-btn-danger" onClick={reset} disabled={saving}>Yes, reset</button><button type="button" className="cpx-btn cpx-btn-ghost" onClick={() => setConfirmReset(false)} disabled={saving}>Keep</button></>
-                    : <button type="button" className="cpx-btn cpx-btn-ghost cpx-btn-danger-text" onClick={() => setConfirmReset(true)} disabled={saving}><TrashIcon /><span>Reset</span></button>}
+                    ? <><span className="cpx-hint">Reset this device? Your shared profile stays unchanged.</span><button type="button" className="cpx-btn cpx-btn-danger" onClick={reset}>Yes, reset</button><button type="button" className="cpx-btn cpx-btn-ghost" onClick={() => setConfirmReset(false)}>Keep</button></>
+                    : <button type="button" className="cpx-btn cpx-btn-ghost cpx-btn-danger-text" onClick={() => setConfirmReset(true)}><TrashIcon /><span>Reset</span></button>}
             </div>
             <div className="cpx-footer-right">
-                <button type="button" className="cpx-btn cpx-btn-ghost" onClick={rootProps.onClose} disabled={saving}>Cancel</button>
-                <button type="button" className="cpx-btn" onClick={() => void save(false)} disabled={saving} title="Stores this profile on this device only. Nothing is uploaded.">Save on this device</button>
-                <button type="button" className="cpx-btn cpx-btn-primary" title={selectedAccountId !== myId ? "Saves for the selected account on this device; cloud sharing starts when you switch to it." : "Uploads your Discord user ID, profile customization, and images to getcloudcord.com for compatible clients to load."} onClick={() => void save(true)} disabled={saving}><SaveIcon /><span>{saving ? "Saving…" : selectedAccountId !== myId ? "Save for this account" : "Save everywhere"}</span></button>
+                <button type="button" className="cpx-btn cpx-btn-ghost" onClick={rootProps.onClose}>Cancel</button>
+                <button type="button" className="cpx-btn" onClick={() => void save(false)} disabled={saving} title="Only this device; nothing is uploaded">Save on this device</button>
+                <button type="button" className="cpx-btn cpx-btn-primary" onClick={() => void save(true)} disabled={saving}><SaveIcon /><span>{saving ? "Syncing…" : "Save everywhere"}</span></button>
             </div>
         </ModalFooter>
     </ModalRoot>);
@@ -2052,7 +2047,7 @@ const openProfileEditor = () => openModal(props => <CustomProfileModal rootProps
 const HeaderEditIcon = () => <EditIcon size={18} />;
 
 function CustomProfileButton() {
-    return <HeaderBarButton tooltip="Profile Studio" icon={HeaderEditIcon} onClick={openProfileEditor} />;
+    return <HeaderBarButton tooltip="Custom Profile" icon={HeaderEditIcon} onClick={openProfileEditor} />;
 }
 
 const splitOnce = (text: string, separator: string): [string, string | undefined] => {
@@ -2099,7 +2094,6 @@ function signedInAccounts(): any[] {
 
 export default definePlugin({
     name: "ProfileSpoofer",
-    displayName: "Lolcord Profile Studio",
     enabledByDefault: true,
     description: "Updating / experimental — visually customize your profile. Some options may currently contain errors.",
     authors: [{ name: "xohus (CloudCord)", id: 0n }],
@@ -2227,6 +2221,7 @@ export default definePlugin({
         requestSharedProfile(userId, true);
         return viewedSharedProfile(userId, true);
     },
+
 
     filterNativeBadges(userId: string, badges: ProfileBadge[]) {
         const data = this.getBadgeLayout(userId);
@@ -2515,7 +2510,7 @@ export default definePlugin({
         if (this._origGetAvatarDecorationURL && IconUtils) { (IconUtils as any).getAvatarDecorationURL = this._origGetAvatarDecorationURL; this._origGetAvatarDecorationURL = null; }
     },
 
-    settingsAboutComponent() { return <Button onClick={() => openModal(props => <CustomProfileModal rootProps={props} />)}>Open Profile Studio</Button>; },
+    settingsAboutComponent() { return <Button onClick={() => openModal(props => <CustomProfileModal rootProps={props} />)}>Open Profile Editor</Button>; },
 });
 
 // Every badge CloudCord shows for a user (fake Discord badges plus uploaded ones),
@@ -2729,7 +2724,7 @@ function rewriteBadgeDirectory(action: any) {
     if (!profileRuntimeActive) return false;
     const type = action?.type;
     if (type !== "BADGE_DIRECTORY_FETCH_SUCCESS" && type !== "BADGE_FETCH_SUCCESS" && type !== "BADGE_SUMMARY_FETCH_SUCCESS") return false;
-    const { userId } = action;
+    const userId = action.userId;
     try { learnBadgeInfo(Array.isArray(action.badges) ? action.badges : action.badge ? [action.badge] : []); } catch (e) { logger.warn("Learning badge info failed", e); }
     const data = userId ? profileDataFor(userId) : undefined;
     if (!data) return false;
@@ -2827,7 +2822,7 @@ const ACTIVITY_BADGES: { key: ActivityBadgeKey; badgeId: number; title: string; 
 // picked tier to Discord's by name (CloudCord's Account Age list orders Bud/Sapling differently).
 // Discord's badge-icons hash for each tier (from real owners). Mobile only loads badge
 // art from these; the few tiers nobody nearby owned fall back to CloudCord's image.
-const ACTIVITY_ICON_HASHES: Record<string, (string | null)[]> = { account_age: ["b5716cca77a6e24b20eabe4d008479a9", "d7648c523cf6322e650b4f7ea718b8a3", "73d2776a9c6d93a7e041e6fd90da86f6", "bce1cb27ae581e866dc86f9f16e4046e", "c2ff7d8d6285305f969be81c3c92dd78", "813d80b654901205a69da56b5e5ff2e4", "e9cdafeb9234bd7262e733e6072d1739", "2f766b95be1f0bfcc69404ab898cf71a", "7c078b2e82d6010fe46268ff204927de", "c478f85138cb30158637442110ab33b7"], streaming: ["30670da18925260946379b7fe10def26", "046ddc05551d3b91d269460956d81188", "dac8be3f227ad66655e402814c366f64", "852c0e2f5d2d73e75b1eabb286417acf", "f5e5b1a2820da1981084e4b719be72e7", "0b06966b175dc72c9b5eaea61003d530", "3ba1b4e528fdebfe49cd7021550e9826", "063ec3175b47664507d30feaf83dfa99", null, null], game_time: ["3efa50b9d9eff04c04a0bdd6e78b8dc0", "7f60a090de6cfe230bbc32c482fbaf2c", "054c89b927c8c8907ab652fb458fb97f", "452bbe19d924544ab70cfd8f3cc0e446", "269355d438e62bd1f45e127b34459caf", "feb9939317a21090e6dcdf410e3c3000", "db259eb9f31a389ff0aff009b704babb", "208e1bb66e311286cae364bc6f19277a", "be98f2d9a07ba288bf271b0757fbce6a", "7c57adf7939dd1132e02cb273ac07b96"], game_variety: ["f2e95dea497883ba979fbb7262df4fb1", "5df9e6c933a4255e2edd6030719da8c6", "1043a575492403efe4ec42efa451050c", "5816a47693a62f0529e53ed2fbc7f41c", "ce9ae4ae128db559173a0a29c49becd2", "b27e9974811d0c4e420724fc0e54b4b2", "68af20428336f8c018bab39206644d60", null, "33e5593de1a98a7b12aba93174357031", null] };
+const ACTIVITY_ICON_HASHES: Record<string, (string | null)[]> = {account_age: ["b5716cca77a6e24b20eabe4d008479a9", "d7648c523cf6322e650b4f7ea718b8a3", "73d2776a9c6d93a7e041e6fd90da86f6", "bce1cb27ae581e866dc86f9f16e4046e", "c2ff7d8d6285305f969be81c3c92dd78", "813d80b654901205a69da56b5e5ff2e4", "e9cdafeb9234bd7262e733e6072d1739", "2f766b95be1f0bfcc69404ab898cf71a", "7c078b2e82d6010fe46268ff204927de", "c478f85138cb30158637442110ab33b7"], streaming: ["30670da18925260946379b7fe10def26", "046ddc05551d3b91d269460956d81188", "dac8be3f227ad66655e402814c366f64", "852c0e2f5d2d73e75b1eabb286417acf", "f5e5b1a2820da1981084e4b719be72e7", "0b06966b175dc72c9b5eaea61003d530", "3ba1b4e528fdebfe49cd7021550e9826", "063ec3175b47664507d30feaf83dfa99", null, null], game_time: ["3efa50b9d9eff04c04a0bdd6e78b8dc0", "7f60a090de6cfe230bbc32c482fbaf2c", "054c89b927c8c8907ab652fb458fb97f", "452bbe19d924544ab70cfd8f3cc0e446", "269355d438e62bd1f45e127b34459caf", "feb9939317a21090e6dcdf410e3c3000", "db259eb9f31a389ff0aff009b704babb", "208e1bb66e311286cae364bc6f19277a", "be98f2d9a07ba288bf271b0757fbce6a", "7c57adf7939dd1132e02cb273ac07b96"], game_variety: ["f2e95dea497883ba979fbb7262df4fb1", "5df9e6c933a4255e2edd6030719da8c6", "1043a575492403efe4ec42efa451050c", "5816a47693a62f0529e53ed2fbc7f41c", "ce9ae4ae128db559173a0a29c49becd2", "b27e9974811d0c4e420724fc0e54b4b2", "68af20428336f8c018bab39206644d60", null, "33e5593de1a98a7b12aba93174357031", null]};
 function activityTier(data: CustomProfileData, key: ActivityBadgeKey): number {
     const group = EXPERIMENTAL_BADGE_GROUPS.find(item => item.id === key);
     const picked = group?.tiers.find(tier => data.customBadgeIds?.includes(tier.id));
@@ -2855,6 +2850,7 @@ function activityDirectoryEntry(entry: any, data: CustomProfileData) {
     const since = badge.key === "account_age" ? monthsAgo(amount * 12) : monthsAgo(1);
     return { ...tieredEntry(entry, tier, since, [], badge.label(amount)), progress: [] };
 }
+
 
 // ---- Other profiles: edits to other people's profiles, only on this device ----
 let localProfiles: Record<string, CustomProfileData> = (() => {
@@ -2970,6 +2966,7 @@ function OtherProfilesPanel() {
     </>;
 }
 
+
 // ---- Saved profiles: named copies of your custom profile you can switch between ----
 type ShareVisibility = "public" | "unlisted" | "private";
 interface ProfileShare { id: string; token: string; visibility: ShareVisibility; }
@@ -3046,7 +3043,7 @@ function SavedProfilesPanel({ current, onLoad, fallbackName, fallbackUsername, f
         {!items.length && <span className="cpx-hint">No saved profiles yet. Set up your profile, then save it here to come back to it later.</span>}
         <div className="cpx-saved-grid">
             {items.map(item => {
-                const { data } = item;
+                const data = item.data;
                 const active = JSON.stringify(data) === currentJson;
                 const badges = (() => { try { return badgeLayoutRows(data, UserStore.getCurrentUser()?.id ?? "").filter(badge => badge.iconSrc).map(badge => ({ id: String(badge.id), icon: String(badge.iconSrc), label: String(badge.description || "") })); } catch { return []; } })();
                 const rename = () => { commit(items.map(other => other.id === item.id ? { ...other, name: renameText.trim() || other.name } : other)); setRenaming(null); };
@@ -3076,6 +3073,7 @@ function SavedProfilesPanel({ current, onLoad, fallbackName, fallbackUsername, f
         </div>
     </>;
 }
+
 
 // ---- Copy someone's profile: everything Discord shows, plus their CloudCord look ----
 const NITRO_TIER_MONTHS = [0, 1, 3, 6, 12, 24, 36, 60, 72];
@@ -3117,7 +3115,7 @@ function hasCloudCordProfile(userId: string) { return sharedProfiles.has(userId)
 async function buildCopiedProfile(userId: string, source: "discord" | "cloudcord" = "discord"): Promise<CustomProfileData> {
     if (source === "cloudcord") {
         const shared = sharedProfiles.get(userId);
-        if (!shared) throw new Error("This person doesn't have a shared profile.");
+        if (!shared) throw new Error("This person doesn't have a CloudCord profile.");
         return { ...JSON.parse(JSON.stringify(shared)), copiedUserId: userId };
     }
     // Ask Discord for their real profile. The API answer has no CloudCord look drawn over it.
@@ -3191,12 +3189,13 @@ function CopyProfileSection({ onCopy }: { onCopy: (data: CustomProfileData) => v
         <div className="cpx-inline">
             <input className="cpx-input" value={query} placeholder="User ID, @username or profile link" onChange={event => { setQuery(event.currentTarget.value); setError(""); }} onKeyDown={event => { if (event.key === "Enter") void copy(); }} />
             <button type="button" className="cpx-btn" disabled={!query.trim() || busy} onClick={() => void copy("discord")}>{busy ? "Copying…" : both ? "Copy Discord profile" : "Copy profile"}</button>
-            {both && <button type="button" className="cpx-btn cpx-btn-primary" disabled={busy} onClick={() => void copy("cloudcord")}>Copy shared profile</button>}
+            {both && <button type="button" className="cpx-btn cpx-btn-primary" disabled={busy} onClick={() => void copy("cloudcord")}>Copy CloudCord profile</button>}
         </div>
         {error && <span className="cpx-hint cpx-error" role="alert">{error}</span>}
-        {both && <span className="cpx-hint">This person has a shared profile. Copy their real Discord profile or their cosmetic profile preview.</span>}
+        {both && <span className="cpx-hint">This person uses CloudCord. Copy their real Discord profile, or the custom profile they show with CloudCord.</span>}
     </Section>;
 }
+
 
 // ---- Tag next to your name in chat, only on this device (never synced) ----
 // Discord's tag types: 0 App, 1 Server, 2 System, 3 Official, 7 AI.
@@ -3214,6 +3213,7 @@ function LocalTagSection() {
         }} />
     </Section>;
 }
+
 
 function ShareControls({ item, onChange }: { item: SavedProfile; onChange: (share: ProfileShare | undefined) => void; }) {
     const [open, setOpen] = React.useState(false);
@@ -3369,7 +3369,7 @@ function TemplatesPanel({ current, onApply }: { current: CustomProfileData; onAp
                 <button type="button" className="cpx-btn" onClick={stopPreview}>Stop preview</button>
             </div>
         </Section>}
-        <Section title="Profile templates" description="Looks made by the Lolcord community. Preview one on your profile, use it, or save it for later. Also at getcloudcord.com/templates.">
+        <Section title="Profile templates" description="Looks made by the CloudCord community. Preview one on your profile, use it, or save it for later. Also at getcloudcord.com/templates.">
             <div className="cpx-inline">
                 <input className="cpx-input" value={query} maxLength={60} placeholder="Search templates" onChange={event => setQuery(event.currentTarget.value)} />
                 <button type="button" className={`cpx-btn ${sort === "popular" ? "cpx-btn-primary" : "cpx-btn-ghost"}`} onClick={() => setSort("popular")}>Popular</button>
