@@ -410,7 +410,7 @@ export function ThemesPage() {
                                             <div className={cl("store-desc")}>{t.description}</div>
                                             <div className={cl("store-foot")}>
                                                 <span className={cl("store-stats")}>{t.downloads.toLocaleString()} downloads · {t.likes} likes</span>
-                                                {source && <a className={cl("source")} href={source} target="_blank" rel="noopener noreferrer">Source</a>}
+                                                {source && <a className={cl("source")} href={source} target="_blank" rel="noopener noreferrer" aria-label={`Open the source for ${t.name} in a new tab`}>Source</a>}
                                                 <button
                                                     className={cl("install", { installed: have })}
                                                     disabled={busy === t.file_name}
