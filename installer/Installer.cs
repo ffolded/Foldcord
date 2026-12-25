@@ -1,5 +1,5 @@
 /*
- * Foldcord Installer
+ * Lolcord Installer
  * Copyright (c) 2026 xohus and CloudCord
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
@@ -69,7 +69,7 @@ namespace Foldcord.Installer
         static readonly string DataDir = IOPath.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Foldcord");
 
-        // Foldcord ships as one asar so its built-in updater can replace it from GitHub Releases.
+        // Lolcord ships as one asar so its built-in updater can replace it from GitHub Releases.
         public static readonly string AsarPath = IOPath.Combine(DataDir, "foldcord.asar");
 
         public static List<DiscordBuild> FindBuilds()
@@ -130,7 +130,7 @@ namespace Foldcord.Installer
 
             Directory.CreateDirectory(app);
             var asarPath = AsarPath.Replace('\\', '/');
-            // If Foldcord can't load, start plain Discord instead of showing a crash dialog.
+            // If Lolcord can't load, start plain Discord instead of showing a crash dialog.
             File.WriteAllText(IOPath.Combine(app, "index.js"),
                 "// Lolcord\n" +
                 "try {\n" +
