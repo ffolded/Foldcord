@@ -457,7 +457,7 @@ export function ThemesPage() {
                                 footer={(r.version || r.remove) && (
                                     <div className={cl("card-foot")}>
                                         <span className={cl("version")}>{r.version ? "v" + r.version : ""}</span>
-                                        {r.remove && <button type="button" className={cl("remove")} disabled={busy !== null} onClick={r.remove}>{busy === r.key ? "Removing…" : "Remove"}</button>}
+                                        {r.remove && <button type="button" className={cl("remove")} aria-label={`Remove ${r.name}`} disabled={busy !== null} onClick={r.remove}>{busy === r.key ? "Removing…" : "Remove"}</button>}
                                     </div>
                                 )}
                             />
@@ -492,6 +492,7 @@ export function ThemesPage() {
                                                 <button
                                                     type="button"
                                                     className={cl("install", { installed: have })}
+                                                    aria-label={have ? `Remove ${t.name}` : `Install ${t.name}`}
                                                     disabled={busy !== null}
                                                     onClick={() => have ? uninstall(t.file_name) : install(t)}
                                                 >
