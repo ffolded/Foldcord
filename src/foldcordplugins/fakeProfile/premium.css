@@ -24,7 +24,7 @@
 /* Header */
 .cpx-root .cpx-header { background: var(--background-base-lowest, var(--background-tertiary)) !important; border-bottom: 0; padding: 18px 22px !important; }
 .cpx-header-title { align-items: center; gap: 12px !important; }
-.cpx-header-badge { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: #fff; background: var(--cpx-accent); }
+.cpx-header-badge { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: #17191d; background: var(--cpx-accent); }
 .cpx-header-text { display: flex; flex-direction: column; line-height: 1.2; }
 .cpx-header-sub { font-size: 12px; font-weight: 500; color: var(--text-muted); }
 .cpx-root .cpx-close { border-radius: 50%; }
@@ -48,7 +48,7 @@
 .cpx-root .cpx-segment { border-radius: var(--cpx-r); }
 .cpx-root .cpx-segment.cpx-on { border-color: var(--cpx-accent); background: var(--cpx-accent-soft); }
 .cpx-root .cpx-btn, .cpx-root .cpx-icon-btn, .cpx-root .cpx-chip { border-radius: var(--cpx-r) !important; }
-.cpx-root .cpx-btn-primary { background: var(--cpx-accent) !important; box-shadow: none; }
+.cpx-root .cpx-btn-primary { background: var(--cpx-accent) !important; color: #17191d !important; box-shadow: none; }
 .cpx-root .cpx-switch-on { background: var(--cpx-accent) !important; }
 .cpx-root .cpx-switch-row { border-radius: 20px; }
 
