@@ -89,7 +89,7 @@ export function PluginsPage() {
 
     const q = query.trim().toLowerCase();
     const shown = visible
-        .filter(p => (category === "all" || p.tags?.includes(category)) && (!q || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.tags?.some(t => t.toLowerCase().includes(q))))
+        .filter(p => (category === "all" || p.tags?.some(tag => tag === category)) && (!q || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.tags?.some(t => t.toLowerCase().includes(q))))
         .sort((a, b) => sort === "enabled"
             ? Number(isPluginEnabled(b.name)) - Number(isPluginEnabled(a.name)) || a.name.localeCompare(b.name)
             : a.name.localeCompare(b.name));
