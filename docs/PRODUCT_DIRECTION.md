@@ -6,7 +6,7 @@ This document records the first product audit and the direction for the ongoing 
 
 - Build an original identity: monochrome, geometric, calm, readable, and recognizable at small sizes.
 - Keep the existing Vencord/Equicord foundation and preserve required upstream notices.
-- Improve the whole experience together: client settings, profile tools, add-on discovery, installer, documentation, and website.
+- Improve the client experience together: settings, profile tools, add-on discovery, installer, and documentation. The website is a separate, paused workstream.
 - Prefer clear states, useful explanations, predictable controls, and accessible keyboard navigation over decorative effects.
 - Never advertise platform support until that platform has a verified build and installation path.
 
@@ -23,7 +23,7 @@ Lolcord can independently use these general product patterns. CloudCord-owned as
 ### 1. Identity and visual system
 - Create a custom folded-L mark and matching wordmark.
 - Use charcoal, near-black, white, and restrained silver tones.
-- Apply the same design tokens to the client home, profile editor, website, and installer.
+- Apply the same design tokens to the client home, profile editor, and installer.
 - Replace Foldcord product-facing labels without removing third-party attribution or historical migration keys.
 
 ### 2. Profile Studio
@@ -50,15 +50,14 @@ Lolcord can independently use these general product patterns. CloudCord-owned as
 - Improve install, repair, update, rollback, diagnostics, and uninstall flows where the platform supports them.
 - Make failures actionable and preserve user settings during repair.
 
-### 6. Website and documentation
-- Build an original, responsive Lolcord website with overview, features, add-ons, themes, downloads, setup, FAQ, changelog, and legal pages.
-- Do not invent download counts, platform support, release status, or compatibility claims.
-- Publish through GitHub Pages after repository settings and deployment checks are confirmed.
+### 6. Website and documentation (paused)
+- Website development is intentionally paused while the client is the active priority.
+- Revisit the separate website project after the client refresh is complete; do not make website work a blocker for client readiness.
 
 ## Initial code findings
 
 - The repository is a fork of Foldcord. Preserve its historical identifiers and migration keys while keeping the visible product identity Lolcord.
-- The package metadata still identifies the package as Equicord.
+- Package metadata and installer branding now identify the product as Lolcord; preserve internal upstream identifiers where compatibility requires them.
 - The Fake Profile implementation is already in `src/foldcordplugins/fakeProfile/`.
 - That implementation references `getcloudcord.com` for profile sync, custom badges, custom connections/previews, shared profiles, and templates. Keep those integrations only while the service owner authorizes them; disclose that the Discord user ID, profile fields, and images are uploaded, explain how sharing works, and show how users can keep changes local.
 - Storage keys containing historical CloudCord/Foldcord names should not be renamed casually; migration must preserve existing user data.
@@ -67,10 +66,10 @@ Lolcord can independently use these general product patterns. CloudCord-owned as
 ## Release quality bar
 
 Lolcord is not ready to call complete until:
-- product branding is consistent across the client, installer, website, and docs;
+- product branding is consistent across the client, installer, and docs;
 - user data is preserved across upgrades and migrations;
 - no unauthorized CloudCord service endpoints remain;
 - builds, type checks, lint, and installer checks pass for each claimed platform;
 - profile editing, add-on management, theme management, backups, repair, and uninstall are manually tested;
 - third-party licenses and notices are intact;
-- the website's download links point only to real, verified releases.
+
