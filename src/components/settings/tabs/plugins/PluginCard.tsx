@@ -142,7 +142,8 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
             onMouseLeave={onMouseLeave}
             infoButton={
                 <button
-                    role="switch"
+                    type="button"
+                    aria-label={hasAnyVisibleSettings(plugin) ? `Open settings for ${displayName}` : `View information for ${displayName}`}
                     onClick={() => openPluginModal(plugin, onRestartNeeded)}
                     className={cl("info-button")}
                 >
