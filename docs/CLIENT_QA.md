@@ -35,6 +35,8 @@ This checklist is for manual verification in a running Discord client. CI valida
 - [ ] Preview avatar decoration, nameplate, profile effect, and frame.
 - [ ] Save locally and confirm no profile-sharing request is made.
 - [ ] Save everywhere and confirm the disclosure matches the data sent to the authorized CloudCord service.
+- [ ] Confirm the Connections editor explains that resolving a linked account may fetch that user's shared profile from CloudCord.
+- [ ] Confirm custom image and badge uploads clearly identify CloudCord as the hosting service.
 - [ ] Test a second signed-in account and confirm its changes remain local until switching to that account.
 - [ ] Confirm save errors remain visible and reset/close controls stay disabled during an active save.
 - [ ] Confirm cosmetic previews are never presented as real Discord subscriptions, official badges, or account privileges.
