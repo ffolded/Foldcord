@@ -34,7 +34,7 @@ const ModalRoot = _ModalRoot as any;
 const ModalHeader = _ModalHeader as any;
 const ModalContent = _ModalContent as any;
 const ModalFooter = _ModalFooter as any;
-// CloudCord staff badges are not shown in Foldcord.
+// CloudCord staff badges are not shown in Lolcord.
 const CLOUDCORD_STAFF_ROLES: Record<string, string> = {};
 import { Button } from "@components/Button";
 import definePlugin from "@utils/types";
