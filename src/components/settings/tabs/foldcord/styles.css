@@ -1,5 +1,5 @@
 /* Foldcord settings tab */
-:root { --fc-accent: #7c5cff; --fc-accent-soft: rgb(124 92 255 / 14%); }
+:root { --fc-accent: #d7dbe2; --fc-accent-soft: rgb(215 219 226 / 10%); }
 
 /* Sub-tab selector: segmented control */
 .fc-seg { position: sticky; top: 0; z-index: 2; display: flex; gap: 2px; padding: 4px; margin-bottom: 22px; border-radius: 12px; overflow-x: auto; scrollbar-width: none;
@@ -22,14 +22,16 @@
 
 /* Hero */
 .fc-hero { position: relative; display: flex; align-items: center; gap: 16px; padding: 22px 24px; margin-bottom: 28px; border-radius: 14px; overflow: hidden;
-    background: radial-gradient(120% 140% at 0% 0%, #8a6bff 0%, #4b2fc9 45%, #1b1240 100%); box-shadow: 0 8px 24px rgb(40 20 120 / 25%); }
+    background: radial-gradient(120% 140% at 0% 0%, #41464f 0%, #242830 48%, #15171c 100%); box-shadow: 0 8px 24px rgb(0 0 0 / 22%); }
 .fc-hero-logo { width: 52px; height: 52px; filter: drop-shadow(0 2px 6px rgb(0 0 0 / 30%)); }
 .fc-hero-title { font-size: 24px; font-weight: 800; letter-spacing: -.01em; color: #fff; }
 .fc-hero-sub { margin-top: 2px; font-size: 13px; color: rgb(255 255 255 / 72%); }
 
 .fc-label { margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
 
-.fc-tile-icon { width: 22px; height: 22px; object-fit: contain; margin-bottom: 8px; flex: none; }\n\n/* Addon tiles */
+.fc-tile-icon { width: 22px; height: 22px; object-fit: contain; margin-bottom: 8px; flex: none; }
+
+/* Addon tiles */
 .fc-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 28px; }
 .fc-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 16px; border-radius: 12px; text-align: left; cursor: pointer;
     background: var(--background-base-lower, var(--background-secondary)); border: 1px solid var(--border-subtle, transparent); transition: border-color .15s, transform .15s; }
