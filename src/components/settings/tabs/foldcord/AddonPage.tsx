@@ -392,8 +392,10 @@ export function ThemesPage() {
                 ? <div className={cl("empty")}>Couldn't load the theme store: {storeError}</div>
                 : !store
                     ? <div className={cl("empty")}>Loading themes…</div>
-                    : (
-                        <div className={cl("store", { "store-list": !grid })}>
+                    : browse.length === 0
+                        ? <div className={cl("empty")}>No themes match your filters.</div>
+                        : (
+                            <div className={cl("store", { "store-list": !grid })}>
                             {browse.map(t => {
                                 const have = installedFiles.has(t.file_name);
                                 const source = safeHttpsUrl(t.latest_source_url);
