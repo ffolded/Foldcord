@@ -296,3 +296,19 @@ textarea.cpx-input { min-height: 96px; resize: vertical; line-height: 1.45; }
 }
 .cpx-notice strong { color: var(--text-normal, #f2f3f5); font-weight: 700; }
 @media (max-width: 680px) { .cpx-notice { margin: 0 12px 10px; } }
+
+
+/* Keep Lolcord's Profile Studio controls in the same restrained monochrome system. */
+.cpx-root {
+    --brand-experiment: #cbd0d7;
+    --brand-500: #cbd0d7;
+    --cpx-brand: #cbd0d7;
+}
+.cpx-root .cp-content,
+.cpx-root .cp-header,
+.cpx-root .cp-footer,
+.cpx-root .cp-account-selector-header,
+.cpx-root .cp-account-selector-inline {
+    --cp-blurple: #cbd0d7;
+    --cp-blurple-hover: #e7eaee;
+}
