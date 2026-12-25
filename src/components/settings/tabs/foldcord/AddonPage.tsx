@@ -232,7 +232,7 @@ const safeThemeDownloadUrl = (value: string) => {
 
 /** Theme thumbnails are served by the BetterDiscord catalog; reject unsafe or off-origin URLs. */
 const safeThemeThumbnail = (value: string | null) => {
-    if (!value) return null;
+    if (!value?.trim()) return null;
     try {
         const url = new URL(value, "https://betterdiscord.app");
         return url.origin === "https://betterdiscord.app" && !url.username && !url.password ? url.toString() : null;
