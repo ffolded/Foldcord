@@ -1,15 +1,15 @@
 /* stylelint-disable declaration-block-single-line-max-declarations, no-descending-specificity, no-duplicate-selectors -- legacy Discord client styles use compact grouped rules and intentional cascade layering. */
 
 /*
- * Foldcord: clean, fully rounded skin for the Fake Profile editor, layered over editor.css.
+ * Lolcord: clean, fully rounded skin for Profile Studio, layered over editor.css.
  * Flat colours only: no gradients, no glow, no preview panel.
  * Copyright (c) 2026 xohus and CloudCord
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 .cpx-root {
-    --cpx-accent: #7c5cff;
-    --cpx-accent-soft: rgb(124 92 255 / 16%);
+    --cpx-accent: #cbd0d7;
+    --cpx-accent-soft: rgb(203 208 215 / 12%);
     --cpx-r: 999px;
 
     border-radius: 28px !important;
