@@ -341,7 +341,7 @@ namespace Foldcord.Installer
         {
             var b = new Button
             {
-                Content = new TextBlock { Text = text, FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White },
+                Content = new TextBlock { Text = text, FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = new SolidColorBrush(Color.FromRgb(20, 22, 26)) },
                 Height = 46, MinWidth = 160, Padding = new Thickness(26, 0, 26, 0), Cursor = Cursors.Hand,
                 Background = new LinearGradientBrush(Color.FromRgb(211, 216, 224), Accent2, 30),
                 Template = FlatTemplate(12, Accent),
