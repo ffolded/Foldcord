@@ -485,6 +485,7 @@ export function ThemesPage() {
                                         <div className={cl("store-body")}>
                                             <div className={cl("store-name")}>{t.name}<span className={cl("version")}>v{t.version}</span></div>
                                             <div className={cl("store-author")}>by {t.author.display_name}</div>
+                                            {t.tags.length > 0 && <div className={cl("store-tags")}>{t.tags.slice(0, 3).map(tag => <span key={tag} className={cl("store-tag")}>{tag}</span>)}</div>}
                                             <div className={cl("store-desc")}>{t.description}</div>
                                             <div className={cl("store-foot")}>
                                                 <span className={cl("store-stats")}>{t.downloads.toLocaleString()} downloads · {t.likes} likes</span>
