@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds installer/out/LolcordInstaller.exe with the C# compiler that ships with
-# Windows (.NET Framework 4.8). Runs a standalone build first, so Foldcord uses the
+# Windows (.NET Framework 4.8). Runs a standalone build first, so Lolcord uses the
 # GitHub Releases updater instead of git, and embeds dist/desktop.asar.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -11,7 +11,7 @@ OUT=out
 mkdir -p "$OUT"
 
 if [ "${SKIP_BUILD:-}" != "1" ]; then
-    (cd .. && npx -y pnpm@10 build --standalone)
+    (cd .. && pnpm build --standalone)
 fi
 # Lean asar: everything in dist/desktop except source maps.
 rm -rf "$OUT/lean" && mkdir -p "$OUT/lean"
