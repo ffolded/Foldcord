@@ -84,7 +84,7 @@
     height: auto;
     max-height: 175px;
     padding: 13px 16px 5px;
-    word-break: break-word;
+    overflow-wrap: anywhere;
     -webkit-line-clamp: 3;
     line-clamp: 3;
     font-size: 14px !important;
