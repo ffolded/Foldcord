@@ -2094,6 +2094,7 @@ function signedInAccounts(): any[] {
 
 export default definePlugin({
     name: "ProfileSpoofer",
+    displayName: "Lolcord Profile Studio",
     enabledByDefault: true,
     description: "Updating / experimental — visually customize your profile. Some options may currently contain errors.",
     authors: [{ name: "xohus (CloudCord)", id: 0n }],
