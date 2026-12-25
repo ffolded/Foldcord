@@ -331,7 +331,7 @@ export function ThemesPage() {
         setBusy(t.file_name);
         try {
             const source = safeThemeDownloadUrl(t.latest_source_url);
-            if (!source) throw new Error("Theme downloads must use HTTPS.");
+            if (!source) throw new Error("Theme downloads must use HTTPS from raw.githubusercontent.com.");
             if (!safeThemeFileName(t.file_name)) {
                 throw new Error("The theme filename is not safe.");
             }
