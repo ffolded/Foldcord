@@ -24,7 +24,7 @@ import { openPluginModal } from "../plugins/PluginModal";
 import BackupAndRestoreTab from "../sync/BackupAndRestoreTab";
 import UpdaterTab from "../updater";
 import VencordTab from "../vencord";
-import logo from "file://logo-white.png?base64";
+import lolcordMark from "file://./lolcord-mark.svg?base64";
 import cloudCordPlugins from "file://./cloudcord-icons/plugins.svg?base64";
 import cloudCordThemes from "file://./cloudcord-icons/themes.svg?base64";
 import cloudCordSync from "file://./cloudcord-icons/cloud-sync.svg?base64";
@@ -35,7 +35,7 @@ const CloudCordSyncIcon = ({ width = 16, height = 16, className }: IconProps) =>
 );
 
 const cl = classNameFactory("fc-");
-export const FOLDCORD_LOGO = `data:image/png;base64,${logo}`;
+export const FOLDCORD_LOGO = `data:image/svg+xml;base64,${lolcordMark}`;
 
 export function FoldcordIcon({ width = 20, height = 20, className }: IconProps) {
     return <img src={FOLDCORD_LOGO} width={width} height={height} className={className} alt="" draggable={false} />;
