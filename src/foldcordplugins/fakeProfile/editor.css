@@ -148,6 +148,12 @@ textarea.cpx-input { min-height: 96px; resize: vertical; line-height: 1.45; }
 .cpx-root button:focus-visible, .cpx-root select:focus-visible, .cpx-root input:focus-visible, .cpx-root textarea:focus-visible { outline: 2px solid var(--cpx-brand); outline-offset: 2px; }
 
 @media (width <= 1000px) {
+    .cpx-layout { grid-template-columns: 152px minmax(0, 1fr) 240px; }
+    .cpx-panel { padding: 18px 16px 28px; }
+    .cpx-preview { padding: 16px 12px; }
+}
+
+@media (width <= 800px) {
     .cpx-layout { grid-template-columns: 160px minmax(0, 1fr); }
     .cpx-preview { display: none; }
 }
