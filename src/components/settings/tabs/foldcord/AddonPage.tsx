@@ -413,7 +413,7 @@ export function ThemesPage() {
                     {!IS_WEB && (
                         <button type="button" className={cl("icon-btn")} title="Open themes folder" aria-label="Open themes folder" onClick={() => VencordNative.themes.openFolder()}><FolderIcon width={20} height={20} /></button>
                     )}
-                    <button type="button" className={cl("icon-btn")} title="Reload themes" aria-label="Reload themes" onClick={refresh}><RefreshIcon /></button>
+                    <button type="button" className={cl("icon-btn")} title="Reload themes" aria-label="Reload themes" disabled={themesLoading || busy !== null} onClick={refresh}><RefreshIcon /></button>
                     <button type="button" className={cl("icon-btn")} title="Theme links and advanced options" aria-label="Theme links and advanced options" onClick={() => openSettingsTabModal(ThemesTab)}><LinkIcon /></button>
                 </div>
                 <div className={cl("advanced")}>
