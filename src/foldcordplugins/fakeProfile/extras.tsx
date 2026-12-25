@@ -878,7 +878,7 @@ export function ExtrasPanel() {
                 <button type="button" className="cpx-btn cpx-btn-danger" onClick={confirmLeaveAll}>Leave all servers</button>
                 <button type="button" className="cpx-btn cpx-btn-danger" onClick={confirmReset}>Reset Lolcord</button>
             </div>
-            <span className="cpx-hint">Leave all servers skips servers you own and asks twice. Reset deletes everything CloudCord saved on this device.</span>
+            <span className="cpx-hint">Leave all servers skips servers you own and asks twice. Reset deletes everything Lolcord saved on this device.</span>
         </Section>
     </>;
 }
