@@ -89,9 +89,9 @@ export function PluginsPage() {
 
     const q = query.trim().toLowerCase();
     const shown = visible
-        .filter(p => (category === "all" || p.tags?.some(tag => tag === category)) && (!q || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.tags?.some(t => t.toLowerCase().includes(q))))
+        .filter(p => (category === "all" || p.tags?.some(tag => tag === category)) && (!q || (p.displayName || p.name).toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.tags?.some(t => t.toLowerCase().includes(q))))
         .sort((a, b) => sort === "enabled"
-            ? Number(isPluginEnabled(b.name)) - Number(isPluginEnabled(a.name)) || a.name.localeCompare(b.name)
+            ? Number(isPluginEnabled(b.name)) - Number(isPluginEnabled(a.name)) || (a.displayName || a.name).localeCompare(b.displayName || b.name)
             : a.name.localeCompare(b.name));
 
     const onRestartNeeded = () => promptToRestart("reload", { subtitle: "Reload Discord to finish turning this plugin on or off." });
