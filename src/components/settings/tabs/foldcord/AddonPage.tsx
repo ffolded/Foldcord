@@ -176,20 +176,21 @@ interface StoreTheme {
 const Native = VencordNative.pluginHelpers.FoldcordCore as PluginNative<typeof import("../../../../foldcordplugins/foldcordCore/native")>;
 
 let storeCache: StoreTheme[] | null = null;
+const safeThemeFileName = (value: string) => /^[a-z0-9][a-z0-9._-]*\.css$/i.test(value) && !value.includes("..");
 const isStoreTheme = (value: unknown): value is StoreTheme => {
     if (!value || typeof value !== "object") return false;
     const theme = value as Partial<StoreTheme>;
-    return Number.isSafeInteger(theme.id)
-        && typeof theme.name === "string"
+    return Number.isSafeInteger(theme.id) && Number(theme.id) > 0
+        && typeof theme.name === "string" && theme.name.trim().length > 0
         && typeof theme.description === "string"
         && typeof theme.version === "string"
-        && typeof theme.author?.display_name === "string"
-        && typeof theme.downloads === "number"
+        && typeof theme.author?.display_name === "string" && theme.author.display_name.trim().length > 0
+        && typeof theme.downloads === "number" && Number.isSafeInteger(theme.downloads) && theme.downloads >= 0
         && typeof theme.likes === "string"
         && Array.isArray(theme.tags) && theme.tags.every(tag => typeof tag === "string")
-        && typeof theme.file_name === "string"
+        && typeof theme.file_name === "string" && safeThemeFileName(theme.file_name)
         && (theme.thumbnail_url === null || typeof theme.thumbnail_url === "string")
-        && typeof theme.latest_source_url === "string";
+        && typeof theme.latest_source_url === "string" && theme.latest_source_url.trim().length > 0;
 };
 async function fetchStore() {
     if (storeCache) return storeCache;
@@ -317,7 +318,7 @@ export function ThemesPage() {
         try {
             const source = safeHttpsUrl(t.latest_source_url);
             if (!source) throw new Error("Theme downloads must use HTTPS.");
-            if (!/^[a-z0-9][a-z0-9._-]*\.css$/i.test(t.file_name) || t.file_name.includes("..")) {
+            if (!safeThemeFileName(t.file_name)) {
                 throw new Error("The theme filename is not safe.");
             }
             await Native.installTheme(source, t.file_name);
