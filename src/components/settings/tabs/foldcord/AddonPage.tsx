@@ -259,8 +259,17 @@ export function ThemesPage() {
     };
     useEffect(() => {
         void refresh();
-        fetchStore().then(setStore, error => setStoreError(String(error?.message ?? error)));
     }, []);
+    const [storeAttempt, setStoreAttempt] = useState(0);
+    useEffect(() => {
+        if (mode !== "browse" || store || storeError) return;
+        let active = true;
+        fetchStore().then(
+            data => { if (active) setStore(data); },
+            error => { if (active) setStoreError(String(error?.message ?? error)); }
+        );
+        return () => { active = false; };
+    }, [mode, store, storeError, storeAttempt]);
 
     const isOn = (f: string) => settings.enabledThemes.includes(f);
     const setOn = (f: string, on: boolean) => {
@@ -329,9 +338,10 @@ export function ThemesPage() {
     const count = mode === "installed" ? installed.length : browse.length;
     const visibleBrowse = browse.slice(0, themeLimit);
     const retryStore = () => {
-        setStoreError("");
         storeCache = null;
-        fetchStore().then(data => { setStore(data); }, error => setStoreError(String(error?.message ?? error)));
+        setStore(null);
+        setStoreError("");
+        setStoreAttempt(attempt => attempt + 1);
     };
 
     return (
