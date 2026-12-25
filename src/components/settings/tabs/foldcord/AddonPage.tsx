@@ -369,7 +369,7 @@ export function ThemesPage() {
     const categories = uniqueTags((store ?? []).map(theme => theme.tags));
     const browse = (store ?? [])
         .filter(t => (category === "all" || t.tags.includes(category)) && match(t.name, t.author.display_name, t.description, ...t.tags))
-        .sort((a, b) => sort === "enabled" ? b.downloads - a.downloads : a.name.localeCompare(b.name));
+        .sort((a, b) => sort === "enabled" ? b.downloads - a.downloads || a.name.localeCompare(b.name) : a.name.localeCompare(b.name));
 
     const count = mode === "installed" ? installed.length : browse.length;
     const visibleBrowse = browse.slice(0, themeLimit);
