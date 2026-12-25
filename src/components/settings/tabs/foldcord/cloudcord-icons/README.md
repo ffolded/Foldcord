@@ -6,4 +6,4 @@ These three SVG UI icons are sourced from the CloudCord repository, with the ori
 - `cloud-sync.svg` — `assets/readme/tabs/cloud-sync.svg`
 
 Source: https://github.com/cloudcord-mod/hub
-Integrated into the Lolcord/Foldcord settings UI. Preserve upstream project notices and license terms when redistributing.
+Integrated into the Lolcord settings UI. Preserve upstream project notices and license terms when redistributing.
