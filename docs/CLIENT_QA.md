@@ -29,7 +29,7 @@ This checklist is for manual verification in a running Discord client. CI valida
 
 ## CloudCord Fake Profile (separate plugin)
 
-- [ ] Confirm the plugin keeps its original CloudCord name, author attribution, source notices, and independent identity.
+- [ ] Confirm the Lolcord home tile is labeled Fake Profile and the plugin keeps its original CloudCord name, author attribution, source notices, and independent identity.
 - [ ] Save locally and confirm the local-save path does not publish the profile.
 - [ ] Use shared save only with the service owner's authorization and confirm the UI's cloud-sync behavior matches the service request.
 - [ ] Test a second signed-in account and confirm its changes remain local until switching to that account.
