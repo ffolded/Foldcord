@@ -21,11 +21,6 @@ Hundreds of plugins, a whole theme store, and a clean UI, without the bloat.
 - **A quick tour** the first time you open it, so you know where everything is.
 - **An animated installer** for Discord, PTB and Canary that can also repair or uninstall.
 
-<div align="center">
-<img src="src/components/settings/tabs/foldcord/tutorial/2-plugins.webp" width="49%" alt="Plugins page">
-<img src="src/components/settings/tabs/foldcord/tutorial/3-themes.webp" width="49%" alt="Theme store">
-</div>
-
 ## Install
 
 1. Download `LolcordInstaller.exe` from [Lolcord Releases](https://github.com/unguents/lolcord/releases) when a verified release is published.
