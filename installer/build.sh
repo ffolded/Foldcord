@@ -25,7 +25,7 @@ rm -rf "$OUT/lean"
     -r:"$FW/WPF/PresentationCore.dll" -r:"$FW/WPF/PresentationFramework.dll" -r:"$FW/WPF/WindowsBase.dll" \
     -r:"$FW/System.Xaml.dll" -r:System.dll -r:System.Core.dll \
     -resource:"$ASAR",foldcord.asar \
-    -resource:../branding/logo-white.png,logo.png \
+    -resource:../branding/lolcord-mark.png,logo.png \
     Installer.cs
 
 # The same asar, named desktop.asar, goes on a GitHub release for the in-app updater.
