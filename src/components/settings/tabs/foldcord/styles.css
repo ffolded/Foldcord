@@ -1,6 +1,6 @@
 /* stylelint-disable declaration-block-single-line-max-declarations, no-descending-specificity, no-duplicate-selectors -- legacy Discord client styles use compact grouped rules and intentional cascade layering. */
 
-/* Foldcord settings tab */
+/* Lolcord settings tab */
 :root { --fc-accent: #d7dbe2; --fc-accent-soft: rgb(215 219 226 / 10%); }
 
 /* Sub-tab selector: segmented control */
