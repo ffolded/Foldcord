@@ -26,6 +26,8 @@ const cl = classNameFactory("fc-addons-");
 
 type Sort = "name" | "enabled";
 
+const uniqueTags = (values: Array<string[] | undefined>) => [...new Set(values.flatMap(tags => tags ?? []).map(tag => tag.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+
 const ListIcon = () => (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="3" y="4" width="18" height="6" rx="1.5" /><rect x="3" y="14" width="18" height="6" rx="1.5" /></svg>
 );
@@ -56,29 +58,38 @@ export const listablePlugins = () =>
 const PAGE = 48;
 
 function LoadMore({ onVisible }: { onVisible(): void; }) {
-    const ref = useRef<HTMLDivElement>(null);
+    const ref = useRef<HTMLButtonElement>(null);
+    const onVisibleRef = useRef(onVisible);
+    onVisibleRef.current = onVisible;
+
     useEffect(() => {
-        const io = new IntersectionObserver(e => { if (e[0].isIntersecting) onVisible(); }, { rootMargin: "600px" });
-        if (ref.current) io.observe(ref.current);
-        return () => io.disconnect();
-    });
-    return <div ref={ref} className={cl("more")} />;
+        if (!ref.current || typeof IntersectionObserver === "undefined") return;
+        const observer = new IntersectionObserver(entries => {
+            if (entries[0]?.isIntersecting) onVisibleRef.current();
+        }, { rootMargin: "600px" });
+        observer.observe(ref.current);
+        return () => observer.disconnect();
+    }, []);
+
+    return <button ref={ref} type="button" className={cl("more")} onClick={onVisible}>Load more</button>;
 }
 
 export function PluginsPage() {
     useSettings(["plugins.*"]);
     const [query, setQuery] = useState("");
     const [sort, setSort] = useState<Sort>("name");
+    const [category, setCategory] = useState("all");
     const [grid, setGrid] = useState(false);
     const [, force] = useState(0);
     const [limit, setLimit] = useState(PAGE);
-    useEffect(() => setLimit(PAGE), [query, sort]);
+    useEffect(() => setLimit(PAGE), [query, sort, category]);
 
     const visible = useMemo(listablePlugins, []);
+    const categories = useMemo(() => uniqueTags(visible.map(plugin => plugin.tags)), [visible]);
 
     const q = query.trim().toLowerCase();
     const shown = visible
-        .filter(p => !q || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.tags?.some(t => t.toLowerCase().includes(q)))
+        .filter(p => (category === "all" || p.tags?.includes(category)) && (!q || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.tags?.some(t => t.toLowerCase().includes(q))))
         .sort((a, b) => sort === "enabled"
             ? Number(isPluginEnabled(b.name)) - Number(isPluginEnabled(a.name)) || a.name.localeCompare(b.name)
             : a.name.localeCompare(b.name));
@@ -103,6 +114,13 @@ export function PluginsPage() {
                     <button className={cl("icon-btn")} title="Disable all" onClick={disableAll}><OffIcon /></button>
                 </div>
                 <div className={cl("advanced")}>
+                    <label className={cl("select")}>
+                        Category:
+                        <select value={category} onChange={e => setCategory(e.currentTarget.value)}>
+                            <option value="all">All</option>
+                            {categories.map(tag => <option key={tag} value={tag}>{tag}</option>)}
+                        </select>
+                    </label>
                     <label className={cl("select")}>
                         Sort by:
                         <select value={sort} onChange={e => setSort(e.currentTarget.value as Sort)}>
@@ -203,6 +221,7 @@ export function ThemesPage() {
     const [storeError, setStoreError] = useState("");
     const [query, setQuery] = useState("");
     const [sort, setSort] = useState<Sort>("name");
+    const [category, setCategory] = useState("all");
     const [grid, setGrid] = useState(false);
 
     const refresh = () => VencordNative.themes.getThemesList().then(setThemes);
@@ -250,7 +269,7 @@ export function ThemesPage() {
         ...(themes ?? []).map(t => ({
             key: t.fileName, name: t.name, author: t.author, description: t.description, version: t.version,
             on: isOn(t.fileName), set: (on: boolean) => setOn(t.fileName, on),
-            remove: byFile.has(t.fileName) ? () => uninstall(t.fileName) : undefined
+            remove: () => uninstall(t.fileName)
         })),
         ...settings.themeLinks.map(url => ({
             key: url, name: linkName(url), author: undefined, version: undefined, description: url,
@@ -260,8 +279,9 @@ export function ThemesPage() {
         .filter(r => match(r.name, r.author, r.description))
         .sort((a, b) => sort === "enabled" ? Number(b.on) - Number(a.on) || a.name.localeCompare(b.name) : a.name.localeCompare(b.name));
 
+    const categories = uniqueTags((store ?? []).map(theme => theme.tags));
     const browse = (store ?? [])
-        .filter(t => match(t.name, t.author.display_name, t.description, ...t.tags))
+        .filter(t => (category === "all" || t.tags.includes(category)) && match(t.name, t.author.display_name, t.description, ...t.tags))
         .sort((a, b) => sort === "enabled" ? b.downloads - a.downloads : a.name.localeCompare(b.name));
 
     const count = mode === "installed" ? installed.length : browse.length;
@@ -282,6 +302,13 @@ export function ThemesPage() {
                     <button className={cl("icon-btn")} title="Theme links and advanced options" onClick={() => openSettingsTabModal(ThemesTab)}><LinkIcon /></button>
                 </div>
                 <div className={cl("advanced")}>
+                    {mode === "browse" && <label className={cl("select")}>
+                        Category:
+                        <select value={category} onChange={e => setCategory(e.currentTarget.value)}>
+                            <option value="all">All</option>
+                            {categories.map(tag => <option key={tag} value={tag}>{tag}</option>)}
+                        </select>
+                    </label>}
                     <label className={cl("select")}>
                         Sort by:
                         <select value={sort} onChange={e => setSort(e.currentTarget.value as Sort)}>
