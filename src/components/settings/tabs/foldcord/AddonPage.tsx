@@ -312,6 +312,7 @@ export function ThemesPage() {
     const [busy, setBusy] = useState<string | null>(null);
     const installedFiles = new Set((themes ?? []).map(t => t.fileName));
     const install = async (t: StoreTheme) => {
+        if (busy !== null) return;
         setBusy(t.file_name);
         try {
             const source = safeHttpsUrl(t.latest_source_url);
@@ -328,6 +329,7 @@ export function ThemesPage() {
         } finally { setBusy(null); }
     };
     const uninstall = async (fileName: string) => {
+        if (busy !== null) return;
         setBusy(fileName);
         try {
             await Native.uninstallTheme(fileName);
@@ -452,7 +454,7 @@ export function ThemesPage() {
                                 footer={(r.version || r.remove) && (
                                     <div className={cl("card-foot")}>
                                         <span className={cl("version")}>{r.version ? "v" + r.version : ""}</span>
-                                        {r.remove && <button className={cl("remove")} disabled={busy === r.key} onClick={r.remove}>{busy === r.key ? "Removing…" : "Remove"}</button>}
+                                        {r.remove && <button type="button" className={cl("remove")} disabled={busy !== null} onClick={r.remove}>{busy === r.key ? "Removing…" : "Remove"}</button>}
                                     </div>
                                 )}
                             />
@@ -485,8 +487,9 @@ export function ThemesPage() {
                                                 <span className={cl("store-stats")}>{t.downloads.toLocaleString()} downloads · {t.likes} likes</span>
                                                 {source && <a className={cl("source")} href={source} target="_blank" rel="noopener noreferrer" aria-label={`Open the source for ${t.name} in a new tab`}>Source</a>}
                                                 <button
+                                                    type="button"
                                                     className={cl("install", { installed: have })}
-                                                    disabled={busy === t.file_name}
+                                                    disabled={busy !== null}
                                                     onClick={() => have ? uninstall(t.file_name) : install(t)}
                                                 >
                                                     {busy === t.file_name ? have ? "Removing…" : "Installing…" : have ? "Remove" : "Install"}
