@@ -1,21 +1,21 @@
 /*
- * Vencord, a Discord client mod
- * Copyright (c) 2026 Vendicated and contributors
+ * CloudCord, a Discord client mod
+ * Copyright (c) 2026 CloudCord contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 // Device-only extras that live in the Custom Profile editor: Fake Nitro, a local
 // fake Nitro gift link, local fake friend requests, leave all servers and a full reset.
 
-import * as DataStore from "@api/DataStore";
 import type { Role } from "@vencord/discord-types";
-import { findStoreLazy } from "@webpack";
-import { Alerts, ChannelStore, Flux, FluxDispatcher, GuildMemberStore, GuildStore, OverridePremiumTypeStore, React, RelationshipStore, RestAPI, SelectedChannelStore, SelectedGuildStore, SnowflakeUtils, UserStore } from "@webpack/common";
-
-import { Grid2, Section, SelectField, Switch } from "./editorUi";
-import { showToast, Toasts } from "./lib/toast";
 import { logger } from "./logger";
 import { profileStorage } from "./storage";
+import * as DataStore from "@api/DataStore";
+import { findStoreLazy } from "@webpack";
+import { Alerts, ChannelStore, Flux, FluxDispatcher, GuildMemberStore, GuildStore, OverridePremiumTypeStore, React, RelationshipStore, RestAPI, SelectedChannelStore, SelectedGuildStore, SnowflakeUtils, UserStore } from "@webpack/common";
+import { showToast, Toasts } from "./lib/toast";
+
+import { Grid2, Section, SelectField, Switch } from "./editorUi";
 
 const NITRO_APP_ID = "521842831262875670";
 const NITRO_SKU = "521847234246082599";
@@ -210,7 +210,7 @@ let restOriginals: { post: any; wrappedPost: any; } | null = null;
 // else (and this device after you make a new link) gets Discord's "invalid gift".
 function installGiftHook() {
     if (restOriginals || !RestAPI) return;
-    const { post } = (RestAPI as any);
+    const post: any = RestAPI.post;
     const owned = { post, wrappedPost: null as any };
     const wrappedPost = function (this: any, req: any, ...rest: unknown[]) {
         if (restOriginals !== owned) return post.call(this, req, ...rest);
@@ -334,13 +334,13 @@ function installRoleHooks() {
         return value;
     };
     store.getRole = function (guildId: string, roleId: string, ...rest: unknown[]) {
-        const { custom } = visualRolesFor(guildId);
+        const custom = visualRolesFor(guildId).custom;
         const index = custom.findIndex(role => role.id === roleId);
         if (index >= 0) return customRoleRecord(guildId, custom[index], index, topOf(original.getUnsafeMutableRoles.call(this, guildId)));
         return patchOne(guildId, original.getRole.call(this, guildId, roleId, ...rest));
     };
     store.getManyRoles = function (guildId: string, ids: string[], ...rest: unknown[]) {
-        const { custom } = visualRolesFor(guildId);
+        const custom = visualRolesFor(guildId).custom;
         if (!custom.length && !Object.keys(visualRolesFor(guildId).tweaks).length) return original.getManyRoles.call(this, guildId, ids, ...rest);
         return (ids ?? []).map(id => store.getRole(guildId, id)).filter(Boolean);
     };
@@ -734,8 +734,8 @@ async function resetEverything() {
 }
 function confirmReset() {
     Alerts.show({
-        title: "Reset Lolcord?", confirmText: "Reset everything", cancelText: "Cancel", confirmColor: "red",
-        body: "Deletes your custom profile, badges, plugin settings and everything Lolcord saved on this device, then restarts like a fresh install. Your Discord account is not touched.",
+        title: "Reset CloudCord?", confirmText: "Reset everything", cancelText: "Cancel", confirmColor: "red",
+        body: "Deletes your custom profile, badges, plugin settings and everything CloudCord saved on this device, then restarts like a fresh install. Your Discord account is not touched.",
         onConfirm: () => void resetEverything()
     });
 }
@@ -876,9 +876,9 @@ export function ExtrasPanel() {
         <Section title="Account tools">
             <div className="cpx-inline">
                 <button type="button" className="cpx-btn cpx-btn-danger" onClick={confirmLeaveAll}>Leave all servers</button>
-                <button type="button" className="cpx-btn cpx-btn-danger" onClick={confirmReset}>Reset Lolcord</button>
+                <button type="button" className="cpx-btn cpx-btn-danger" onClick={confirmReset}>Reset CloudCord</button>
             </div>
-            <span className="cpx-hint">Leave all servers skips servers you own and asks twice. Reset deletes everything Lolcord saved on this device.</span>
+            <span className="cpx-hint">Leave all servers skips servers you own and asks twice. Reset deletes everything CloudCord saved on this device.</span>
         </Section>
     </>;
 }
