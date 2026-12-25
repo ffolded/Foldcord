@@ -20,7 +20,7 @@ const cl = classNameFactory("fc-tut-");
 const Root = ModalRoot as any;
 const SEEN_KEY = "Foldcord_tutorialSeen"; // Preserve the existing key so returning users do not see the tour again.
 
-const STEPS: { title: string; body: string; image?: string; }[] = [
+const STEPS: { title: string; body: string; image?: string; illustration?: "navigation"; }[] = [
     {
         title: "Welcome to Lolcord",
         body: "Hundreds of plugins and a whole theme store, kept light. Here's a quick look around. It takes about 20 seconds.",
@@ -28,7 +28,7 @@ const STEPS: { title: string; body: string; image?: string; }[] = [
     {
         title: "Two places to know",
         body: "Open User Settings. Lolcord holds your home page and settings. Addons is where your plugins and themes live.",
-        image: "data:image/webp;base64," + sidebarShot,
+        illustration: "navigation",
     },
     {
         title: "Turn plugins on",
@@ -49,7 +49,7 @@ const STEPS: { title: string; body: string; image?: string; }[] = [
 function Tutorial({ transitionState, onClose }: { transitionState: any; onClose(): void; }) {
     const [step, setStep] = useState(0);
     const last = step === STEPS.length - 1;
-    const { title, body, image } = STEPS[step];
+    const { title, body, image, illustration } = STEPS[step];
 
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
@@ -73,12 +73,42 @@ function Tutorial({ transitionState, onClose }: { transitionState: any; onClose(
                 <div className={cl("stage")} key={step}>
                     {image
                         ? <img className={cl("shot")} src={image} alt="" draggable={false} />
-                        : (
-                            <div className={cl("hero")}>
-                                <div className={cl("glow")} />
-                                <img className={cl("logo")} src={`data:image/svg+xml;base64,${logo}`} alt="" draggable={false} />
-                            </div>
-                        )}
+                        : illustration === "navigation"
+                            ? (
+                                <div className={cl("nav-illustration")}>
+                                    <div className={cl("nav-sidebar")}>
+                                        <div className={cl("nav-brand")}>
+                                            <img src={`data:image/svg+xml;base64,${logo}`} alt="" draggable={false} />
+                                            <span>Lolcord</span>
+                                        </div>
+                                        <div className={cl("nav-item", { "nav-item-active": true })}><span className={cl("nav-dot")} />Home</div>
+                                        <div className={cl("nav-item")}>Settings</div>
+                                        <div className={cl("nav-divider")} />
+                                        <div className={cl("nav-item", { "nav-item-selected": true })}><span className={cl("nav-dot")} />Addons</div>
+                                    </div>
+                                    <div className={cl("nav-content")}>
+                                        <div className={cl("nav-content-title")}>Two places to know</div>
+                                        <div className={cl("nav-cards")}>
+                                            <div className={cl("nav-card")}>
+                                                <img src={`data:image/svg+xml;base64,${logo}`} alt="" draggable={false} />
+                                                <strong>Lolcord</strong>
+                                                <span>Home and settings</span>
+                                            </div>
+                                            <div className={cl("nav-card")}>
+                                                <div className={cl("nav-grid-icon")}><i /><i /><i /><i /></div>
+                                                <strong>Addons</strong>
+                                                <span>Plugins and themes</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            )
+                            : (
+                                <div className={cl("hero")}>
+                                    <div className={cl("glow")} />
+                                    <img className={cl("logo")} src={`data:image/svg+xml;base64,${logo}`} alt="" draggable={false} />
+                                </div>
+                            )}
                 </div>
 
                 <div className={cl("text")} key={"t" + step}>
