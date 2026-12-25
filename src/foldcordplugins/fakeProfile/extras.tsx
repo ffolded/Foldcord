@@ -210,7 +210,7 @@ let restOriginals: { post: any; wrappedPost: any; } | null = null;
 // else (and this device after you make a new link) gets Discord's "invalid gift".
 function installGiftHook() {
     if (restOriginals || !RestAPI) return;
-    const { post } = RestAPI;
+    const post: any = (RestAPI as any)["post"];
     const owned = { post, wrappedPost: null as any };
     const wrappedPost = function (this: any, req: any, ...rest: unknown[]) {
         if (restOriginals !== owned) return post.call(this, req, ...rest);
