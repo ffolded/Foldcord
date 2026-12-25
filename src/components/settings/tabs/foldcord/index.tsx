@@ -153,7 +153,7 @@ function TabbedPage({ tabs }: { tabs: SubTab[]; }) {
     );
 }
 
-// Two sidebar entries: Foldcord (home and settings) and Addons (plugins and themes).
+// Two sidebar entries: Lolcord (home and settings) and Addons (plugins and themes).
 const FoldcordPage = () => <TabbedPage tabs={[
     ["Home", HomeTab, HomeIcon],
     ["Settings", VencordTab, MainSettingsIcon],
