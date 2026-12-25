@@ -247,7 +247,7 @@ export function normalizeProfileAppearance(data: any): ProfileAppearance {
     if (data?.nameplate === null) result.nameplate = null;
     else if (data?.nameplate && typeof data.nameplate === "object") {
         const { skuId, asset, label, palette } = data.nameplate;
-        if (typeof skuId === "string" && SNOWFLAKE.test(skuId) && typeof asset === "string" && new RegExp("^nameplates/[A-Za-z0-9_/-]{1,180}/$").test(asset) && !asset.includes("..")) {
+        if (typeof skuId === "string" && SNOWFLAKE.test(skuId) && typeof asset === "string" && /^nameplates\/[A-Za-z0-9_\/-]{1,180}\/$/.test(asset) && !asset.includes("..")) {
             result.nameplate = { skuId, asset, label: text(label, 80), palette: typeof palette === "string" && /^[a-z_]{1,30}$/.test(palette) ? palette : "" };
         }
     }
