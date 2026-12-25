@@ -233,7 +233,7 @@ export function ThemesPage() {
     const isOn = (f: string) => settings.enabledThemes.includes(f);
     const setOn = (f: string, on: boolean) => {
         settings.enabledThemes = on ? [...new Set([...settings.enabledThemes, f])] : settings.enabledThemes.filter(x => x !== f);
-        if (on) void allowThemeSources(f);
+        if (on) void allowThemeSources(f).catch(error => showToast({ text: "Couldn’t check theme asset permissions", variant: "critical" } as any));
     };
     const linkOn = (url: string) => settings.enabledThemeLinks.includes(url);
     const setLinkOn = (url: string, on: boolean) => {
@@ -252,9 +252,16 @@ export function ThemesPage() {
         } finally { setBusy(null); }
     };
     const uninstall = async (fileName: string) => {
-        setOn(fileName, false);
-        await Native.uninstallTheme(fileName);
-        await refresh();
+        setBusy(fileName);
+        try {
+            await Native.uninstallTheme(fileName);
+            settings.enabledThemes = settings.enabledThemes.filter(theme => theme !== fileName);
+            await refresh();
+        } catch (error) {
+            showToast({ text: "Couldn’t remove " + fileName, variant: "critical" } as any);
+        } finally {
+            setBusy(null);
+        }
     };
     const removeLink = (url: string) => {
         settings.themeLinks = settings.themeLinks.filter(x => x !== url);
@@ -263,8 +270,6 @@ export function ThemesPage() {
 
     const q = query.trim().toLowerCase();
     const match = (...v: (string | undefined)[]) => !q || v.some(x => x?.toLowerCase().includes(q));
-    const byFile = new Map((store ?? []).map(t => [t.file_name, t]));
-
     const installed: Row[] = [
         ...(themes ?? []).map(t => ({
             key: t.fileName, name: t.name, author: t.author, description: t.description, version: t.version,
@@ -344,7 +349,7 @@ export function ThemesPage() {
                                 footer={(r.version || r.remove) && (
                                     <div className={cl("card-foot")}>
                                         <span className={cl("version")}>{r.version ? "v" + r.version : ""}</span>
-                                        {r.remove && <button className={cl("remove")} onClick={r.remove}>Remove</button>}
+                                        {r.remove && <button className={cl("remove")} disabled={busy === r.key} onClick={r.remove}>{busy === r.key ? "Removing…" : "Remove"}</button>}
                                     </div>
                                 )}
                             />
