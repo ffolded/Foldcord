@@ -1967,7 +1967,7 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
             decorationFor={asset => (decorations.find(item => item.id === asset) || ALL_DECORATIONS.find(item => item.id === asset) || liveDecorations.find(item => item.id === asset))?.url}
             effectFor={skuId => catalogData?.effects.find(item => item.skuId === skuId)?.title} frameFor={skuId => catalogData?.frames.find(item => item.skuId === skuId)?.label} />,
         connections: <>
-            <Section title="Connections" description="Accounts shown on your profile. These are previews, not verified connections.">
+            <Section title="Connections" description="Accounts shown on your profile. These are previews, not verified connections. Resolving an account may fetch its shared profile from getcloudcord.com.">
                 <CustomSocialEditor data={data} onChange={value => setData(current => ({ ...current, ...value }))} resolveUser={async userId => {
                     let shared = sharedProfiles.get(userId);
                     if (!shared && !isMe(userId)) {
