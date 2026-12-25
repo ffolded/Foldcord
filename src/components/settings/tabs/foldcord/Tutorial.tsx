@@ -12,7 +12,6 @@ import { ModalRoot, ModalSize, openModal } from "@utils/modal";
 import { SettingsRouter, useEffect, useState } from "@webpack/common";
 
 import logo from "file://./lolcord-mark.svg?base64";
-import sidebarShot from "file://tutorial/1-sidebar.webp?base64";
 import pluginsShot from "file://tutorial/2-plugins.webp?base64";
 import themesShot from "file://tutorial/3-themes.webp?base64";
 
