@@ -145,7 +145,7 @@ export function PluginsPage() {
             </div>
 
             {shown.length === 0
-                ? <div className={cl("empty")}>No plugins match “{query}”.</div>
+                ? <div className={cl("empty")}>{query ? <>No plugins match “{query}”.</> : <>No plugins match these filters.</>}</div>
                 : (
                     <div className={cl("list", { grid })}>
                         {shown.slice(0, limit).map(p => <PluginCard key={p.name} plugin={p} disabled={false} onRestartNeeded={onRestartNeeded} />)}
@@ -349,8 +349,8 @@ export function ThemesPage() {
             {mode === "installed" && (installed.length === 0
                 ? (
                     <div className={cl("empty")}>
-                        {q
-                            ? <>No themes match “{query}”.</>
+                        {q || status !== "all"
+                            ? <>No installed themes match your filters.</>
                             : <>No themes yet. Open <b>Browse</b> to install one, or put <code>.theme.css</code> files in your themes folder.</>}
                     </div>
                 )
