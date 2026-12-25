@@ -180,11 +180,12 @@ const safeThemeFileName = (value: string) => /^[a-z0-9][a-z0-9._-]*\.css$/i.test
 const isStoreTheme = (value: unknown): value is StoreTheme => {
     if (!value || typeof value !== "object") return false;
     const theme = value as Partial<StoreTheme>;
-    return Number.isSafeInteger(theme.id) && Number(theme.id) > 0
+    return typeof theme.id === "number" && Number.isSafeInteger(theme.id) && theme.id > 0
         && typeof theme.name === "string" && theme.name.trim().length > 0
         && typeof theme.description === "string"
         && typeof theme.version === "string"
-        && typeof theme.author?.display_name === "string" && theme.author.display_name.trim().length > 0
+        && typeof theme.author === "object" && theme.author !== null
+        && typeof theme.author.display_name === "string" && theme.author.display_name.trim().length > 0
         && typeof theme.downloads === "number" && Number.isSafeInteger(theme.downloads) && theme.downloads >= 0
         && typeof theme.likes === "string"
         && Array.isArray(theme.tags) && theme.tags.every(tag => typeof tag === "string")
