@@ -40,10 +40,10 @@ const ModalFooter = _ModalFooter as any;
 // CloudCord staff badges are not shown in Foldcord.
 const CLOUDCORD_STAFF_ROLES: Record<string, string> = {};
 import definePlugin from "@utils/types";
-import { AuthenticationStore, RelationshipStore, ChannelActionCreators, FluxDispatcher, RestAPI, FriendsStore, IconUtils, Menu, Popout, React, Select, SnowflakeUtils, UserProfileStore, UserStore } from "@webpack/common";
+import { AuthenticationStore, RelationshipStore, ChannelActionCreators, FluxDispatcher, RestAPI, FriendsStore, IconUtils, Menu, Popout, React, Select, SnowflakeUtils, UserProfileStore, UserStore, openUserProfileModal } from "@webpack/common";
 import { showToast, Toasts } from "./lib/toast";
 import { Button } from "@components/Button";
-import { openUserProfileModal } from "@webpack/common";
+
 
 import nitroBronze from "file://./nitro/bronze.png?base64";
 import nitroDiamond from "file://./nitro/diamond.png?base64";
