@@ -1,3 +1,5 @@
+/* stylelint-disable declaration-block-single-line-max-declarations, no-descending-specificity, no-duplicate-selectors -- legacy Discord client styles use compact grouped rules and intentional cascade layering. */
+
 /*
  * CloudCord Fake Profile editor styles
  * Copyright (c) 2026 xohus and CloudCord contributors
