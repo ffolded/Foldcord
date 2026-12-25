@@ -141,4 +141,18 @@
 .fc-addons-more { display: block; width: 100%; padding: 10px 14px; border: 1px solid var(--border-subtle); border-radius: 8px; margin: 14px 0; background: var(--background-base-lowest, var(--background-tertiary)); color: var(--text-default, var(--text-normal)); font-size: 13px; font-weight: 600; cursor: pointer; }
 .fc-addons-more:hover { background: var(--background-modifier-hover); }
 
-@media (width <= 720px) { .fc-addons-header { align-items: stretch; flex-direction: column; } .fc-addons-search { width: auto; } .fc-addons-advanced { flex-wrap: wrap; gap: 8px; } .fc-addons-grid { grid-template-columns: 1fr; } .fc-addons-store-list .fc-addons-thumb { width: 120px; } }
+@media (width <= 720px) {
+    .fc-addons-header { align-items: stretch; flex-direction: column; }
+    .fc-addons-search { width: auto; }
+    .fc-addons-advanced { flex-wrap: wrap; gap: 8px; }
+    .fc-addons-grid { grid-template-columns: 1fr; }
+    .fc-addons-store-list .fc-addons-thumb { width: 120px; }
+}
+
+@media (width <= 480px) {
+    .fc-addons-store { grid-template-columns: 1fr; }
+    .fc-addons-store-list .fc-addons-store-card { flex-direction: column; }
+    .fc-addons-store-list .fc-addons-thumb { width: auto; flex: none; }
+    .fc-addons-store-foot { flex-wrap: wrap; justify-content: flex-start; }
+    .fc-addons-store-stats { width: 100%; }
+}
