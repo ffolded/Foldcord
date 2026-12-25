@@ -38,6 +38,7 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
     const isModifiedPlugin = plugin.isModified ?? false;
 
     const isEnabled = () => isPluginEnabled(plugin.name);
+    const displayName = plugin.displayName || plugin.name;
 
     function toggleEnabled() {
         const wasEnabled = isEnabled();
@@ -128,7 +129,7 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
 
     return (
         <AddonCard
-            name={plugin.name}
+            name={displayName}
             sourceBadge={null}
             author={plugin.authors?.map(a => a.name).join(", ") || undefined}
             tooltip={tooltip}
