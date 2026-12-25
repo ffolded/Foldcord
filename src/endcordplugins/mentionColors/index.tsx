@@ -75,7 +75,7 @@ function inspectChannelMessages(channelId: string) {
                 if (ackId && msg.id <= ackId) break;
 
                 const isMe = msg.mentions?.some((u: any) => String(u.id) === String(myId));
-                const isMyRole = msg.mention_roles?.some((r: string) => myRoles.includes(r));
+                const isMyRole = msg.mentionRoles?.some((r: string) => myRoles.includes(r));
 
                 if (isMe || isMyRole) {
                     foundDirect = true;
@@ -184,7 +184,7 @@ function onMessageCreate(event: any) {
         const guildId = message.guild_id ?? channel?.guild_id;
         const isMeMentioned = Boolean(message.mentions?.some((u: any) => String(u.id) === String(myId)));
         const myRoles = guildId ? (GuildMemberStore.getMember(guildId, myId)?.roles ?? []) : [];
-        const isRoleMentioned = Boolean(message.mention_roles?.some((r: string) => myRoles.includes(r)));
+        const isRoleMentioned = Boolean(message.mentionRoles?.some((r: string) => myRoles.includes(r)));
 
         if (isMeMentioned || isRoleMentioned) {
             directMentionChannels.add(channelId);
