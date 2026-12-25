@@ -14,7 +14,7 @@ This document records the first product audit and the direction for the ongoing 
 
 The public CloudCord experience makes several product areas easy to discover: downloads and platform notes, plugin and theme catalogs, first-run guidance, profile customization, troubleshooting, changelog, and creator documentation.
 
-The desktop client also separates major settings areas and gives add-ons consistent descriptions and enable controls. Its profile editor groups related controls and provides a preview alongside the editor.
+The desktop client also separates major settings areas and gives add-ons consistent descriptions and enable controls. CloudCord's profile editor is a separate, independently authored feature; preserve its original name, authorship, source, and notices when integrating it.
 
 Lolcord can independently use these general product patterns. CloudCord-owned assets may be reused where the owner has explicitly authorized it; preserve source attribution and all third-party license and copyright notices. Do not copy CloudCord site copy or private implementation details.
 
@@ -26,13 +26,11 @@ Lolcord can independently use these general product patterns. CloudCord-owned as
 - Apply the same design tokens to the client home, profile editor, and installer.
 - Replace Foldcord product-facing labels without removing third-party attribution or historical migration keys.
 
-### 2. Profile Studio
-- Keep personal avatar, banner, display name, biography, color, and profile-layout editing.
-- Improve the live preview, field validation, image feedback, and responsive layout.
-- Add dependable local presets and explicit import/export.
-- Keep local data local by default and explain exactly what export or sharing actions do.
-- Do not depend on CloudCord-hosted endpoints unless the service owner has explicitly authorized the integration and its data handling has been reviewed.
-- Do not represent cosmetic previews as real Discord subscriptions, official badges, or account privileges.
+### 2. CloudCord Fake Profile integration
+- Keep the original CloudCord Fake Profile plugin as a separately credited feature; do not rename it into a Lolcord-made editor or rewrite its upstream source without an explicit need.
+- Preserve its original author attribution, license notices, service requirements, and existing storage behavior.
+- Use CloudCord-hosted endpoints only with the service owner's authorization and keep local-save versus shared-save behavior clear.
+- Ensure cosmetic simulations remain clearly distinct from real Discord subscriptions, official badges, or account privileges.
 
 ### 3. Add-ons
 - Improve search, filtering, sorting, categories, compatibility notes, and descriptions.
@@ -58,7 +56,7 @@ Lolcord can independently use these general product patterns. CloudCord-owned as
 
 - The repository is a fork of Foldcord. Preserve its historical identifiers and migration keys while keeping the visible product identity Lolcord.
 - Package metadata and installer branding now identify the product as Lolcord; preserve internal upstream identifiers where compatibility requires them.
-- The Fake Profile implementation is already in `src/foldcordplugins/fakeProfile/`.
+- The CloudCord Fake Profile implementation is already in `src/foldcordplugins/fakeProfile/` and is retained as a separately credited plugin, not a Lolcord-made Profile Studio.
 - That implementation references `getcloudcord.com` for profile sync, custom badges, custom connections/previews, shared profiles, and templates. Keep those integrations only while the service owner authorizes them; disclose that the Discord user ID, profile fields, and images are uploaded, explain how sharing works, and show how users can keep changes local.
 - Storage keys containing historical CloudCord/Foldcord names should not be renamed casually; migration must preserve existing user data.
 - The installer currently has a Windows-oriented build path. Other platform support needs separate verification.
