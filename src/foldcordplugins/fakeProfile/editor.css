@@ -281,3 +281,18 @@ textarea.cpx-input { min-height: 96px; resize: vertical; line-height: 1.45; }
 .cpx-tpl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .cpx-tpl-chip { border: 1px solid var(--cpx-border, rgba(255,255,255,.12)); background: transparent; color: var(--cpx-muted); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .cpx-tpl-chip[aria-pressed="true"] { color: #fff; background: var(--brand-500, #5865f2); border-color: transparent; }
+
+
+/* Lolcord Profile Studio disclosure: keep privacy and preview limits visible. */
+.cpx-notice {
+    margin: 0 20px 12px;
+    padding: 11px 14px;
+    border: 1px solid var(--cpx-border, var(--border-subtle));
+    border-radius: 9px;
+    background: var(--background-secondary, #202329);
+    color: var(--text-muted, #b5bac1);
+    font-size: 12px;
+    line-height: 1.55;
+}
+.cpx-notice strong { color: var(--text-normal, #f2f3f5); font-weight: 700; }
+@media (max-width: 680px) { .cpx-notice { margin: 0 12px 10px; } }
