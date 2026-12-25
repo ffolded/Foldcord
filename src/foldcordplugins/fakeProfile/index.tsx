@@ -1983,7 +1983,7 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
                     return { username: shared?.username || user?.username || "", displayName: shared?.globalName || user?.globalName || "", avatar: shared?.avatar || (user ? IconUtils.getUserAvatarURL(user) : ""), banner: shared?.banner || customDiscordMediaURL("banners", userId, profile?.banner ?? (user as any)?.banner), bio: shared?.bio || profile?.bio || "", badges: user ? badgeLayoutRows(shared || {}, userId).map(badge => ({ name: badge.description || badge.key || "Badge", icon: badge.iconSrc || "" })) : [] };
                 }} />
             </Section>
-            <Section title="Custom images & badges" description="Upload cosmetic badges, profile pictures and banners for compatible profile previews.">
+            <Section title="Custom images & badges" description="Upload cosmetic badges, profile pictures and banners to getcloudcord.com for compatible profile previews.">
                 <div className="cpx-inline"><button type="button" className="cpx-btn" onClick={() => window.open("https://getcloudcord.com/upload", "_blank", "noopener,noreferrer")}>Open upload page</button></div>
             </Section>
         </>
