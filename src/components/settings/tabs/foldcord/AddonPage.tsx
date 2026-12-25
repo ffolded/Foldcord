@@ -464,10 +464,11 @@ export function ThemesPage() {
                             {visibleBrowse.map(t => {
                                 const have = installedFiles.has(t.file_name);
                                 const source = safeHttpsUrl(t.latest_source_url);
+                                const thumbnail = safeThemeThumbnail(t.thumbnail_url);
                                 return (
                                     <div key={t.id} className={cl("store-card")}>
                                         <div className={cl("thumb")}>
-                                            {safeThemeThumbnail(t.thumbnail_url) && <img src={safeThemeThumbnail(t.thumbnail_url)!} alt="" loading="lazy" referrerPolicy="no-referrer" />}
+                                            {thumbnail && <img src={thumbnail} alt="" loading="lazy" referrerPolicy="no-referrer" />}
                                         </div>
                                         <div className={cl("store-body")}>
                                             <div className={cl("store-name")}>{t.name}<span className={cl("version")}>v{t.version}</span></div>
