@@ -96,6 +96,7 @@
 .fc-addons-advanced { gap: 14px; }
 .fc-addons-icon-btn, .fc-addons-view { display: grid; place-items: center; padding: 4px; border-radius: 4px; background: none; color: var(--interactive-normal, var(--text-muted)); cursor: pointer; }
 .fc-addons-icon-btn:hover, .fc-addons-view:hover { color: var(--interactive-hover, var(--text-default)); background: var(--background-modifier-hover); }
+.fc-addons-icon-btn:disabled, .fc-addons-remove:disabled, .fc-addons-install:disabled { opacity: .5; cursor: not-allowed; }
 .fc-addons-view-on, .fc-addons-view-on:hover { color: #17191d; background: var(--fc-accent); }
 .fc-addons-select { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
 .fc-addons-select select { padding: 4px 6px; border: 0; border-radius: 4px; outline: 0; font-size: 13px; color: var(--text-default, var(--text-normal)); background: var(--background-base-lowest, var(--background-tertiary)); }
