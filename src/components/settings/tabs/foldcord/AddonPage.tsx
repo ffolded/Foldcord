@@ -252,7 +252,7 @@ export function ThemesPage() {
         try {
             setThemes(await VencordNative.themes.getThemesList());
         } catch (error) {
-            setThemesError(String(error?.message ?? error));
+            setThemesError(error instanceof Error ? error.message : String(error));
         } finally {
             setThemesLoading(false);
         }
