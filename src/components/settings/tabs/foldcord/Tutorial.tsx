@@ -11,23 +11,23 @@ import { classNameFactory } from "@utils/css";
 import { ModalRoot, ModalSize, openModal } from "@utils/modal";
 import { SettingsRouter, useEffect, useState } from "@webpack/common";
 
-import logo from "file://logo-white.png?base64";
+import logo from "file://./lolcord-mark.svg?base64";
 import sidebarShot from "file://tutorial/1-sidebar.webp?base64";
 import pluginsShot from "file://tutorial/2-plugins.webp?base64";
 import themesShot from "file://tutorial/3-themes.webp?base64";
 
 const cl = classNameFactory("fc-tut-");
 const Root = ModalRoot as any;
-const SEEN_KEY = "Foldcord_tutorialSeen";
+const SEEN_KEY = "Foldcord_tutorialSeen"; // Preserve the existing key so returning users do not see the tour again.
 
 const STEPS: { title: string; body: string; image?: string; }[] = [
     {
-        title: "Welcome to Foldcord",
+        title: "Welcome to Lolcord",
         body: "Hundreds of plugins and a whole theme store, kept light. Here's a quick look around. It takes about 20 seconds.",
     },
     {
         title: "Two places to know",
-        body: "Open User Settings. Foldcord holds your home page and settings. Addons is where your plugins and themes live.",
+        body: "Open User Settings. Lolcord holds your home page and settings. Addons is where your plugins and themes live.",
         image: "data:image/webp;base64," + sidebarShot,
     },
     {
@@ -42,7 +42,7 @@ const STEPS: { title: string; body: string; image?: string; }[] = [
     },
     {
         title: "You're all set",
-        body: "You can replay this tour any time from Foldcord → Home.",
+        body: "You can replay this tour any time from Lolcord → Home.",
     },
 ];
 
@@ -76,7 +76,7 @@ function Tutorial({ transitionState, onClose }: { transitionState: any; onClose(
                         : (
                             <div className={cl("hero")}>
                                 <div className={cl("glow")} />
-                                <img className={cl("logo")} src={`data:image/png;base64,${logo}`} alt="" draggable={false} />
+                                <img className={cl("logo")} src={`data:image/svg+xml;base64,${logo}`} alt="" draggable={false} />
                             </div>
                         )}
                 </div>
