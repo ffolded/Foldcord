@@ -135,7 +135,7 @@ export function Updatable(props: CommonProps) {
                 </>
             ) : (
                 <Paragraph>
-                    You're running the latest version of Foldcord.
+                    You're running the latest version of Lolcord.
                 </Paragraph>
             )}
         </>
