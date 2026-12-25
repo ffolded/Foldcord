@@ -254,7 +254,12 @@ export function ThemesPage() {
     const install = async (t: StoreTheme) => {
         setBusy(t.file_name);
         try {
-            await Native.installTheme(t.latest_source_url, t.file_name);
+            const source = new URL(t.latest_source_url);
+            if (source.protocol !== "https:") throw new Error("Theme downloads must use HTTPS.");
+            if (!/^[a-z0-9][a-z0-9._-]*\.css$/i.test(t.file_name) || t.file_name.includes("..")) {
+                throw new Error("The theme filename is not safe.");
+            }
+            await Native.installTheme(source.toString(), t.file_name);
             await refresh();
             setOn(t.file_name, true);
         } catch (e) {
