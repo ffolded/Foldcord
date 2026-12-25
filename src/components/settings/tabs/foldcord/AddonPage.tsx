@@ -177,7 +177,7 @@ interface StoreTheme {
 const Native = VencordNative.pluginHelpers.FoldcordCore as PluginNative<typeof import("../../../../foldcordplugins/foldcordCore/native")>;
 
 let storeCache: StoreTheme[] | null = null;
-const safeThemeFileName = (value: string) => /^[a-z0-9][a-z0-9._-]*\.css$/i.test(value) && !value.includes("..");
+const safeThemeFileName = (value: string) => /^[a-z0-9][a-z0-9._-]*\.theme\.css$/i.test(value) && !value.includes("..");
 const isStoreTheme = (value: unknown): value is StoreTheme => {
     if (!value || typeof value !== "object") return false;
     const theme = value as Partial<StoreTheme>;
