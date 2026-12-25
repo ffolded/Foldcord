@@ -25,6 +25,14 @@ import BackupAndRestoreTab from "../sync/BackupAndRestoreTab";
 import UpdaterTab from "../updater";
 import VencordTab from "../vencord";
 import logo from "file://logo-white.png?base64";
+import cloudCordPlugins from "file://./cloudcord-icons/plugins.svg?base64";
+import cloudCordThemes from "file://./cloudcord-icons/themes.svg?base64";
+import cloudCordSync from "file://./cloudcord-icons/cloud-sync.svg?base64";
+
+const cloudCordIcon = (source: string) => `data:image/svg+xml;base64,${source}`;
+const CloudCordSyncIcon = ({ width = 16, height = 16, className }: IconProps) => (
+    <img src={cloudCordIcon(cloudCordSync)} width={width} height={height} className={className} alt="" draggable={false} />
+);
 
 const cl = classNameFactory("fc-");
 export const FOLDCORD_LOGO = `data:image/png;base64,${logo}`;
@@ -52,10 +60,10 @@ const TourIcon = () => (
 
 const openAddons = () => SettingsRouter.openUserSettings("foldcord_addons_panel");
 
-function AddonTile({ title, count, sub, onClick }: { title: string; count: number | string; sub: string; onClick(): void; }) {
+function AddonTile({ title, count, sub, onClick, icon }: { title: string; count: number | string; sub: string; onClick(): void; icon?: string; }) {
     return (
         <button className={cl("tile")} onClick={onClick}>
-            <span className={cl("tile-count")}>{count}</span>
+            {icon && <img className={cl("tile-icon")} src={icon} alt="" draggable={false} />}\n            <span className={cl("tile-count")}>{count}</span>
             <span className={cl("tile-title")}>{title}</span>
             <span className={cl("tile-sub")}>{sub}</span>
         </button>
@@ -79,8 +87,8 @@ function HomeTab() {
 
             <div className={cl("label")}>Addons</div>
             <div className={cl("tiles")}>
-                <AddonTile title="Plugins" count={userFacing.length} sub={enabledCount + " enabled"} onClick={openAddons} />
-                <AddonTile title="Themes" count={enabledThemes.length + themeLinks.length} sub="in use" onClick={openAddons} />
+                <AddonTile title="Plugins" count={userFacing.length} sub={enabledCount + " enabled"} onClick={openAddons} icon={cloudCordIcon(cloudCordPlugins)} />
+                <AddonTile title="Themes" count={enabledThemes.length + themeLinks.length} sub="in use" onClick={openAddons} icon={cloudCordIcon(cloudCordThemes)} />
             </div>
 
             <div className={cl("label")}>Quick actions</div>
@@ -150,7 +158,7 @@ const FoldcordPage = () => <TabbedPage tabs={[
     ["Settings", VencordTab, MainSettingsIcon],
     ["Updater", UpdaterTab, UpdaterIcon],
     ["Changelog", ChangelogTab, LogIcon],
-    ["Backup", BackupAndRestoreTab, BackupRestoreIcon],
+    ["Backup", BackupAndRestoreTab, CloudCordSyncIcon],
     ["Patch Helper", PatchHelperTab, PatchHelperIcon],
 ]} />;
 
