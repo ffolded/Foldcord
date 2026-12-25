@@ -213,6 +213,17 @@ const safeHttpsUrl = (value: string) => {
     }
 };
 
+/** Theme thumbnails are served by the BetterDiscord catalog; reject unsafe or off-origin URLs. */
+const safeThemeThumbnail = (value: string | null) => {
+    if (!value) return null;
+    try {
+        const url = new URL(value, "https://betterdiscord.app");
+        return url.protocol === "https:" && url.hostname === "betterdiscord.app" ? url.toString() : null;
+    } catch {
+        return null;
+    }
+};
+
 /**
  * Most BetterDiscord themes @import their real stylesheet (plus images and fonts) from the
  * author's site, which Discord's CSP blocks. Ask the user to allow those sites, once per site,
@@ -456,7 +467,7 @@ export function ThemesPage() {
                                 return (
                                     <div key={t.id} className={cl("store-card")}>
                                         <div className={cl("thumb")}>
-                                            {t.thumbnail_url && <img src={"https://betterdiscord.app" + t.thumbnail_url} alt="" loading="lazy" />}
+                                            {safeThemeThumbnail(t.thumbnail_url) && <img src={safeThemeThumbnail(t.thumbnail_url)!} alt="" loading="lazy" referrerPolicy="no-referrer" />}
                                         </div>
                                         <div className={cl("store-body")}>
                                             <div className={cl("store-name")}>{t.name}<span className={cl("version")}>v{t.version}</span></div>
