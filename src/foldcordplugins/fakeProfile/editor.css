@@ -300,7 +300,8 @@ textarea.cpx-input { min-height: 96px; resize: vertical; line-height: 1.45; }
     line-height: 1.55;
 }
 .cpx-notice strong { color: var(--text-normal, #f2f3f5); font-weight: 700; }
-@media (max-width: 680px) { .cpx-notice { margin: 0 12px 10px; } }
+
+@media (width <= 680px) { .cpx-notice { margin: 0 12px 10px; } }
 
 
 /* Keep Lolcord's Profile Studio controls in the same restrained monochrome system. */
