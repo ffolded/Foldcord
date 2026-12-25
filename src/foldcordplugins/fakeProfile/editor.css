@@ -1,5 +1,3 @@
-/* stylelint-disable declaration-block-single-line-max-declarations, no-descending-specificity, no-duplicate-selectors -- legacy Discord client styles use compact grouped rules and intentional cascade layering. */
-
 /*
  * CloudCord Fake Profile editor styles
  * Copyright (c) 2026 xohus and CloudCord contributors
@@ -11,7 +9,6 @@
 .cpx-root {
     --cpx-gap: 16px;
     --cpx-radius: 10px;
-
     /* Discord renamed its colour variables; try the new names first and keep a solid fallback. */
     --cpx-bg: var(--modal-background, var(--background-base-low, var(--background-primary, #313338)));
     --cpx-surface: var(--background-base-lower, var(--background-secondary, #2b2d31));
@@ -147,23 +144,15 @@ textarea.cpx-input { min-height: 96px; resize: vertical; line-height: 1.45; }
 
 .cpx-root button:focus-visible, .cpx-root select:focus-visible, .cpx-root input:focus-visible, .cpx-root textarea:focus-visible { outline: 2px solid var(--cpx-brand); outline-offset: 2px; }
 
-@media (width <= 1000px) {
-    .cpx-layout { grid-template-columns: 152px minmax(0, 1fr) 240px; }
-    .cpx-panel { padding: 18px 16px 28px; }
-    .cpx-preview { padding: 16px 12px; }
-}
-
-@media (width <= 800px) {
+@media (max-width: 1000px) {
     .cpx-layout { grid-template-columns: 160px minmax(0, 1fr); }
     .cpx-preview { display: none; }
 }
-
-@media (width <= 680px) {
+@media (max-width: 680px) {
     .cpx-layout { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
     .cpx-tabs { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--cpx-border); padding: 8px; }
     .cpx-tab { width: auto; white-space: nowrap; }
 }
-
 @media (prefers-reduced-motion: reduce) { .cpx-switch, .cpx-switch-thumb, .cpx-btn { transition: none; } }
 
 /* Pickers grow with the panel; no nested scroll areas. */
@@ -208,7 +197,7 @@ textarea.cpx-input { min-height: 96px; resize: vertical; line-height: 1.45; }
 .cpx-social-names { display: flex; flex-direction: column; min-width: 0; }
 .cpx-social-names strong, .cpx-social-names .cpx-hint { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cpx-service { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 8px; background: #4e5058; color: #fff; font-size: 12px; font-weight: 800; }
-.cpx-service-steam { background: #1b2838; } .cpx-service-youtube { background: #f03; } .cpx-service-roblox { background: #393b3d; }
+.cpx-service-steam { background: #1b2838; } .cpx-service-youtube { background: #ff0033; } .cpx-service-roblox { background: #393b3d; }
 .cpx-service-twitch { background: #9146ff; } .cpx-service-github { background: #24292f; } .cpx-service-spotify { background: #1db954; }
 .cpx-service-x { background: #000; } .cpx-service-reddit { background: #ff4500; }
 .cpx-social-editor { display: flex; flex-direction: column; gap: 16px; padding: 16px; border-radius: var(--cpx-radius); background: var(--cpx-surface); }
@@ -280,7 +269,7 @@ textarea.cpx-input { min-height: 96px; resize: vertical; line-height: 1.45; }
 
 /* Templates tab */
 .cpx-tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
-.cpx-tpl-card { display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; background: var(--cpx-surface); border: 1px solid var(--cpx-border, rgb(255 255 255 / 8%)); }
+.cpx-tpl-card { display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; background: var(--cpx-surface); border: 1px solid var(--cpx-border, rgba(255,255,255,.08)); }
 .cpx-tpl-banner { height: 72px; background: var(--cpx-tpl-accent, #5865f2) center / cover no-repeat; }
 .cpx-tpl-avatar { width: 56px; height: 56px; margin: -30px 0 0 12px; border-radius: 50%; border: 4px solid var(--cpx-surface); background: #2b2d31; overflow: hidden; }
 .cpx-tpl-avatar img { width: 100%; height: 100%; object-fit: cover; }
@@ -290,38 +279,5 @@ textarea.cpx-input { min-height: 96px; resize: vertical; line-height: 1.45; }
 .cpx-tpl-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 8px; }
 .cpx-tpl-actions .cpx-btn { flex: 1; padding: 0 8px; }
 .cpx-tpl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.cpx-tpl-chip { border: 1px solid var(--cpx-border, rgb(255 255 255 / 12%)); background: transparent; color: var(--cpx-muted); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.cpx-tpl-chip { border: 1px solid var(--cpx-border, rgba(255,255,255,.12)); background: transparent; color: var(--cpx-muted); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .cpx-tpl-chip[aria-pressed="true"] { color: #fff; background: var(--brand-500, #5865f2); border-color: transparent; }
-
-
-/* Lolcord Profile Studio disclosure: keep privacy and preview limits visible. */
-.cpx-notice {
-    margin: 0 20px 12px;
-    padding: 11px 14px;
-    border: 1px solid var(--cpx-border, var(--border-subtle));
-    border-radius: 9px;
-    background: var(--background-secondary, #202329);
-    color: var(--text-muted, #b5bac1);
-    font-size: 12px;
-    line-height: 1.55;
-}
-.cpx-notice strong { color: var(--text-normal, #f2f3f5); font-weight: 700; }
-
-@media (width <= 680px) { .cpx-notice { margin: 0 12px 10px; } }
-
-
-/* Keep Lolcord's Profile Studio controls in the same restrained monochrome system. */
-.cpx-root {
-    --brand-experiment: #cbd0d7;
-    --brand-500: #cbd0d7;
-    --cpx-brand: #cbd0d7;
-}
-
-.cpx-root .cp-content,
-.cpx-root .cp-header,
-.cpx-root .cp-footer,
-.cpx-root .cp-account-selector-header,
-.cpx-root .cp-account-selector-inline {
-    --cp-blurple: #cbd0d7;
-    --cp-blurple-hover: #e7eaee;
-}
