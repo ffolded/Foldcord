@@ -81,7 +81,7 @@ function HomeTab() {
             <div className={cl("hero")}>
                 <img src={FOLDCORD_LOGO} className={cl("hero-logo")} alt="" />
                 <div className={cl("hero-text")}>
-                    <div className={cl("hero-title")}>Foldcord</div>
+                    <div className={cl("hero-title")}>Lolcord</div>
                     <div className={cl("hero-sub")}>{enabledCount} of {userFacing.length} plugins on</div>
                 </div>
             </div>
@@ -118,7 +118,7 @@ function HomeTab() {
                 })}
             </div>
 
-            <p className={cl("license")}>© 2026 Foldcord. Other parts are under their own licenses.</p>
+            <p className={cl("license")}>Lolcord is an independent Discord client mod. Third-party components retain their own licenses.</p>
         </SettingsTab>
     );
 }
@@ -169,4 +169,4 @@ const AddonsPage = () => <TabbedPage tabs={[
 ]} />;
 
 export const AddonsTab = wrapTab(AddonsPage, "Addons");
-export default wrapTab(FoldcordPage, "Foldcord");
+export default wrapTab(FoldcordPage, "Lolcord");
