@@ -48,8 +48,8 @@ function EquibopSection() {
     return (
         <Flex className={Margins.bottom20} flexDirection="column" gap="1em">
             <Card variant="brand">
-                <Heading tag="h3" className={Margins.bottom8}>Equibop & Foldcord</Heading>
-                <Paragraph>Equibop and Foldcord are two separate things. This updater is for Foldcord.</Paragraph>
+                <Heading tag="h3" className={Margins.bottom8}>Equibop & Lolcord</Heading>
+                <Paragraph>Equibop and Lolcord are two separate things. This updater is for Lolcord.</Paragraph>
                 <Paragraph className={Margins.top8}>
                     You receive separate popups for Equibop updates. You can also manually update by installing the <Link href="https://equibop.org/install">latest version</Link>.
                 </Paragraph>
@@ -88,20 +88,20 @@ function Updater() {
             {/* Foldcord: Equibop section removed */}
             <Heading className={Margins.top16}>Update Preferences</Heading>
             <Paragraph className={Margins.bottom20}>
-                Control how Foldcord keeps itself up to date. You can choose to update automatically in the background or be notified when new updates are available.
+                Control how Lolcord keeps itself up to date. You can choose to update automatically in the background or be notified when new updates are available.
             </Paragraph>
 
             <div className="vc-settings-switches">
                 <FormSwitch
                     title="Automatically update"
-                    description="When enabled, Foldcord will automatically download and install updates in the background without asking for confirmation. You'll need to restart Discord to apply the changes."
+                    description="When enabled, Lolcord will automatically download and install updates in the background without asking for confirmation. You'll need to restart Discord to apply the changes."
                     value={settings.autoUpdate}
                     onChange={(v: boolean) => settings.autoUpdate = v}
                     hideBorder
                 />
                 <FormSwitch
                     title="Get notified when an automatic update completes"
-                    description="Receive a notification when Foldcord finishes downloading an update in the background, so you know when to restart Discord."
+                    description="Receive a notification when Lolcord finishes downloading an update in the background, so you know when to restart Discord."
                     value={settings.autoUpdateNotification}
                     onChange={(v: boolean) => settings.autoUpdateNotification = v}
                     disabled={!settings.autoUpdate}
@@ -113,7 +113,7 @@ function Updater() {
 
             <Heading className={Margins.top20}>Repository</Heading>
             <Paragraph className={Margins.bottom8}>
-                This is the GitHub repository where Foldcord fetches updates from.
+                This is the GitHub repository where Lolcord fetches updates from.
             </Paragraph>
             <Paragraph color="text-subtle">
                 {repoPending
