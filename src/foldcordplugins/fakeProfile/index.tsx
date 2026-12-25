@@ -17,10 +17,10 @@ import { localStorage } from "@utils/localStorage";
 import { ModalContent as _ModalContent, ModalFooter as _ModalFooter, ModalHeader as _ModalHeader, ModalRoot as _ModalRoot, openModal } from "@utils/modal";
 import { findByCodeLazy, findByProps, findStoreLazy } from "@webpack";
 
-import { Current, installPresenceHooks, installTagIconSwap, loadCatalog, NameplateEditor, onCatalogLoaded, PickerGrid, ProfileEffectEditor, profileEffectFor, ProfileFrameEditor, refreshPresence, StatusEditor, TagIconEditor, uninstallPresenceHooks, uninstallTagIconSwap } from "./cosmetics";
+import { Current, installPresenceHooks, installTagIconSwap, loadCatalog, nameplateAssetURL, NameplateEditor, onCatalogLoaded, PickerGrid, ProfileEffectEditor, profileEffectFor, ProfileFrameEditor, refreshPresence, StatusEditor, TagIconEditor, uninstallPresenceHooks, uninstallTagIconSwap } from "./cosmetics";
 import { CustomSocialEditor, openSocialDetail } from "./CustomSocial";
 import decorationCatalog from "./decorations.json";
-import { ColorField, DiscordProfileCard, Grid2, ImageField, Section, SelectField, Switch, TabId, TabList, TextField } from "./editorUi";
+import { ColorField, DiscordProfileCard, Grid2, ImageField, ProfilePreview, Section, SelectField, Switch, TabId, TabList, TextField } from "./editorUi";
 import { addFakeRequest, fakeGiftFor, hasFakeRequest, isFakeNitroActive, refreshFakeNitro, removeFakeRequest, setProfileNitroSource, startExtras, stopExtras } from "./extras";
 import { applyBadgeLayout, badgeLayoutKey, defaultBadgeOrder, moveBadgeOrder } from "./lib/BadgeLayout";
 import { installNativeSocialHooks } from "./lib/nativeSocialHooks";
@@ -2015,6 +2015,16 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
             <div className="cpx-layout">
                 <TabList value={tab} onChange={setTab} />
                 <div className="cpx-panel" id="cpx-panel" role="tabpanel" aria-labelledby={`cpx-tab-${tab}`} key={tab}>{panels[tab]}</div>
+                <ProfilePreview
+                    data={data}
+                    fallbackName={selectedUser?.globalName || selectedUser?.username || "You"}
+                    fallbackUsername={selectedUser?.username || "username"}
+                    fallbackAvatar={fallbackAvatar}
+                    decorationUrl={currentDecoration?.url}
+                    nameplateUrl={data.nameplate?.asset ? nameplateAssetURL(data.nameplate.asset) : undefined}
+                    effectName={catalogData?.effects.find(item => item.skuId === data.profileEffect?.skuId)?.title}
+                    frameName={catalogData?.frames.find(item => item.skuId === data.profileFrame?.skuId)?.label}
+                />
             </div>
         </ModalContent>
 
