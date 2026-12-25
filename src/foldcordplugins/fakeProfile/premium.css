@@ -1,3 +1,5 @@
+/* stylelint-disable declaration-block-single-line-max-declarations, no-descending-specificity, no-duplicate-selectors -- legacy Discord client styles use compact grouped rules and intentional cascade layering. */
+
 /*
  * Foldcord: clean, fully rounded skin for the Fake Profile editor, layered over editor.css.
  * Flat colours only: no gradients, no glow, no preview panel.
