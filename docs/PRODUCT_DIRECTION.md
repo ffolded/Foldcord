@@ -57,7 +57,7 @@ Lolcord can independently use these general product patterns. CloudCord-owned as
 
 ## Initial code findings
 
-- The repository is a fork of Foldcord and still has Foldcord product-facing text in its README and settings home.
+- The repository is a fork of Foldcord. Preserve its historical identifiers and migration keys while keeping the visible product identity Lolcord.
 - The package metadata still identifies the package as Equicord.
 - The Fake Profile implementation is already in `src/foldcordplugins/fakeProfile/`.
 - That implementation references `getcloudcord.com` for profile sync, custom badges, custom connections/previews, shared profiles, and templates. Keep those integrations only while the service owner authorizes them; disclose that the Discord user ID, profile fields, and images are uploaded, explain how sharing works, and show how users can keep changes local.
