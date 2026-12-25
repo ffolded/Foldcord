@@ -1,17 +1,17 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { findGroupChildrenByChildId, NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { isPluginEnabled } from "@api/PluginManager";
-import { Message, Sticker } from "@vencord/discord-types";
 import ExpressionClonerPlugin from "@endcordplugins/expressionCloner";
 import { Devs } from "@utils/constants";
 import { copyWithToast } from "@utils/discord";
 import { t } from "@utils/i18n";
 import definePlugin from "@utils/types";
+import { Message, Sticker } from "@vencord/discord-types";
 import { Menu, React, StickersStore } from "@webpack/common";
 
 const StickerExt = [undefined, "png", "png", "json", "gif"] as const;

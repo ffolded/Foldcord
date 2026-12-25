@@ -1,11 +1,11 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import type { Channel, Guild } from "@vencord/discord-types";
 import { chooseFile, saveFile } from "@utils/web";
+import type { Channel, Guild } from "@vencord/discord-types";
 import { ChannelStore, Constants } from "@webpack/common";
 
 import { request } from "./api";

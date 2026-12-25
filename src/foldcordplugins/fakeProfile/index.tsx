@@ -1,37 +1,34 @@
 /*
- * CloudCord Fake Profile
- * Copyright (c) 2026 xohus and CloudCord contributors
- * Based on the Custom Profile / FakeProfile plugin from Sincord, the same code also
- * ships as customProfile in Endcord (github.com/Endcord/Endcord, since 2026-07-15).
- * Portions copyright (c) 2026 Sincord contributors and Endcord contributors
+ * Vencord, a Discord client mod
+ * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { logger } from "./logger";
-import { profileStorage, ProfileStorageKey } from "./storage";
 import "./style.css";
 import "./editor.css";
 import "./premium.css";
-import decorationCatalog from "./decorations.json";
-import { CustomSocialEditor, openSocialDetail } from "./CustomSocial";
-import { ColorField, DiscordProfileCard, Grid2, ImageField, ProfilePreview, Section, SelectField, Switch, TabId, TabList, TextField } from "./editorUi";
-import { Current, installPresenceHooks, installTagIconSwap, loadCatalog, NameplateEditor, PickerGrid, onCatalogLoaded, ProfileEffectEditor, profileEffectFor, ProfileFrameEditor, refreshPresence, StatusEditor, TagIconEditor, uninstallPresenceHooks, uninstallTagIconSwap } from "./cosmetics";
-import { popNotice, showNotice } from "@api/Notices";
-import { installNativeSocialHooks } from "./lib/nativeSocialHooks";
-import { appearanceOptions, availableServerTags, Catalog, customDiscordMediaURL, nameplateAssetURL, nativeCollectibles, customSocialValidationErrors, nativeSocialProfile, nativeProfileAppearance, normalizeProfileAppearance, ProfileAppearance } from "./lib/profileAppearance";
-import { findByCodeLazy, findByProps, findStoreLazy } from "@webpack";
-import { fetchProfileResponse } from "./lib/profileSyncNetwork";
 
 import { ProfileBadge } from "@api/Badges";
-import { applyBadgeLayout, badgeLayoutKey, defaultBadgeOrder, moveBadgeOrder } from "./lib/BadgeLayout";
 import { addContextMenuPatch, NavContextMenuPatchCallback, removeContextMenuPatch } from "@api/ContextMenu";
 import { addHeaderBarButton, HeaderBarButton, removeHeaderBarButton } from "@api/HeaderBar";
 import { DataStore } from "@api/index";
+import { popNotice, showNotice } from "@api/Notices";
 import { localStorage } from "@utils/localStorage";
-import { isRealProfileView, setRealProfileView } from "./lib/realProfileView";
-
-import { addFakeRequest, fakeGiftFor, hasFakeRequest, isFakeNitroActive, refreshFakeNitro, removeFakeRequest, setProfileNitroSource, startExtras, stopExtras } from "./extras";
 import { ModalContent as _ModalContent, ModalFooter as _ModalFooter, ModalHeader as _ModalHeader, ModalRoot as _ModalRoot, openModal } from "@utils/modal";
+import { findByCodeLazy, findByProps, findStoreLazy } from "@webpack";
+
+import { Current, installPresenceHooks, installTagIconSwap, loadCatalog, NameplateEditor, onCatalogLoaded, PickerGrid, ProfileEffectEditor, profileEffectFor, ProfileFrameEditor, refreshPresence, StatusEditor, TagIconEditor, uninstallPresenceHooks, uninstallTagIconSwap } from "./cosmetics";
+import { CustomSocialEditor, openSocialDetail } from "./CustomSocial";
+import decorationCatalog from "./decorations.json";
+import { ColorField, DiscordProfileCard, Grid2, ImageField, Section, SelectField, Switch, TabId, TabList, TextField } from "./editorUi";
+import { addFakeRequest, fakeGiftFor, hasFakeRequest, isFakeNitroActive, refreshFakeNitro, removeFakeRequest, setProfileNitroSource, startExtras, stopExtras } from "./extras";
+import { applyBadgeLayout, badgeLayoutKey, defaultBadgeOrder, moveBadgeOrder } from "./lib/BadgeLayout";
+import { installNativeSocialHooks } from "./lib/nativeSocialHooks";
+import { appearanceOptions, availableServerTags, Catalog, customDiscordMediaURL, customSocialValidationErrors, nativeCollectibles, nativeProfileAppearance, nativeSocialProfile, normalizeProfileAppearance, ProfileAppearance } from "./lib/profileAppearance";
+import { fetchProfileResponse } from "./lib/profileSyncNetwork";
+import { isRealProfileView, setRealProfileView } from "./lib/realProfileView";
+import { logger } from "./logger";
+import { profileStorage, ProfileStorageKey } from "./storage";
 
 const ModalRoot = _ModalRoot as any;
 const ModalHeader = _ModalHeader as any;
@@ -39,12 +36,9 @@ const ModalContent = _ModalContent as any;
 const ModalFooter = _ModalFooter as any;
 // CloudCord staff badges are not shown in Foldcord.
 const CLOUDCORD_STAFF_ROLES: Record<string, string> = {};
-import definePlugin from "@utils/types";
-import { AuthenticationStore, RelationshipStore, ChannelActionCreators, FluxDispatcher, RestAPI, FriendsStore, IconUtils, Menu, Popout, React, Select, SnowflakeUtils, UserProfileStore, UserStore, openUserProfileModal } from "@webpack/common";
-import { showToast, Toasts } from "./lib/toast";
 import { Button } from "@components/Button";
-
-
+import definePlugin from "@utils/types";
+import { AuthenticationStore, ChannelActionCreators, FluxDispatcher, IconUtils, Menu, openUserProfileModal, React, RelationshipStore, RestAPI, Select, SnowflakeUtils, UserProfileStore, UserStore } from "@webpack/common";
 import nitroBronze from "file://./nitro/bronze.png?base64";
 import nitroDiamond from "file://./nitro/diamond.png?base64";
 import nitroEmerald from "file://./nitro/emerald.png?base64";
@@ -53,6 +47,8 @@ import nitroOpal from "file://./nitro/opal.png?base64";
 import nitroPlatinum from "file://./nitro/platinum.png?base64";
 import nitroRuby from "file://./nitro/ruby.png?base64";
 import nitroSilver from "file://./nitro/silver.png?base64";
+
+import { showToast, Toasts } from "./lib/toast";
 
 const pngDataUrl = (source: string) => source.startsWith("data:") ? source : `data:image/png;base64,${source}`;
 
@@ -419,7 +415,6 @@ function isLightProfileColor(value: number | undefined): boolean {
 function shortProfileDate(date: Date): string {
     return date.toLocaleDateString("en-GB", { month: "2-digit", day: "2-digit", year: "numeric" });
 }
-
 
 // Discord's own badge IDs, so fake badges are handled exactly like real ones
 // (native tooltips, ordering and click actions). Gifting has no native ID.
@@ -1709,7 +1704,6 @@ function BadgePicker({ selected, onChange, nitroType, onNitroType, giftLevel, on
     </div>;
 }
 
-
 function badgeLayoutRows(data: CustomProfileData, userId: string): ProfileBadge[] {
     let native: ProfileBadge[] = [];
     try {
@@ -2223,7 +2217,6 @@ export default definePlugin({
         return viewedSharedProfile(userId, true);
     },
 
-
     filterNativeBadges(userId: string, badges: ProfileBadge[]) {
         const data = this.getBadgeLayout(userId);
         if (!data) return badges;
@@ -2725,7 +2718,7 @@ function rewriteBadgeDirectory(action: any) {
     if (!profileRuntimeActive) return false;
     const type = action?.type;
     if (type !== "BADGE_DIRECTORY_FETCH_SUCCESS" && type !== "BADGE_FETCH_SUCCESS" && type !== "BADGE_SUMMARY_FETCH_SUCCESS") return false;
-    const userId = action.userId;
+    const { userId } = action;
     try { learnBadgeInfo(Array.isArray(action.badges) ? action.badges : action.badge ? [action.badge] : []); } catch (e) { logger.warn("Learning badge info failed", e); }
     const data = userId ? profileDataFor(userId) : undefined;
     if (!data) return false;
@@ -2823,7 +2816,7 @@ const ACTIVITY_BADGES: { key: ActivityBadgeKey; badgeId: number; title: string; 
 // picked tier to Discord's by name (CloudCord's Account Age list orders Bud/Sapling differently).
 // Discord's badge-icons hash for each tier (from real owners). Mobile only loads badge
 // art from these; the few tiers nobody nearby owned fall back to CloudCord's image.
-const ACTIVITY_ICON_HASHES: Record<string, (string | null)[]> = {account_age: ["b5716cca77a6e24b20eabe4d008479a9", "d7648c523cf6322e650b4f7ea718b8a3", "73d2776a9c6d93a7e041e6fd90da86f6", "bce1cb27ae581e866dc86f9f16e4046e", "c2ff7d8d6285305f969be81c3c92dd78", "813d80b654901205a69da56b5e5ff2e4", "e9cdafeb9234bd7262e733e6072d1739", "2f766b95be1f0bfcc69404ab898cf71a", "7c078b2e82d6010fe46268ff204927de", "c478f85138cb30158637442110ab33b7"], streaming: ["30670da18925260946379b7fe10def26", "046ddc05551d3b91d269460956d81188", "dac8be3f227ad66655e402814c366f64", "852c0e2f5d2d73e75b1eabb286417acf", "f5e5b1a2820da1981084e4b719be72e7", "0b06966b175dc72c9b5eaea61003d530", "3ba1b4e528fdebfe49cd7021550e9826", "063ec3175b47664507d30feaf83dfa99", null, null], game_time: ["3efa50b9d9eff04c04a0bdd6e78b8dc0", "7f60a090de6cfe230bbc32c482fbaf2c", "054c89b927c8c8907ab652fb458fb97f", "452bbe19d924544ab70cfd8f3cc0e446", "269355d438e62bd1f45e127b34459caf", "feb9939317a21090e6dcdf410e3c3000", "db259eb9f31a389ff0aff009b704babb", "208e1bb66e311286cae364bc6f19277a", "be98f2d9a07ba288bf271b0757fbce6a", "7c57adf7939dd1132e02cb273ac07b96"], game_variety: ["f2e95dea497883ba979fbb7262df4fb1", "5df9e6c933a4255e2edd6030719da8c6", "1043a575492403efe4ec42efa451050c", "5816a47693a62f0529e53ed2fbc7f41c", "ce9ae4ae128db559173a0a29c49becd2", "b27e9974811d0c4e420724fc0e54b4b2", "68af20428336f8c018bab39206644d60", null, "33e5593de1a98a7b12aba93174357031", null]};
+const ACTIVITY_ICON_HASHES: Record<string, (string | null)[]> = { account_age: ["b5716cca77a6e24b20eabe4d008479a9", "d7648c523cf6322e650b4f7ea718b8a3", "73d2776a9c6d93a7e041e6fd90da86f6", "bce1cb27ae581e866dc86f9f16e4046e", "c2ff7d8d6285305f969be81c3c92dd78", "813d80b654901205a69da56b5e5ff2e4", "e9cdafeb9234bd7262e733e6072d1739", "2f766b95be1f0bfcc69404ab898cf71a", "7c078b2e82d6010fe46268ff204927de", "c478f85138cb30158637442110ab33b7"], streaming: ["30670da18925260946379b7fe10def26", "046ddc05551d3b91d269460956d81188", "dac8be3f227ad66655e402814c366f64", "852c0e2f5d2d73e75b1eabb286417acf", "f5e5b1a2820da1981084e4b719be72e7", "0b06966b175dc72c9b5eaea61003d530", "3ba1b4e528fdebfe49cd7021550e9826", "063ec3175b47664507d30feaf83dfa99", null, null], game_time: ["3efa50b9d9eff04c04a0bdd6e78b8dc0", "7f60a090de6cfe230bbc32c482fbaf2c", "054c89b927c8c8907ab652fb458fb97f", "452bbe19d924544ab70cfd8f3cc0e446", "269355d438e62bd1f45e127b34459caf", "feb9939317a21090e6dcdf410e3c3000", "db259eb9f31a389ff0aff009b704babb", "208e1bb66e311286cae364bc6f19277a", "be98f2d9a07ba288bf271b0757fbce6a", "7c57adf7939dd1132e02cb273ac07b96"], game_variety: ["f2e95dea497883ba979fbb7262df4fb1", "5df9e6c933a4255e2edd6030719da8c6", "1043a575492403efe4ec42efa451050c", "5816a47693a62f0529e53ed2fbc7f41c", "ce9ae4ae128db559173a0a29c49becd2", "b27e9974811d0c4e420724fc0e54b4b2", "68af20428336f8c018bab39206644d60", null, "33e5593de1a98a7b12aba93174357031", null] };
 function activityTier(data: CustomProfileData, key: ActivityBadgeKey): number {
     const group = EXPERIMENTAL_BADGE_GROUPS.find(item => item.id === key);
     const picked = group?.tiers.find(tier => data.customBadgeIds?.includes(tier.id));
@@ -2851,7 +2844,6 @@ function activityDirectoryEntry(entry: any, data: CustomProfileData) {
     const since = badge.key === "account_age" ? monthsAgo(amount * 12) : monthsAgo(1);
     return { ...tieredEntry(entry, tier, since, [], badge.label(amount)), progress: [] };
 }
-
 
 // ---- Other profiles: edits to other people's profiles, only on this device ----
 let localProfiles: Record<string, CustomProfileData> = (() => {
@@ -2967,7 +2959,6 @@ function OtherProfilesPanel() {
     </>;
 }
 
-
 // ---- Saved profiles: named copies of your custom profile you can switch between ----
 type ShareVisibility = "public" | "unlisted" | "private";
 interface ProfileShare { id: string; token: string; visibility: ShareVisibility; }
@@ -3044,7 +3035,7 @@ function SavedProfilesPanel({ current, onLoad, fallbackName, fallbackUsername, f
         {!items.length && <span className="cpx-hint">No saved profiles yet. Set up your profile, then save it here to come back to it later.</span>}
         <div className="cpx-saved-grid">
             {items.map(item => {
-                const data = item.data;
+                const { data } = item;
                 const active = JSON.stringify(data) === currentJson;
                 const badges = (() => { try { return badgeLayoutRows(data, UserStore.getCurrentUser()?.id ?? "").filter(badge => badge.iconSrc).map(badge => ({ id: String(badge.id), icon: String(badge.iconSrc), label: String(badge.description || "") })); } catch { return []; } })();
                 const rename = () => { commit(items.map(other => other.id === item.id ? { ...other, name: renameText.trim() || other.name } : other)); setRenaming(null); };
@@ -3074,7 +3065,6 @@ function SavedProfilesPanel({ current, onLoad, fallbackName, fallbackUsername, f
         </div>
     </>;
 }
-
 
 // ---- Copy someone's profile: everything Discord shows, plus their CloudCord look ----
 const NITRO_TIER_MONTHS = [0, 1, 3, 6, 12, 24, 36, 60, 72];
@@ -3197,7 +3187,6 @@ function CopyProfileSection({ onCopy }: { onCopy: (data: CustomProfileData) => v
     </Section>;
 }
 
-
 // ---- Tag next to your name in chat, only on this device (never synced) ----
 // Discord's tag types: 0 App, 1 Server, 2 System, 3 Official, 7 AI.
 const LOCAL_TAG_OPTIONS = [{ value: -1, label: "None" }, { value: 0, label: "App" }, { value: 3, label: "Official" }, { value: 2, label: "System" }, { value: 7, label: "AI" }, { value: 1, label: "Server" }];
@@ -3214,7 +3203,6 @@ function LocalTagSection() {
         }} />
     </Section>;
 }
-
 
 function ShareControls({ item, onChange }: { item: SavedProfile; onChange: (share: ProfileShare | undefined) => void; }) {
     const [open, setOpen] = React.useState(false);

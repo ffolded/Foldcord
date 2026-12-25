@@ -1,14 +1,14 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { findGroupChildrenByChildId, NavContextMenuPatchCallback } from "@api/ContextMenu";
-import type { Guild } from "@vencord/discord-types";
 import { Devs } from "@utils/constants";
 import { t } from "@utils/i18n";
 import definePlugin from "@utils/types";
+import type { Guild } from "@vencord/discord-types";
 import { Menu } from "@webpack/common";
 
 import { openExportModal } from "./components/ExportModal";

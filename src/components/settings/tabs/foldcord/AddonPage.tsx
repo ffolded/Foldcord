@@ -1,19 +1,15 @@
 /*
- * Foldcord
- * Copyright (c) 2026 xohus and CloudCord
+ * Vencord, a Discord client mod
+ * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * Plugins and Themes pages laid out like BetterDiscord's addon list (title and count with search,
- * then a controls row, then the cards). Written for Lolcord.
  */
 
 import { isPluginEnabled, plugins } from "@api/PluginManager";
 import { Settings, useSettings } from "@api/Settings";
 import { FolderIcon, SearchIcon } from "@components/Icons";
 import { AddonCard } from "@components/settings/AddonCard";
-
-import type { UserThemeHeader } from "@main/themes";
 import { openSettingsTabModal, SettingsTab } from "@components/settings/tabs/BaseTab";
+import type { UserThemeHeader } from "@main/themes";
 import { classNameFactory } from "@utils/css";
 import { promptToRestart } from "@utils/promptToRestart";
 import type { PluginNative } from "@utils/types";

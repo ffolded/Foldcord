@@ -1,15 +1,15 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { Devs } from "@utils/constants";
+import { showToast, Toasts } from "@utils/endcordCompat";
 import { localStorage } from "@utils/localStorage";
 import { Logger } from "@utils/Logger";
 import definePlugin from "@utils/types";
 import { FluxDispatcher } from "@webpack/common";
-import { showToast, Toasts } from "@utils/endcordCompat";
 
 const logger = new Logger("FixScreenshare");
 

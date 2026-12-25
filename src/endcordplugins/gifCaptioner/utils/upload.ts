@@ -1,13 +1,13 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import type { Channel, Message } from "@vencord/discord-types";
-import { CloudUploadPlatform } from "@vencord/discord-types/enums";
 import { showError, showSent, showUploading } from "@endcordplugins/gifCaptioner/ui/statusCard";
 import { sendMessage } from "@utils/discord";
+import type { Channel, Message } from "@vencord/discord-types";
+import { CloudUploadPlatform } from "@vencord/discord-types/enums";
 import { ChannelStore, CloudUploader, FluxDispatcher, SelectedChannelStore, SelectedGuildStore, UserStore } from "@webpack/common";
 
 interface MessageCreatePayload {

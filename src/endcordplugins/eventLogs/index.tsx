@@ -1,18 +1,18 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { addHeaderBarButton, HeaderBarButton, removeHeaderBarButton } from "@api/HeaderBar";
 import { Devs } from "@utils/constants";
+import { Forms, showToast } from "@utils/endcordCompat";
 import { t as translateText } from "@utils/i18n";
 import { localStorage } from "@utils/localStorage";
 import { ModalCloseButton,ModalContent, ModalHeader, ModalRoot, openModal } from "@utils/modal";
 import definePlugin from "@utils/types";
 import { findByPropsLazy, findStoreLazy } from "@webpack";
 import { ContextMenuApi, Menu, React, Select, useCallback, useEffect, useMemo, useState } from "@webpack/common";
-import { Forms, showToast } from "@utils/endcordCompat";
 const t = (s: string) => s;
 const useTranslation = () => ({ t });
 import "./styles.css";

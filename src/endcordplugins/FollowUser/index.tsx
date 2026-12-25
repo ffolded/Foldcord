@@ -1,5 +1,5 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,13 +7,13 @@
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { definePluginSettings, useSettings } from "@api/Settings";
 import ErrorBoundary from "@components/ErrorBoundary";
-import type { Channel, User } from "@vencord/discord-types";
 import { Devs } from "@utils/constants";
+import { showToast } from "@utils/endcordCompat";
 import { classes } from "@utils/misc";
 import definePlugin, { OptionType } from "@utils/types";
+import type { Channel, User } from "@vencord/discord-types";
 import { findByPropsLazy, findComponentByCodeLazy, findStoreLazy } from "@webpack";
 import { ChannelStore, Menu, PermissionsBits, PermissionStore, React, SelectedChannelStore, useEffect, UserStore, useState } from "@webpack/common";
-import { showToast } from "@utils/endcordCompat";
 import { type PropsWithChildren, type SVGProps } from "react";
 
 const HeaderBarIcon = findComponentByCodeLazy(".HEADER_BAR_BADGE_BOTTOM,", 'position:"bottom"');

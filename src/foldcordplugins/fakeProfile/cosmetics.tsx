@@ -1,16 +1,17 @@
 /*
- * CloudCord, a Discord client mod
- * Copyright (c) 2026 xohus and CloudCord contributors
+ * Vencord, a Discord client mod
+ * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { logger } from "./logger";
 import { Settings } from "@api/Settings";
 import { openPluginModal } from "@components/settings/tabs/plugins/PluginModal";
-import { withTimeout } from "./lib/asyncTimeout";
-import { ACTIVITY_TYPES, Catalog, customServerTagIcon, nameplateAssetURL, nativeActivities, normalizeProfileAppearance, parseCatalog, PRESENCE_STATUSES, ProfileAppearance, serverTagCustomIcon, streamURL, TAG_ICON_MAX_LENGTH } from "./lib/profileAppearance";
 import { findByCode, findStore } from "@webpack";
 import { PresenceStore, React, RestAPI, UserStore } from "@webpack/common";
+
+import { withTimeout } from "./lib/asyncTimeout";
+import { ACTIVITY_TYPES, Catalog, customServerTagIcon, nameplateAssetURL, nativeActivities, normalizeProfileAppearance, parseCatalog, PRESENCE_STATUSES, ProfileAppearance, serverTagCustomIcon, streamURL, TAG_ICON_MAX_LENGTH } from "./lib/profileAppearance";
+import { logger } from "./logger";
 
 // ---------- Discord's collectibles catalog ----------
 // Read from the signed-in client's own shop endpoints, so the lists match what

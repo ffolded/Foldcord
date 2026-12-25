@@ -1,6 +1,6 @@
 /*
- * Endcord, a Discord client mod
- * Copyright (c) 2025 Vendicated and contributors
+ * Vencord, a Discord client mod
+ * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -8,13 +8,13 @@ import { openNotificationLogModal } from "@api/Notifications/notificationLog";
 import { isPluginEnabled, isSettingDisabled, isSettingHidden, plugins } from "@api/PluginManager";
 import { Settings, useSettings } from "@api/Settings";
 import { openPluginModal, openSettingsTabModal, PluginsTab, ThemesTab, UpdaterTab } from "@components/settings";
+import { showToast, Toasts } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import { localStorage } from "@utils/localStorage";
 import { useAwaiter } from "@utils/react";
 import { wordsFromCamel, wordsToTitle } from "@utils/text";
 import { OptionType, Plugin } from "@utils/types";
 import { Menu, useMemo, useState } from "@webpack/common";
-import { showToast, Toasts } from "@utils/endcordCompat";
 import type { ReactNode } from "react";
 
 import { settings } from ".";
@@ -69,8 +69,6 @@ export function stopUpdateChecker() {
     _updateTimer = null;
     _updateInterval = null;
 }
-
-
 
 function buildPluginMenu() {
     const { showPluginMenu } = settings.use(["showPluginMenu"]);

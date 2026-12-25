@@ -1,16 +1,16 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { definePluginSettings } from "@api/Settings";
 import { Devs } from "@utils/constants";
+import { Toasts } from "@utils/endcordCompat";
 import { makeLazy } from "@utils/lazy";
 import definePlugin, { OptionType } from "@utils/types";
 import { findStoreLazy } from "@webpack";
 import { FluxDispatcher, SelectedChannelStore, UserStore } from "@webpack/common";
-import { Toasts } from "@utils/endcordCompat";
 
 const VoiceStateStore = findStoreLazy("VoiceStateStore");
 

@@ -1,21 +1,21 @@
 /*
- * CloudCord, a Discord client mod
- * Copyright (c) 2026 CloudCord contributors
+ * Vencord, a Discord client mod
+ * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 // Device-only extras that live in the Custom Profile editor: Fake Nitro, a local
 // fake Nitro gift link, local fake friend requests, leave all servers and a full reset.
 
-import type { Role } from "@vencord/discord-types";
-import { logger } from "./logger";
-import { profileStorage } from "./storage";
 import * as DataStore from "@api/DataStore";
+import type { Role } from "@vencord/discord-types";
 import { findStoreLazy } from "@webpack";
 import { Alerts, ChannelStore, Flux, FluxDispatcher, GuildMemberStore, GuildStore, OverridePremiumTypeStore, React, RelationshipStore, RestAPI, SelectedChannelStore, SelectedGuildStore, SnowflakeUtils, UserStore } from "@webpack/common";
-import { showToast, Toasts } from "./lib/toast";
 
 import { Grid2, Section, SelectField, Switch } from "./editorUi";
+import { showToast, Toasts } from "./lib/toast";
+import { logger } from "./logger";
+import { profileStorage } from "./storage";
 
 const NITRO_APP_ID = "521842831262875670";
 const NITRO_SKU = "521847234246082599";
@@ -210,7 +210,7 @@ let restOriginals: { post: any; wrappedPost: any; } | null = null;
 // else (and this device after you make a new link) gets Discord's "invalid gift".
 function installGiftHook() {
     if (restOriginals || !RestAPI) return;
-    const post: any = RestAPI.post;
+    const { post } = RestAPI;
     const owned = { post, wrappedPost: null as any };
     const wrappedPost = function (this: any, req: any, ...rest: unknown[]) {
         if (restOriginals !== owned) return post.call(this, req, ...rest);
@@ -334,13 +334,13 @@ function installRoleHooks() {
         return value;
     };
     store.getRole = function (guildId: string, roleId: string, ...rest: unknown[]) {
-        const custom = visualRolesFor(guildId).custom;
+        const { custom } = visualRolesFor(guildId);
         const index = custom.findIndex(role => role.id === roleId);
         if (index >= 0) return customRoleRecord(guildId, custom[index], index, topOf(original.getUnsafeMutableRoles.call(this, guildId)));
         return patchOne(guildId, original.getRole.call(this, guildId, roleId, ...rest));
     };
     store.getManyRoles = function (guildId: string, ids: string[], ...rest: unknown[]) {
-        const custom = visualRolesFor(guildId).custom;
+        const { custom } = visualRolesFor(guildId);
         if (!custom.length && !Object.keys(visualRolesFor(guildId).tweaks).length) return original.getManyRoles.call(this, guildId, ids, ...rest);
         return (ids ?? []).map(id => store.getRole(guildId, id)).filter(Boolean);
     };

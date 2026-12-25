@@ -1,5 +1,5 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -9,13 +9,13 @@ import "./styles.css";
 import { findGroupChildrenByChildId, NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { addServerListElement, removeServerListElement, ServerListRenderPosition } from "@api/ServerList";
 import { definePluginSettings, migratePluginSettings } from "@api/Settings";
-import { Guild } from "@vencord/discord-types";
 import { Devs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
+import { showToast, Toasts } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import definePlugin, { OptionType } from "@utils/types";
+import { Guild } from "@vencord/discord-types";
 import { GuildStore, IconUtils, Menu, NavigationRouter, React, SelectedGuildStore, Tooltip, useStateFromStores } from "@webpack/common";
-import { showToast, Toasts } from "@utils/endcordCompat";
 
 const cl = classNameFactory("ec-pinned-");
 

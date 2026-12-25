@@ -1,5 +1,5 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -9,11 +9,11 @@ import "./styles.css";
 import { definePluginSettings } from "@api/Settings";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Devs } from "@utils/constants";
+import { showToast } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import { openModal } from "@utils/modal";
 import definePlugin, { OptionType, PluginNative } from "@utils/types";
 import { ChannelStore, DraftType, Menu, React, SelectedChannelStore, UploadHandler, useEffect, useState } from "@webpack/common";
-import { showToast } from "@utils/endcordCompat";
 import { zipSync } from "fflate";
 
 import ZipPreview from "./ZipPreview";

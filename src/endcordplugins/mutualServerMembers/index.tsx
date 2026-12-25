@@ -1,16 +1,16 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { Devs } from "@utils/constants";
+import { showToast, Text, Toasts } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import { ModalContent, ModalFooter, ModalHeader, ModalRoot, openModal } from "@utils/modal";
 import definePlugin from "@utils/types";
 import { GuildMemberStore, GuildStore, Menu, React, useMemo, UserStore, useState } from "@webpack/common";
-import { showToast, Text, Toasts } from "@utils/endcordCompat";
 
 // ─── Utility ──────────────────────────────────────────────────────────────────
 

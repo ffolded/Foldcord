@@ -1,5 +1,5 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -9,10 +9,10 @@ import { isPluginEnabled } from "@api/PluginManager";
 import { definePluginSettings } from "@api/Settings";
 import { Link } from "@components/Link";
 import { Devs } from "@utils/constants";
+import { showToast, Toasts } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import definePlugin, { OptionType } from "@utils/types";
 import { wreq } from "@webpack";
-import { showToast, Toasts } from "@utils/endcordCompat";
 
 const LOCAL_FAVS_KEY = "UnlimitedFavoriteGIFs_localFavs";
 const LIMIT_RE = /\.toBinary\(t\)\.length>\d+/;

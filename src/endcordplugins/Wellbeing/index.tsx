@@ -1,5 +1,5 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,10 +8,10 @@ import { disableStyle, enableStyle } from "@api/Styles";
 import { ClockIcon } from "@components/Icons";
 import SettingsPlugin from "@plugins/_core/settings";
 import { Devs } from "@utils/constants";
+import { showToast } from "@utils/endcordCompat";
 import { removeFromArray } from "@utils/misc";
 import definePlugin from "@utils/types";
 import { UserStore } from "@webpack/common";
-import { showToast } from "@utils/endcordCompat";
 
 import { cancelBreak, settings } from "./controls";
 import { WellbeingTab } from "./Dashboard";

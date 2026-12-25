@@ -1,8 +1,7 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
- * From Endcord (github.com/Endcord/Endcord), used by its plugins in src/endcordplugins.
  */
 
 // Lives here rather than in the HideEndcord plugin so the header bar and settings keep working with that plugin removed

@@ -1,5 +1,5 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,10 +7,10 @@
 import { DataStore } from "@api/index";
 import { definePluginSettings } from "@api/Settings";
 import { Devs } from "@utils/constants";
+import { Button, Forms, showToast, Toasts } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import definePlugin, { OptionType } from "@utils/types";
 import { React } from "@webpack/common";
-import { Button, Forms, showToast, Toasts } from "@utils/endcordCompat";
 
 // ── Constants ──────────────────────────────────────────────────────────────────
 

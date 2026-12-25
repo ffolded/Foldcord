@@ -1,5 +1,5 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,13 +7,13 @@
 import { get, set } from "@api/DataStore";
 import { updateMessage } from "@api/MessageUpdater";
 import { Flex } from "@components/Flex";
-import { Message, RenderModalProps } from "@vencord/discord-types";
 import { Devs } from "@utils/constants";
+import { Button, Text } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import { ModalCloseButton, ModalContent, ModalHeader, ModalRoot, ModalSize, openModal } from "@utils/modal";
 import definePlugin from "@utils/types";
+import { Message, RenderModalProps } from "@vencord/discord-types";
 import { ChannelStore, GuildStore, MessageActions, React, SearchableSelect, TextInput } from "@webpack/common";
-import { Button, Text } from "@utils/endcordCompat";
 import type { SVGProps } from "react";
 
 const KEY = "Testcord_Bookmarks";
