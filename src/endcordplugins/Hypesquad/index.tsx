@@ -1,5 +1,5 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,9 +7,9 @@
 import { ApplicationCommandInputType, ApplicationCommandOptionType, sendBotMessage } from "@api/Commands";
 import { definePluginSettings } from "@api/Settings";
 import { Devs } from "@utils/constants";
-import { showToast } from "@utils/endcordCompat";
 import definePlugin, { OptionType } from "@utils/types";
 import { RestAPI } from "@webpack/common";
+import { showToast } from "@utils/endcordCompat";
 
 const HOUSES = {
     0: "None",

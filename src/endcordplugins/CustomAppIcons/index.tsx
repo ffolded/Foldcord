@@ -1,18 +1,18 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { Link } from "@components/Link";
 import { Devs } from "@utils/constants";
-import { Button, Forms, showToast, Toasts } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import { localStorage } from "@utils/localStorage";
 import { closeAllModals, openModal } from "@utils/modal";
 import definePlugin from "@utils/types";
 import { findByPropsLazy } from "@webpack";
 import { FluxDispatcher, React } from "@webpack/common";
+import { Button, Forms, showToast, Toasts } from "@utils/endcordCompat";
 
 import AppIconModal from "./AppIconModal";
 

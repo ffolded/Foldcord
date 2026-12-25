@@ -1,5 +1,5 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -9,11 +9,11 @@ import { addMessagePopoverButton, removeMessagePopoverButton } from "@api/Messag
 import { definePluginSettings } from "@api/Settings";
 import { Paragraph } from "@components/Paragraph";
 import { Devs } from "@utils/constants";
-import { Button, Toasts } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import { useForceUpdater } from "@utils/react";
 import definePlugin, { OptionType } from "@utils/types";
 import { ChannelStore, Constants, PermissionsBits, PermissionStore, React, RestAPI, TextInput } from "@webpack/common";
+import { Button, Toasts } from "@utils/endcordCompat";
 
 const BUTTONS_KEY = "CustomReactionButtons_buttons";
 interface ReactionButton {

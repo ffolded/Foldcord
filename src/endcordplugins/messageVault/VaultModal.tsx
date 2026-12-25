@@ -1,15 +1,15 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { Message, RenderModalProps } from "@vencord/discord-types";
 import { classNameFactory } from "@utils/css";
-import { showToast, Toasts } from "@utils/endcordCompat";
 import { t, useI18n } from "@utils/i18n";
 import { identity } from "@utils/misc";
-import { Message, RenderModalProps } from "@vencord/discord-types";
 import { ChannelStore, ConfirmModal, GuildStore, Modal, NavigationRouter, openModal, React, Select, SelectedChannelStore, SelectedGuildStore, useEffect, useMemo, UserStore, useState } from "@webpack/common";
+import { showToast, Toasts } from "@utils/endcordCompat";
 
 import { clearMessages, countMessages, countReplies, getSaved, IndexedMessage, removeSaved, SavedMessage, saveMessage, search, SearchQuery } from "./db";
 

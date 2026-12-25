@@ -1,5 +1,5 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -9,11 +9,11 @@ import "./styles.css";
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { addChannelToolbarButton, ChannelToolbarButton, removeChannelToolbarButton } from "@api/HeaderBar";
 import { DataStore } from "@api/index";
+import { Channel, RenderModalProps } from "@vencord/discord-types";
 import { Devs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
 import { t, useI18n } from "@utils/i18n";
 import definePlugin from "@utils/types";
-import { Channel, RenderModalProps } from "@vencord/discord-types";
 import { ChannelStore, GuildStore, Menu, Modal, NavigationRouter, openModal, React, SelectedChannelStore, useEffect, useMemo, UserStore, useState, useStateFromStores } from "@webpack/common";
 
 const cl = classNameFactory("ec-notes-");

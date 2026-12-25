@@ -1,5 +1,5 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -57,7 +57,7 @@ function showOverlay() {
     const root = document.createElement("div");
     root.id = ROOT_ID;
     root.className = "ec-fake-lag-root";
-
+    // eslint-disable-next-line no-restricted-syntax -- a fixed template, the title is set as text below
     root.innerHTML = `
         <svg class="ec-fake-lag-logo" viewBox="0 0 127.14 96.36" aria-hidden="true">
             <path fill="currentColor" d="${CLYDE_PATH}"/>

@@ -1,5 +1,5 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -11,12 +11,12 @@ import { DataStore } from "@api/index";
 import { definePluginSettings } from "@api/Settings";
 import { getUserSettingLazy } from "@api/UserSettings";
 import { Devs } from "@utils/constants";
-import { showToast, Toasts } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import { Logger } from "@utils/Logger";
 import definePlugin, { OptionType } from "@utils/types";
 import { findByPropsLazy } from "@webpack";
 import { ChannelStore, FluxDispatcher, GuildStore, Modal, openModal, React, UserGuildSettingsStore, useState } from "@webpack/common";
+import { showToast, Toasts } from "@utils/endcordCompat";
 
 import { FocusPanel } from "./FocusPanel";
 

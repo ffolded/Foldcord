@@ -1,19 +1,19 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { CloudDownloadIcon, ImageIcon } from "@components/Icons";
+import { User } from "@vencord/discord-types";
 import { Devs } from "@utils/constants";
 import { openImageModal } from "@utils/discord";
-import { showToast } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import definePlugin from "@utils/types";
 import { saveFile } from "@utils/web";
-import { User } from "@vencord/discord-types";
 import { IconUtils, Menu, UserProfileStore } from "@webpack/common";
+import { showToast } from "@utils/endcordCompat";
 
 function getAvatarUrl(user: User, size: number) {
     return IconUtils.getUserAvatarURL(user, true, size);

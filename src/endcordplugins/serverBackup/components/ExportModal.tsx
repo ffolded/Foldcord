@@ -1,5 +1,5 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,14 +7,14 @@
 import { Flex } from "@components/Flex";
 import { Heading } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
+import type { Guild, RenderModalProps } from "@vencord/discord-types";
 import { getErrorMessage } from "@endcordplugins/serverBackup/api";
 import { createBackup, saveBackupFile, serializeBackup } from "@endcordplugins/serverBackup/backup";
 import { ChannelTypes, GuildBackup } from "@endcordplugins/serverBackup/types";
 import { copyWithToast } from "@utils/discord";
-import { showToast } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
-import type { Guild, RenderModalProps } from "@vencord/discord-types";
 import { Modal, openModal, useEffect, useState } from "@webpack/common";
+import { showToast } from "@utils/endcordCompat";
 
 export function openExportModal(guild: Guild) {
     openModal(props => <ExportModal props={props} guild={guild} />);

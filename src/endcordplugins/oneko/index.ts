@@ -1,5 +1,5 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -28,6 +28,7 @@ export default definePlugin({
             .replace("./oneko.gif", ONEKO_GIF_URL)
             .replace("(isReducedMotion)", "(false)");
 
+        // eslint-disable-next-line no-eval -- only runs the exact file checked above
         (0, eval)(script);
     },
 

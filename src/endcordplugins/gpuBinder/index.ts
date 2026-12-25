@@ -1,13 +1,13 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { definePluginSettings } from "@api/Settings";
 import { Devs,IS_WINDOWS } from "@utils/constants";
-import { Toasts } from "@utils/endcordCompat";
 import definePlugin, { OptionType } from "@utils/types";
+import { Toasts } from "@utils/endcordCompat";
 
 const settings = definePluginSettings({
     gpuPreference: {
