@@ -141,7 +141,7 @@ export function PluginsPage() {
             </div>
 
             {shown.length === 0
-                ? <div className={cl("empty")}>{query ? <>No plugins match “{query}”.</> : <>No plugins match these filters.</>} <button className={cl("install")} onClick={() => { setQuery(""); setCategory("all"); setStatus("all"); }}>Clear filters</button></div>
+                ? <div className={cl("empty")}>{query ? <>No plugins match “{query}”.</> : <>No plugins match these filters.</>} {(query || category !== "all" || status !== "all") && <button type="button" className={cl("install")} onClick={() => { setQuery(""); setCategory("all"); setStatus("all"); setSort("name"); }}>Clear filters</button>}</div>
                 : (
                     <div className={cl("list", { grid })}>
                         {shown.slice(0, limit).map(p => <PluginCard key={p.name} plugin={p} disabled={false} onRestartNeeded={onRestartNeeded} />)}
