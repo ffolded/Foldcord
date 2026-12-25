@@ -1,14 +1,15 @@
 /*
- * CloudCord, a Discord client mod
- * Copyright (c) 2026 xohus and CloudCord contributors
+ * Vencord, a Discord client mod
+ * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 // Building blocks for the Custom Profile editor. Every control uses the same
 // spacing tokens (see editor.css), so sections can't drift or overlap.
 
-import { ACTIVITY_TYPES, serverTagCustomIcon, serverTagIconURL } from "./lib/profileAppearance";
 import { React } from "@webpack/common";
+
+import { ACTIVITY_TYPES, serverTagCustomIcon, serverTagIconURL } from "./lib/profileAppearance";
 
 let idCounter = 0;
 const useId = (prefix: string) => React.useMemo(() => `${prefix}-${++idCounter}`, []);

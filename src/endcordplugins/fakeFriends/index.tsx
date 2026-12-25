@@ -1,18 +1,18 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { addContextMenuPatch, NavContextMenuPatchCallback, removeContextMenuPatch } from "@api/ContextMenu";
-import { RelationshipType } from "@vencord/discord-types/enums";
 import { Devs } from "@utils/constants";
+import { showToast } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import { Modals, openModal } from "@utils/modal";
 import definePlugin from "@utils/types";
+import { RelationshipType } from "@vencord/discord-types/enums";
 import { findByPropsLazy, findStoreLazy } from "@webpack";
 import { ChannelStore, FluxDispatcher, GuildMemberStore, Menu, React, RelationshipStore, UserStore, UserUtils } from "@webpack/common";
-import { showToast } from "@utils/endcordCompat";
 
 // fakeState is in memory only — does NOT persist across restarts
 const fakeState = new Map<string, "pending" | "accepted">();

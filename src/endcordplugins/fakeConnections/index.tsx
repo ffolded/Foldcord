@@ -1,5 +1,5 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -12,11 +12,11 @@ import { Button } from "@components/Button";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { isSafeLink } from "@shared/externalLinks";
 import { Devs } from "@utils/constants";
+import { showToast, Toasts } from "@utils/endcordCompat";
 import { t as translateText } from "@utils/i18n";
 import definePlugin, { OptionType } from "@utils/types";
 import { findByCodeLazy, findByPropsLazy, findComponentByCodeLazy } from "@webpack";
 import { React, SearchableSelect, TextInput, UserStore } from "@webpack/common";
-import { showToast, Toasts } from "@utils/endcordCompat";
 
 const useLegacyPlatformType: (t: string) => string = findByCodeLazy(".TWITTER_LEGACY:");
 const platforms: { get(t: string): { icon: { lightSVG: string; darkSVG: string; }; }; } = findByPropsLazy("isSupported", "getByUrl");

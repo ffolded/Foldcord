@@ -1,14 +1,14 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { Devs } from "@utils/constants";
+import { Toasts } from "@utils/endcordCompat";
 import definePlugin from "@utils/types";
 import { findByPropsLazy } from "@webpack";
 import { RelationshipStore } from "@webpack/common";
-import { Toasts } from "@utils/endcordCompat";
 
 const RelationshipActions = findByPropsLazy("removeFriend", "blockUser");
 

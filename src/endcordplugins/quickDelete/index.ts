@@ -1,14 +1,14 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { definePluginSettings } from "@api/Settings";
 import { Devs } from "@utils/constants";
+import { showToast, Toasts } from "@utils/endcordCompat";
 import definePlugin, { OptionType } from "@utils/types";
 import { MessageStore, RestAPI, SelectedChannelStore, UserStore } from "@webpack/common";
-import { showToast, Toasts } from "@utils/endcordCompat";
 
 const settings = definePluginSettings({
     keybind: {

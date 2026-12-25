@@ -1,15 +1,15 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { definePluginSettings } from "@api/Settings";
-import type { Channel, Message } from "@vencord/discord-types";
 import { Devs } from "@utils/constants";
 import { Logger } from "@utils/Logger";
 import { useForceUpdater } from "@utils/react";
 import definePlugin, { OptionType } from "@utils/types";
+import type { Channel, Message } from "@vencord/discord-types";
 import { ChannelStore, FluxDispatcher, useEffect } from "@webpack/common";
 
 const logger = new Logger("SurfaceTranslate");

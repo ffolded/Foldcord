@@ -1,5 +1,5 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,16 +8,16 @@ import { Flex } from "@components/Flex";
 import { FormSwitch } from "@components/FormSwitch";
 import { Heading } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
-import type { Guild, RenderModalProps } from "@vencord/discord-types";
 import { getErrorMessage } from "@endcordplugins/serverBackup/api";
 import { parseBackup, readBackupFile } from "@endcordplugins/serverBackup/backup";
 import { restoreBackup } from "@endcordplugins/serverBackup/restore";
 import { settings } from "@endcordplugins/serverBackup/settings";
 import { ChannelTypes, GuildBackup, RestoreProgress, RestoreReport } from "@endcordplugins/serverBackup/types";
 import { readClipboard } from "@utils/clipboard";
-import { t } from "@utils/i18n";
-import { Modal, openModal, TextArea, useMemo, useState } from "@webpack/common";
 import { Button, showToast } from "@utils/endcordCompat";
+import { t } from "@utils/i18n";
+import type { Guild, RenderModalProps } from "@vencord/discord-types";
+import { Modal, openModal, TextArea, useMemo, useState } from "@webpack/common";
 
 const MAX_LOGS = 100;
 const MAX_SHOWN_ERRORS = 15;

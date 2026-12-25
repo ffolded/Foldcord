@@ -1,5 +1,5 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,13 +8,13 @@ import { UserAreaButton, UserAreaRenderProps } from "@api/UserArea";
 import { Divider } from "@components/Divider";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Flex } from "@components/Flex";
-import { RenderModalProps } from "@vencord/discord-types";
 import { Devs } from "@utils/constants";
+import { Button, Forms, showToast, Text, Toasts } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import { closeModal, ModalCloseButton as ModalCloseButtonRaw, ModalContent as ModalContentRaw, ModalFooter as ModalFooterRaw, ModalHeader as ModalHeaderRaw, ModalRoot as ModalRootRaw, ModalSize, openModal } from "@utils/modal";
 import definePlugin from "@utils/types";
+import { RenderModalProps } from "@vencord/discord-types";
 import { ApplicationStreamingStore, React, useEffect, UserStore, useState, useStateFromStores } from "@webpack/common";
-import { Button, Forms, showToast, Text, Toasts } from "@utils/endcordCompat";
 
 import { StreamCreateEvent, StreamDeleteEvent } from "./types";
 import { getSavedPreview, getStreamingState, imageFileToStreamPreview, isSendingPreview, parseStreamKey, savePreview, startSendingPreview, stopSendingPreview } from "./utilities";

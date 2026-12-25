@@ -1,5 +1,5 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,9 +8,9 @@ import { Card } from "@components/Card";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Flex } from "@components/Flex";
 import { FormSwitch } from "@components/FormSwitch";
+import { Button, Text } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import { React } from "@webpack/common";
-import { Button, Text } from "@utils/endcordCompat";
 
 import { cancelBreak, currentStatus, setStatus, settings, takeBreak } from "./controls";
 import { recentDays } from "./state";

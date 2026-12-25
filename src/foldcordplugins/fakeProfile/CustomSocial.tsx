@@ -1,14 +1,14 @@
 /*
- * CloudCord Fake Profile custom socials
- * Copyright (c) 2026 xohus and CloudCord contributors
+ * Vencord, a Discord client mod
+ * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { ModalContent as NativeModalContent, ModalHeader as NativeModalHeader, ModalRoot as NativeModalRoot, openModal } from "@utils/modal";
-import { connectionDomain, CustomConnectionPreview, customConnectionServiceName, CustomFriendPreview, customPreviewUsername, customSocialValidationErrors, fetchConnectionPreview, mergeCustomSocialLookup, normalizeCustomSocial, ProfileAppearance,searchConnectionItems } from "./lib/profileAppearance";
 import { ChannelActionCreators, React } from "@webpack/common";
 import type { CSSProperties } from "react";
 
+import { connectionDomain, CustomConnectionPreview, customConnectionServiceName, CustomFriendPreview, customPreviewUsername, customSocialValidationErrors, fetchConnectionPreview, mergeCustomSocialLookup, normalizeCustomSocial, ProfileAppearance,searchConnectionItems } from "./lib/profileAppearance";
 import { SERVICE_ICON_PATHS } from "./serviceIcons";
 const ModalRoot = NativeModalRoot as any;
 const ModalHeader = NativeModalHeader as any;
@@ -33,17 +33,17 @@ export function SocialDetail({ entry, onRemove }: { entry: Entry; onRemove?: () 
         <div style={{ display: "flex", gap: 12, alignItems: "center", marginTop: 8 }}><Picture url={entry.avatar} /><div><strong>{entry.displayName || entry.username || (connection ? entry.accountId : entry.userId)}</strong><div>{customPreviewUsername(entry.username)}</div></div></div>
         <p style={{ color: "var(--text-muted)" }}>Custom {connection ? `${customConnectionServiceName(entry.service)} connection` : "friend"} preview · Not verified</p>
         {!connection && entry.userId && <p>User ID: {entry.userId}</p>}
-        {!connection && <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:12}}>
+        {!connection && <div style={{ display:"flex",gap:8,flexWrap:"wrap",marginBottom:12 }}>
             <button style={button} disabled={!/^\d{15,22}$/.test(entry.userId || "")} onClick={() => { setActionError(""); try { Promise.resolve(ChannelActionCreators.openPrivateChannel(entry.userId!)).catch(() => setActionError("Couldn't open this conversation.")); } catch { setActionError("Couldn't open this conversation."); } }}>Message</button>
-            {onRemove && <button style={{...button,color:"var(--text-danger)"}} onClick={onRemove}>Remove friend preview</button>}
-            {!entry.userId && <p style={{color:"var(--text-muted)"}}>Add a real Discord user ID to open a conversation.</p>}
+            {onRemove && <button style={{ ...button,color:"var(--text-danger)" }} onClick={onRemove}>Remove friend preview</button>}
+            {!entry.userId && <p style={{ color:"var(--text-muted)" }}>Add a real Discord user ID to open a conversation.</p>}
         </div>}
         {actionError && <p role="alert">{actionError}</p>}
         {connection && entry.accountId && <p>Account ID: {entry.accountId}</p>}
         {entry.bio && <p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{entry.bio}</p>}
         {!connection && <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{entry.badges.map((badge, i) => <span key={i} title={badge.name} style={{ display: "flex", gap: 4, alignItems: "center" }}>{badge.icon && <img src={badge.icon} alt="" referrerPolicy="no-referrer" width={20} height={20} onError={e => { e.currentTarget.hidden = true; }} />}{badge.name}</span>)}</div>}
         {connection && <><dl>{entry.details.map((detail, i) => <div key={i} style={{ marginBottom: 8 }}><dt style={{ color: "var(--text-muted)" }}>{detail.label}</dt><dd style={{ margin: 0, overflowWrap: "anywhere" }}>{detail.value}</dd></div>)}</dl>{entry.url && <a href={entry.url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--text-link)" }}>Open external account page ↗</a>}</>}
-        {connection && !!entry.items?.length && <div style={{display:"grid",gap:8,marginTop:12}}><h4>{entry.service === "youtube" ? "Selected videos" : "Selected games / content"}</h4>{entry.items.map((item,index)=><div key={`${item.id}-${index}`} style={{display:"flex",alignItems:"center",gap:8}}>{item.image&&<img src={item.image} alt="" referrerPolicy="no-referrer" width={64} height={40} style={{objectFit:"cover",borderRadius:6}}/>}<div>{item.url?<a href={item.url} target="_blank" rel="noopener noreferrer" style={{color:"var(--text-link)"}}>{item.title}</a>:<strong>{item.title}</strong>}<div style={{color:"var(--text-muted)"}}>{item.subtitle}</div></div></div>)}</div>}
+        {connection && !!entry.items?.length && <div style={{ display:"grid",gap:8,marginTop:12 }}><h4>{entry.service === "youtube" ? "Selected videos" : "Selected games / content"}</h4>{entry.items.map((item,index)=><div key={`${item.id}-${index}`} style={{ display:"flex",alignItems:"center",gap:8 }}>{item.image&&<img src={item.image} alt="" referrerPolicy="no-referrer" width={64} height={40} style={{ objectFit:"cover",borderRadius:6 }}/>}<div>{item.url?<a href={item.url} target="_blank" rel="noopener noreferrer" style={{ color:"var(--text-link)" }}>{item.title}</a>:<strong>{item.title}</strong>}<div style={{ color:"var(--text-muted)" }}>{item.subtitle}</div></div></div>)}</div>}
     </div>;
 }
 
@@ -58,10 +58,10 @@ export function FriendProfileActions({ userId, data, onRemove }: { userId: strin
     React.useEffect(() => setRemoved(false), [userId, data]);
     const friend = data?.customFriends?.find(entry => entry.userId === userId);
     if (!friend || removed) return null;
-    return <div style={{display:"flex",gap:8,flexWrap:"wrap",padding:"12px 0"}} aria-label="Custom friend actions">
+    return <div style={{ display:"flex",gap:8,flexWrap:"wrap",padding:"12px 0" }} aria-label="Custom friend actions">
         <button style={button} onClick={() => { setError(""); try { Promise.resolve(ChannelActionCreators.openPrivateChannel(userId)).catch(() => setError("Couldn't open this conversation.")); } catch { setError("Couldn't open this conversation."); } }}>Message</button>
         <button style={button} onClick={() => openSocialDetail(friend, () => { onRemove(friend); setRemoved(true); })}>Friend details</button>
-        <button style={{...button,color:"var(--text-danger)"}} onClick={() => { onRemove(friend); setRemoved(true); }}>Remove friend preview</button>
+        <button style={{ ...button,color:"var(--text-danger)" }} onClick={() => { onRemove(friend); setRemoved(true); }}>Remove friend preview</button>
         {error && <p role="alert">{error}</p>}
     </div>;
 }

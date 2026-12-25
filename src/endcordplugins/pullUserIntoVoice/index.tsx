@@ -1,18 +1,18 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { addGlobalContextMenuPatch, GlobalContextMenuPatchCallback, removeGlobalContextMenuPatch } from "@api/ContextMenu";
 import { definePluginSettings } from "@api/Settings";
-import type { Channel, User } from "@vencord/discord-types";
 import { Devs } from "@utils/constants";
+import { showToast } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import { Logger } from "@utils/Logger";
 import definePlugin, { OptionType } from "@utils/types";
+import type { Channel, User } from "@vencord/discord-types";
 import { ChannelStore, Menu, React, RestAPI, UserStore, VoiceStateStore } from "@webpack/common";
-import { showToast } from "@utils/endcordCompat";
 
 interface UserContextProps {
     channel: Channel;

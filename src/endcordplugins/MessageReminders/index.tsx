@@ -1,5 +1,5 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -8,13 +8,13 @@ import { findGroupChildrenByChildId } from "@api/ContextMenu";
 import { get, set } from "@api/DataStore";
 import { showNotification } from "@api/Notifications";
 import { Flex } from "@components/Flex";
-import { Message, RenderModalProps } from "@vencord/discord-types";
 import { Devs } from "@utils/constants";
+import { Button, showToast, Text } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import { ModalCloseButton, ModalContent, ModalHeader, ModalRoot, ModalSize, openModal } from "@utils/modal";
 import definePlugin from "@utils/types";
+import { Message, RenderModalProps } from "@vencord/discord-types";
 import { ChannelStore, Menu, MessageActions, React } from "@webpack/common";
-import { Button, showToast, Text } from "@utils/endcordCompat";
 
 const KEY = "Testcord_Reminders";
 

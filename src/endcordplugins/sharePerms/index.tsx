@@ -1,5 +1,5 @@
 /*
- * Endcord, a Discord client mod
+ * Vencord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -9,12 +9,12 @@ import { addHeaderBarButton, HeaderBarButton, removeHeaderBarButton } from "@api
 import { definePluginSettings } from "@api/Settings";
 import { FolderIcon as VFolderIcon, SafetyIcon as VSafetyIcon } from "@components/Icons";
 import { Devs } from "@utils/constants";
+import { Button, Forms, showToast, Text } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import { ModalCloseButton,ModalContent, ModalHeader, ModalRoot, openModal } from "@utils/modal";
 import definePlugin, { OptionType } from "@utils/types";
 import { findByPropsLazy } from "@webpack";
 import { Avatar, ChannelStore, FluxDispatcher, GuildStore, IconUtils, React, RelationshipStore, RestAPI, ScrollerThin, SearchableSelect, Select, UserStore } from "@webpack/common";
-import { Button, Forms, showToast, Text } from "@utils/endcordCompat";
 
 const ShieldIcon = (props: any) => <VSafetyIcon width={props.width || 24} height={props.height || 24} {...props} />;
 
