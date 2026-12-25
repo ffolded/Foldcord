@@ -1846,6 +1846,7 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
     }
 
     async function reset() {
+        if (saving) return;
         if (!myId || activeUserId() !== myId) {
             setSaveError("Your Discord account changed. Close and reopen the profile editor before resetting.");
             return;
@@ -2007,7 +2008,7 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
                     renderOptionValue={(selected: any[]) => { const option = selected[0]; if (!option) return <span>Select account</span>; return <div className="cpx-account-option"><img src={IconUtils.getUserAvatarURL(accounts.find((a: any) => a.id === option.value), false, 20)} alt="" />{option.label}</div>; }}
                 />
             </div>}
-            <button type="button" className="cpx-close" aria-label="Close" title="Close" onClick={rootProps.onClose}><CloseIcon /></button>
+            <button type="button" className="cpx-close" aria-label="Close" title="Close" onClick={rootProps.onClose} disabled={saving}><CloseIcon /></button>
         </ModalHeader>
 
         <ModalContent className="cpx-content" scrollerClassName="cpx-scroller">
@@ -2025,11 +2026,11 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
             {saveError && <div className="cpx-footer-error" role="alert">{saveError}</div>}
             <div className="cpx-footer-left">
                 {confirmReset
-                    ? <><span className="cpx-hint">Reset this device? Your shared profile stays unchanged.</span><button type="button" className="cpx-btn cpx-btn-danger" onClick={reset}>Yes, reset</button><button type="button" className="cpx-btn cpx-btn-ghost" onClick={() => setConfirmReset(false)}>Keep</button></>
-                    : <button type="button" className="cpx-btn cpx-btn-ghost cpx-btn-danger-text" onClick={() => setConfirmReset(true)}><TrashIcon /><span>Reset</span></button>}
+                    ? <><span className="cpx-hint">Reset this device? Your shared profile stays unchanged.</span><button type="button" className="cpx-btn cpx-btn-danger" onClick={reset} disabled={saving}>Yes, reset</button><button type="button" className="cpx-btn cpx-btn-ghost" onClick={() => setConfirmReset(false)} disabled={saving}>Keep</button></>
+                    : <button type="button" className="cpx-btn cpx-btn-ghost cpx-btn-danger-text" onClick={() => setConfirmReset(true)} disabled={saving}><TrashIcon /><span>Reset</span></button>}
             </div>
             <div className="cpx-footer-right">
-                <button type="button" className="cpx-btn cpx-btn-ghost" onClick={rootProps.onClose}>Cancel</button>
+                <button type="button" className="cpx-btn cpx-btn-ghost" onClick={rootProps.onClose} disabled={saving}>Cancel</button>
                 <button type="button" className="cpx-btn" onClick={() => void save(false)} disabled={saving} title="Stores this profile on this device only. Nothing is uploaded.">Save on this device</button>
                 <button type="button" className="cpx-btn cpx-btn-primary" title={selectedAccountId !== myId ? "Saves for the selected account on this device; cloud sharing starts when you switch to it." : "Uploads your Discord user ID, profile customization, and images to getcloudcord.com for compatible clients to load."} onClick={() => void save(true)} disabled={saving}><SaveIcon /><span>{saving ? "Saving…" : selectedAccountId !== myId ? "Save for this account" : "Save everywhere"}</span></button>
             </div>
