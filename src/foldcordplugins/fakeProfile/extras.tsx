@@ -734,8 +734,8 @@ async function resetEverything() {
 }
 function confirmReset() {
     Alerts.show({
-        title: "Reset CloudCord?", confirmText: "Reset everything", cancelText: "Cancel", confirmColor: "red",
-        body: "Deletes your custom profile, badges, plugin settings and everything CloudCord saved on this device, then restarts like a fresh install. Your Discord account is not touched.",
+        title: "Reset Lolcord?", confirmText: "Reset everything", cancelText: "Cancel", confirmColor: "red",
+        body: "Deletes your custom profile, badges, plugin settings and everything Lolcord saved on this device, then restarts like a fresh install. Your Discord account is not touched.",
         onConfirm: () => void resetEverything()
     });
 }
@@ -876,7 +876,7 @@ export function ExtrasPanel() {
         <Section title="Account tools">
             <div className="cpx-inline">
                 <button type="button" className="cpx-btn cpx-btn-danger" onClick={confirmLeaveAll}>Leave all servers</button>
-                <button type="button" className="cpx-btn cpx-btn-danger" onClick={confirmReset}>Reset CloudCord</button>
+                <button type="button" className="cpx-btn cpx-btn-danger" onClick={confirmReset}>Reset Lolcord</button>
             </div>
             <span className="cpx-hint">Leave all servers skips servers you own and asks twice. Reset deletes everything CloudCord saved on this device.</span>
         </Section>
