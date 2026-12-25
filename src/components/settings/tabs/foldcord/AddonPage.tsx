@@ -176,9 +176,27 @@ interface StoreTheme {
 const Native = VencordNative.pluginHelpers.FoldcordCore as PluginNative<typeof import("../../../../foldcordplugins/foldcordCore/native")>;
 
 let storeCache: StoreTheme[] | null = null;
+const isStoreTheme = (value: unknown): value is StoreTheme => {
+    if (!value || typeof value !== "object") return false;
+    const theme = value as Partial<StoreTheme>;
+    return Number.isSafeInteger(theme.id)
+        && typeof theme.name === "string"
+        && typeof theme.description === "string"
+        && typeof theme.version === "string"
+        && typeof theme.author?.display_name === "string"
+        && typeof theme.downloads === "number"
+        && typeof theme.likes === "string"
+        && Array.isArray(theme.tags) && theme.tags.every(tag => typeof tag === "string")
+        && typeof theme.file_name === "string"
+        && (theme.thumbnail_url === null || typeof theme.thumbnail_url === "string")
+        && typeof theme.latest_source_url === "string";
+};
 async function fetchStore() {
     if (storeCache) return storeCache;
-    return storeCache = JSON.parse(await Native.fetchThemeStore()) as StoreTheme[];
+    const parsed: unknown = JSON.parse(await Native.fetchThemeStore());
+    if (!Array.isArray(parsed)) throw new Error("The theme catalog returned an invalid response.");
+    storeCache = parsed.filter(isStoreTheme);
+    return storeCache;
 }
 
 const linkName = (url: string) => {
@@ -294,7 +312,8 @@ export function ThemesPage() {
             await refresh();
             setOn(t.file_name, true);
         } catch (e) {
-            showToast({ text: "Couldn't install " + t.name, variant: "critical" } as any);
+            const reason = e instanceof Error ? e.message : String(e);
+            showToast({ text: "Couldn't install " + t.name + (reason ? ": " + reason.slice(0, 160) : ""), variant: "critical" } as any);
         } finally { setBusy(null); }
     };
     const uninstall = async (fileName: string) => {
@@ -304,7 +323,8 @@ export function ThemesPage() {
             settings.enabledThemes = settings.enabledThemes.filter(theme => theme !== fileName);
             await refresh();
         } catch (error) {
-            showToast({ text: "Couldn’t remove " + fileName, variant: "critical" } as any);
+            const reason = error instanceof Error ? error.message : String(error);
+            showToast({ text: "Couldn’t remove " + fileName + (reason ? ": " + reason.slice(0, 160) : ""), variant: "critical" } as any);
         } finally {
             setBusy(null);
         }
