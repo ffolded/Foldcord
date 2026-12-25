@@ -185,7 +185,19 @@ async function fetchStore() {
     return storeCache = JSON.parse(await Native.fetchThemeStore()) as StoreTheme[];
 }
 
-const linkName = (url: string) => decodeURIComponent(url.split("/").pop() ?? url).replace(/\.theme\.css$|\.css$/i, "");
+const linkName = (url: string) => {
+    const file = url.split("/").pop() ?? url;
+    try { return decodeURIComponent(file).replace(/\.theme\.css$|\.css$/i, ""); } catch { return file.replace(/\.theme\.css$|\.css$/i, ""); }
+};
+
+const safeHttpsUrl = (value: string) => {
+    try {
+        const url = new URL(value);
+        return url.protocol === "https:" ? url.toString() : null;
+    } catch {
+        return null;
+    }
+};
 
 /**
  * Most BetterDiscord themes @import their real stylesheet (plus images and fonts) from the
@@ -254,12 +266,12 @@ export function ThemesPage() {
     const install = async (t: StoreTheme) => {
         setBusy(t.file_name);
         try {
-            const source = new URL(t.latest_source_url);
-            if (source.protocol !== "https:") throw new Error("Theme downloads must use HTTPS.");
+            const source = safeHttpsUrl(t.latest_source_url);
+            if (!source) throw new Error("Theme downloads must use HTTPS.");
             if (!/^[a-z0-9][a-z0-9._-]*\.css$/i.test(t.file_name) || t.file_name.includes("..")) {
                 throw new Error("The theme filename is not safe.");
             }
-            await Native.installTheme(source.toString(), t.file_name);
+            await Native.installTheme(source, t.file_name);
             await refresh();
             setOn(t.file_name, true);
         } catch (e) {
@@ -388,6 +400,7 @@ export function ThemesPage() {
                         <div className={cl("store", { "store-list": !grid })}>
                             {browse.map(t => {
                                 const have = installedFiles.has(t.file_name);
+                                const source = safeHttpsUrl(t.latest_source_url);
                                 return (
                                     <div key={t.id} className={cl("store-card")}>
                                         <div className={cl("thumb")}>
@@ -399,12 +412,13 @@ export function ThemesPage() {
                                             <div className={cl("store-desc")}>{t.description}</div>
                                             <div className={cl("store-foot")}>
                                                 <span className={cl("store-stats")}>{t.downloads.toLocaleString()} downloads · {t.likes} likes</span>
+                                                {source && <a className={cl("source")} href={source} target="_blank" rel="noopener noreferrer">Source</a>}
                                                 <button
                                                     className={cl("install", { installed: have })}
                                                     disabled={busy === t.file_name}
                                                     onClick={() => have ? uninstall(t.file_name) : install(t)}
                                                 >
-                                                    {busy === t.file_name ? "Installing…" : have ? "Remove" : "Install"}
+                                                    {busy === t.file_name ? have ? "Removing…" : "Installing…" : have ? "Remove" : "Install"}
                                                 </button>
                                             </div>
                                         </div>
