@@ -1,5 +1,5 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -25,7 +25,7 @@ export default definePlugin({
                     return;
                 }
                 try {
-
+                    // eslint-disable-next-line no-new-func -- expr can only hold the maths characters checked above
                     const result = Function(`"use strict";return(${expr})`)();
                     if (typeof result !== "number" || !isFinite(result)) throw new Error();
                     return { content: `\`${expr.trim()}\` = **${result}**` };

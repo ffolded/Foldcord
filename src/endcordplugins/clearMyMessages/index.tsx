@@ -1,15 +1,15 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { Devs } from "@utils/constants";
-import { showToast } from "@utils/endcordCompat";
 import { proxyLazy } from "@utils/lazy";
 import definePlugin from "@utils/types";
 import { ChannelStore, Menu, MessageActions, React, RestAPI, SelectedChannelStore, UserStore, zustandCreate } from "@webpack/common";
+import { showToast } from "@utils/endcordCompat";
 
 interface State {
     isDeleting: boolean;
@@ -67,6 +67,7 @@ async function clearMyMessages(channelId: string) {
             let deletedInPass = 0;
             console.debug(`[ClearMyMessages] PASS ${pass} starting...`);
 
+
             try {
                 const searchUrl = guildId
                     ? `/guilds/${guildId}/messages/search`
@@ -102,6 +103,7 @@ async function clearMyMessages(channelId: string) {
             } catch (e) {
                 console.error(`[ClearMyMessages] Pass ${pass}, Stage 1 error:`, e);
             }
+
 
             let before: string | undefined;
             console.debug(`[ClearMyMessages] Pass ${pass}, Stage 2 (Linear): Starting scan...`);

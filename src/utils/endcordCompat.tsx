@@ -1,7 +1,9 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
+ * Adapted from Endcord (github.com/Endcord/Endcord) for Foldcord: the older Button, Text, Forms and
+ * toast APIs that Endcord's plugins in src/endcordplugins still import from @webpack/common.
  */
 
 import { BaseText } from "@components/BaseText";

@@ -1,6 +1,6 @@
 /*
- * Vencord, a Discord client mod
- * Copyright (c) 2026 Vendicated and contributors
+ * CloudCord, a Discord client mod
+ * Copyright (c) 2026 xohus and CloudCord contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 

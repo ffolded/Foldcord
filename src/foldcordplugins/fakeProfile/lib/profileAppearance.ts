@@ -1,6 +1,9 @@
 /*
- * Vencord, a Discord client mod
- * Copyright (c) 2026 Vendicated and contributors
+ * CloudCord Fake Profile (support module)
+ * Copyright (c) 2026 xohus and CloudCord contributors
+ * Part of the Fake Profile plugin, which is based on the Custom Profile / FakeProfile plugin
+ * from Sincord, the same code also ships as customProfile in Endcord (github.com/Endcord/Endcord).
+ * Portions copyright (c) 2026 Sincord contributors and Endcord contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -63,7 +66,7 @@ async function publicConnectionRequest(route: "lookup" | "search", service: stri
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 25000);
     try {
-        const response = await fetch(`https://getcloudcord.com/v1/custom-connections/${route}?service=${encodeURIComponent(service)}&query=${encodeURIComponent(query)}`, { signal:controller.signal });
+        const response = await fetch(`https://getcloudcord.com/v1/custom-connections/${route}?service=${encodeURIComponent(service)}&query=${encodeURIComponent(query)}`, {signal:controller.signal});
         let payload: any;
         try { payload = await response.json(); }
         catch { throw new Error("The public service returned an unreadable response. Try again or customize manually."); }
@@ -81,7 +84,7 @@ async function publicConnectionRequest(route: "lookup" | "search", service: stri
 
 export async function fetchConnectionPreview(service: CustomConnectionPreview["service"], query: string): Promise<CustomConnectionPreview> {
     const data = await publicConnectionRequest("lookup", service, query);
-    const normalized = normalizeCustomSocial({ customConnections:[{ ...data,id:"fetched-preview",service }] }).customConnections?.[0];
+    const normalized = normalizeCustomSocial({customConnections:[{...data,id:"fetched-preview",service}]}).customConnections?.[0];
     if (!normalized) throw new Error("The service did not return usable public account information.");
     // Only the person editing can turn the checkmark on; a lookup never claims it.
     const { verified: _verified, ...lookup } = normalized;
@@ -90,7 +93,7 @@ export async function fetchConnectionPreview(service: CustomConnectionPreview["s
 
 export async function searchConnectionItems(service: CustomConnectionPreview["service"], query: string): Promise<NonNullable<CustomConnectionPreview["items"]>> {
     const data = await publicConnectionRequest("search", service, query);
-    return normalizeCustomSocial({ customConnections:[{ id:"search",service,username:"Search",items:data }] }).customConnections?.[0]?.items || [];
+    return normalizeCustomSocial({customConnections:[{id:"search",service,username:"Search",items:data}]}).customConnections?.[0]?.items || [];
 }
 
 const textField = (value: unknown, maximum: number) => typeof value === "string" ? value.trim().slice(0, maximum) : "";
@@ -120,7 +123,7 @@ export function customDiscordMediaURL(kind: "avatars" | "banners", userId: strin
 
 /** Drafts stay editable locally, but invalid entries must not disappear silently on sharing. */
 export function customConnectionServiceName(service: string): string {
-    const names: Record<string, string> = { steam:"Steam",youtube:"YouTube",roblox:"Roblox",github:"GitHub",twitch:"Twitch",spotify:"Spotify",x:"X",reddit:"Reddit",tiktok:"TikTok",instagram:"Instagram",domain:"Domain",other:"Other" };
+    const names: Record<string, string> = {steam:"Steam",youtube:"YouTube",roblox:"Roblox",github:"GitHub",twitch:"Twitch",spotify:"Spotify",x:"X",reddit:"Reddit",tiktok:"TikTok",instagram:"Instagram",domain:"Domain",other:"Other"};
     return names[service] || "Other";
 }
 
@@ -175,7 +178,7 @@ export function normalizeCustomSocial(data: any): Pick<ProfileAppearance, "custo
         accountId: textField(item.accountId, 100), username: textField(item.username, 100), displayName: textField(item.displayName, 100),
         avatar: customPreviewURL(item.avatar), banner: customPreviewURL(item.banner), bio: textField(item.bio, 1000), url: customPreviewURL(item.url),
         details: records(item.details).slice(0, 20).map(detail => ({ label: textField(detail.label, 80), value: textField(detail.value, 300) })).filter(detail => detail.label),
-        items: unique(records(item.items).slice(0, 30).map(content => ({ id:textField(content.id,100),title:textField(content.title,150),image:customPreviewURL(content.image),url:customPreviewURL(content.url),subtitle:textField(content.subtitle,200) })).filter(content=>content.title && content.id)),
+        items: unique(records(item.items).slice(0, 30).map(content => ({id:textField(content.id,100),title:textField(content.title,150),image:customPreviewURL(content.image),url:customPreviewURL(content.url),subtitle:textField(content.subtitle,200)})).filter(content=>content.title && content.id)),
         mode: item.mode === "fetched" ? "fetched" as const : "manual" as const,
         verified: item.verified === true,
         fetchedAt: typeof item.fetchedAt === "string" && Number.isFinite(Date.parse(item.fetchedAt)) ? new Date(item.fetchedAt).toISOString() : ""
@@ -381,14 +384,14 @@ export function nativeSocialFriends(ownerId: string, data: any): any[] {
             Object.assign(user, { [method]: () => false });
         }
         Object.assign(user, {
-            toJS: () => ({ id,username:user.username,globalName:name,discriminator:"0",bot:false,system:false,cloudcordCustom:true,cloudcordPreview:entry }),
-            update: (props: Record<string, any>) => ({ ...user,...props }),
+            toJS: () => ({id,username:user.username,globalName:name,discriminator:"0",bot:false,system:false,cloudcordCustom:true,cloudcordPreview:entry}),
+            update: (props: Record<string, any>) => ({...user,...props}),
             addGuildAvatarHash: () => user, removeGuildAvatarHash: () => user,
         });
-        return { key:id,userId:id,type:1,status:"offline",isMobile:false,activities:[],applicationStream:null,
+        return {key:id,userId:id,type:1,status:"offline",isMobile:false,activities:[],applicationStream:null,
             user,usernameLower:user.username.toLowerCase(),mutualGuildsLength:0,mutualGuilds:[],nickname:null,
             spam:false,ignoredUser:false,isGameRelationship:false,comparator:[1,user.username.toLowerCase()],
-            cloudcordCustom:true,cloudcordPreview:entry };
+            cloudcordCustom:true,cloudcordPreview:entry};
     });
 }
 
@@ -410,9 +413,9 @@ export function nativeSocialFriendsState(state: any, ownerId: string, data: any)
     if (Array.isArray(state.rows._rows)) rows._rows = mergeNativeSocialFriends(state.rows._rows, ownerId, data);
     if (typeof state.rows.getRelationshipCounts === "function") rows.getRelationshipCounts = () => {
         const counts = state.rows.getRelationshipCounts();
-        return { ...counts, 1:Number(counts?.[1] || 0) + nativeSocialFriends(ownerId,data).length };
+        return {...counts, 1:Number(counts?.[1] || 0) + nativeSocialFriends(ownerId,data).length};
     };
-    return { ...state,rows };
+    return {...state,rows};
 }
 
 export function createNativeSocialFriendsReader() {

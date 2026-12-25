@@ -1,16 +1,16 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { definePluginSettings } from "@api/Settings";
 import { Devs } from "@utils/constants";
-import { Button, Toasts } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import definePlugin, { OptionType,PluginSettingComponentProps } from "@utils/types";
 import { findComponentByCodeLazy } from "@webpack";
 import { useEffect, useState } from "@webpack/common";
+import { Button, Toasts } from "@utils/endcordCompat";
 // two lines because formatting removes the two spaces at the end of the line
 /**
  * shortcut: keys & mods in a string, joined by "+"

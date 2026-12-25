@@ -1,14 +1,14 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { addMessageAccessory, removeMessageAccessory } from "@api/MessageAccessories";
 import { Devs } from "@utils/constants";
-import { Text } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import definePlugin from "@utils/types";
+import { Text } from "@utils/endcordCompat";
 
 function WordCount({ messageContent }: { messageContent: string; }) {
     const words = messageContent.split(/\s+/).filter((word: string) => word.length > 0);

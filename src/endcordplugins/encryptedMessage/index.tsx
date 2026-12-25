@@ -1,17 +1,17 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import { ChatBarButton, ChatBarButtonFactory } from "@api/ChatButtons";
 import { addContextMenuPatch, removeContextMenuPatch } from "@api/ContextMenu";
+import type { Message } from "@vencord/discord-types";
 import { Devs } from "@utils/constants";
-import { showToast } from "@utils/endcordCompat";
 import { t as translateText } from "@utils/i18n";
 import definePlugin from "@utils/types";
-import type { Message } from "@vencord/discord-types";
 import { ContextMenuApi, Menu, Parser, React, useEffect, useState } from "@webpack/common";
+import { showToast } from "@utils/endcordCompat";
 
 const MARKER = "\u200B\u200C\u200D";
 

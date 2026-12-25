@@ -1,6 +1,6 @@
 /*
- * Vencord, a Discord client mod
- * Copyright (c) 2026 Vendicated and contributors
+ * Foldcord
+ * Copyright (c) 2026 xohus and CloudCord
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -8,26 +8,26 @@ import "./styles.css";
 
 import { plugins } from "@api/PluginManager";
 import { Settings, useSettings } from "@api/Settings";
-import { FolderIcon, LogIcon, MainSettingsIcon, PaintbrushIcon, PatchHelperIcon, PluginsIcon, RestartIcon, UpdaterIcon } from "@components/Icons";
 import { SettingsTab, wrapTab } from "@components/settings/tabs/BaseTab";
+import { BackupRestoreIcon, FolderIcon, LogIcon, MainSettingsIcon, PaintbrushIcon, PatchHelperIcon, PluginsIcon, RestartIcon, UpdaterIcon } from "@components/Icons";
 import { classNameFactory } from "@utils/css";
 import { relaunch } from "@utils/native";
 import { IconProps } from "@utils/types";
 import { SettingsRouter, useState } from "@webpack/common";
-import cloudCordSync from "file://./cloudcord-icons/cloud-sync.svg?base64";
-import cloudCordPlugins from "file://./cloudcord-icons/plugins.svg?base64";
-import cloudCordThemes from "file://./cloudcord-icons/themes.svg?base64";
-import lolcordMark from "file://./lolcord-mark.svg?base64";
 import type { ComponentType } from "react";
 
 import ChangelogTab from "../changelog";
 import PatchHelperTab from "../patchHelper";
+import { listablePlugins, PluginsPage, ThemesPage } from "./AddonPage";
+import { openTutorial } from "./Tutorial";
 import { openPluginModal } from "../plugins/PluginModal";
 import BackupAndRestoreTab from "../sync/BackupAndRestoreTab";
 import UpdaterTab from "../updater";
 import VencordTab from "../vencord";
-import { listablePlugins, PluginsPage, ThemesPage } from "./AddonPage";
-import { openTutorial } from "./Tutorial";
+import lolcordMark from "file://./lolcord-mark.svg?base64";
+import cloudCordPlugins from "file://./cloudcord-icons/plugins.svg?base64";
+import cloudCordThemes from "file://./cloudcord-icons/themes.svg?base64";
+import cloudCordSync from "file://./cloudcord-icons/cloud-sync.svg?base64";
 
 const cloudCordIcon = (source: string) => `data:image/svg+xml;base64,${source}`;
 const CloudCordSyncIcon = ({ width = 16, height = 16, className }: IconProps) => (

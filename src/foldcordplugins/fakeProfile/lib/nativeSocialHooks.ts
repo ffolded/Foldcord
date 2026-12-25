@@ -1,10 +1,13 @@
 /*
- * Vencord, a Discord client mod
- * Copyright (c) 2026 Vendicated and contributors
+ * CloudCord Fake Profile (support module)
+ * Copyright (c) 2026 xohus and CloudCord contributors
+ * Part of the Fake Profile plugin, which is based on the Custom Profile / FakeProfile plugin
+ * from Sincord, the same code also ships as customProfile in Endcord (github.com/Endcord/Endcord).
+ * Portions copyright (c) 2026 Sincord contributors and Endcord contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { nativeSocialFriends, normalizeCustomSocial, ProfileAppearance } from "./profileAppearance";
+import { createNativeSocialFriendsReader, nativeSocialFriends, normalizeCustomSocial, ProfileAppearance } from "./profileAppearance";
 
 type Hooks = {
     ownId: () => string;
@@ -61,7 +64,7 @@ export function installNativeSocialHooks(options: Hooks) {
         return Object.assign(Object.create(Object.getPrototypeOf(platform)),platform,{
             getPlatformUserUrl(account: any, ...rest: unknown[]) {
                 if (!account?.cloudcordCustom || !account.cloudcordPreview) return platform.getPlatformUserUrl(account,...rest);
-                const safe = normalizeCustomSocial({ customConnections:[account.cloudcordPreview] }).customConnections?.[0];
+                const safe = normalizeCustomSocial({customConnections:[account.cloudcordPreview]}).customConnections?.[0];
                 if (!safe) return undefined;
                 // A connection with an account link opens that exact link, like a real connection.
                 if ("service" in safe && safe.url) return safe.url;

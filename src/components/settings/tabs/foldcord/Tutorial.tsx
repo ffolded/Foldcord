@@ -1,6 +1,6 @@
 /*
- * Vencord, a Discord client mod
- * Copyright (c) 2026 Vendicated and contributors
+ * Foldcord
+ * Copyright (c) 2026 xohus and CloudCord
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -10,6 +10,7 @@ import * as DataStore from "@api/DataStore";
 import { classNameFactory } from "@utils/css";
 import { ModalRoot, ModalSize, openModal } from "@utils/modal";
 import { SettingsRouter, useEffect, useState } from "@webpack/common";
+
 import logo from "file://./lolcord-mark.svg?base64";
 import sidebarShot from "file://tutorial/1-sidebar.webp?base64";
 import pluginsShot from "file://tutorial/2-plugins.webp?base64";

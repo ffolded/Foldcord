@@ -1,5 +1,5 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -10,7 +10,6 @@ import { definePluginSettings, migratePluginSettings } from "@api/Settings";
 import { BaseText } from "@components/BaseText";
 import { Flex } from "@components/Flex";
 import { Devs } from "@utils/constants";
-import { Button } from "@utils/endcordCompat";
 import { t } from "@utils/i18n";
 import {
     ModalContent,
@@ -20,6 +19,7 @@ import {
 } from "@utils/modal";
 import definePlugin, { OptionType } from "@utils/types";
 import { Modal, React, useState } from "@webpack/common";
+import { Button } from "@utils/endcordCompat";
 
 const settings = definePluginSettings({
     chunkSize: {

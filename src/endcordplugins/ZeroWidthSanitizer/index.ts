@@ -1,5 +1,5 @@
 /*
- * Vencord, a Discord client mod
+ * Endcord, a Discord client mod
  * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -7,8 +7,8 @@
 import { addMessagePreEditListener, addMessagePreSendListener, MessageEditListener, MessageSendListener, removeMessagePreEditListener, removeMessagePreSendListener } from "@api/MessageEvents";
 import { definePluginSettings } from "@api/Settings";
 import { Devs } from "@utils/constants";
-import { showToast, Toasts } from "@utils/endcordCompat";
 import definePlugin, { OptionType } from "@utils/types";
+import { showToast, Toasts } from "@utils/endcordCompat";
 
 const settings = definePluginSettings({
     sanitizeOutgoing: {
