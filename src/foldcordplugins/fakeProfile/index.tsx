@@ -1873,7 +1873,7 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
     const panels: Record<TabId, React.ReactNode> = {
         profile: <>
             <CopyProfileSection onCopy={copied => setData(previous => ({ ...previous, ...copied }))} />
-            <Section title="Pictures" description="Shown on your profile, in chat and in member lists for CloudCord users.">
+            <Section title="Pictures" description="Shown in this client and to compatible clients when you choose to share your profile.">
                 <ImageField key={`avatar-${selectedAccountId}`} label="Profile picture" value={data.avatar ?? ""} hint="PNG, JPG, WebP or an animated GIF (up to 8 MB)." onChange={value => set("avatar", value)} />
                 <Switch label="Simulate Nitro" description="Unlocks profile colors. Your banner works with or without it." checked={data.nitro ?? false} onChange={value => set("nitro", value)} />
                 <ImageField key={`banner-${selectedAccountId}`} label="Banner" shape="banner" value={data.banner ?? ""} hint="Animated GIF banners work too." onChange={value => set("banner", value)} />
@@ -1926,7 +1926,7 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
                     </Grid2>
                 </> : <p className="cpx-hint">Discord's name styles aren't available in this Discord version.</p>)}
             </Section>
-            <Section title="Server tag" description="The small tag next to your name. Only changes what CloudCord users see.">
+            <Section title="Server tag" description="The small tag next to your name in compatible clients. It does not change your Discord account.">
                 <Switch label="Custom server tag" checked={data.serverTag != null} onChange={value => set("serverTag", value ? tag : null)} />
                 {data.serverTag != null && <>
                     {knownTags.length > 0 && <SelectField label="Start from a tag you've seen" value=""
@@ -1999,8 +1999,8 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
             <div className="cpx-header-title">
                 <span className="cpx-header-badge"><EditIcon size={18} /></span>
                 <span className="cpx-header-text">
-                    <span>Custom Profile</span>
-                    <span className="cpx-header-sub">by CloudCord · synced with getcloudcord.com</span>
+                    <span>Lolcord Profile Studio</span>
+                    <span className="cpx-header-sub">Cosmetic preview · local by default</span>
                 </span>
             </div>
             {accounts.length > 1 && <div className="cpx-account">
@@ -2023,8 +2023,8 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
             </div>
         </ModalContent>
 
-        <div className="cpx-notice">
-            Fake Profile © 2026 xohus (CloudCord). The CloudCord profile sync service, name and branding may only be used with permission from xohus.
+        <div className="cpx-notice" role="note">
+            <strong>Cosmetic preview only.</strong> These edits change how profiles appear in compatible clients; they do not update your Discord account or grant real Nitro, subscriptions, or official badges. <strong>Save on this device</strong> stays local. <strong>Save everywhere</strong> uploads your profile customization and images to getcloudcord.com so compatible clients can load the shared profile.
         </div>
 
         <ModalFooter className="cpx-footer">
@@ -2036,8 +2036,8 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
             </div>
             <div className="cpx-footer-right">
                 <button type="button" className="cpx-btn cpx-btn-ghost" onClick={rootProps.onClose}>Cancel</button>
-                <button type="button" className="cpx-btn" onClick={() => void save(false)} disabled={saving} title="Only this device; nothing is uploaded">Save on this device</button>
-                <button type="button" className="cpx-btn cpx-btn-primary" onClick={() => void save(true)} disabled={saving}><SaveIcon /><span>{saving ? "Syncing…" : "Save everywhere"}</span></button>
+                <button type="button" className="cpx-btn" onClick={() => void save(false)} disabled={saving} title="Stores this profile on this device only. Nothing is uploaded.">Save on this device</button>
+                <button type="button" className="cpx-btn cpx-btn-primary" title="Uploads your profile customization and images to getcloudcord.com for compatible clients to load." onClick={() => void save(true)} disabled={saving}><SaveIcon /><span>{saving ? "Syncing…" : "Save everywhere"}</span></button>
             </div>
         </ModalFooter>
     </ModalRoot>);
