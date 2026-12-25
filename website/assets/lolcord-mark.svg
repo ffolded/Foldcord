@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Lolcord folded L mark</title>
+  <path d="M12 9h15v31h25v15H12z" fill="#f3f3f0"/>
+  <path d="M27 9h15v16H27z" fill="#b9bdc2"/>
+  <path d="M27 25h15v15H27z" fill="#777d84"/>
+  <path d="M27 40h25v15H27z" fill="#d8dad7"/>
+  <path d="M12 9h15v31h25v15H12z" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1"/>
+</svg>
