@@ -13,7 +13,8 @@ import unusedImports from "eslint-plugin-unused-imports";
 import tseslint from "typescript-eslint";
 
 export default defineConfig(
-    { ignores: ["dist", "browser", "packages/vencord-types", "misc/bundle", "misc/scripts"] },
+    // Keep the separately credited CloudCord Fake Profile source intact; its upstream files have their own lint baseline.
+    { ignores: ["dist", "browser", "packages/vencord-types", "misc/bundle", "misc/scripts", "src/foldcordplugins/fakeProfile"] },
     {
         files: ["src/**/*.{tsx,ts,mts,mjs,js,jsx}", "eslint.config.mjs"],
         settings: {
