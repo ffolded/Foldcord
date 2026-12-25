@@ -198,7 +198,9 @@ async function fetchStore() {
     if (storeCache) return storeCache;
     const parsed: unknown = JSON.parse(await Native.fetchThemeStore());
     if (!Array.isArray(parsed)) throw new Error("The theme catalog returned an invalid response.");
-    storeCache = parsed.filter(isStoreTheme);
+    const validThemes = parsed.filter(isStoreTheme);
+    if (parsed.length > 0 && validThemes.length === 0) throw new Error("The theme catalog did not contain any valid theme entries.");
+    storeCache = validThemes;
     return storeCache;
 }
 
