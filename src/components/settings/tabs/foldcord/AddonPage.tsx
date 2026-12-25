@@ -236,17 +236,29 @@ export function ThemesPage() {
     const [themes, setThemes] = useState<UserThemeHeader[] | null>(null);
     const [store, setStore] = useState<StoreTheme[] | null>(storeCache);
     const [storeError, setStoreError] = useState("");
+    const [themesError, setThemesError] = useState("");
+    const [themesLoading, setThemesLoading] = useState(false);
     const [query, setQuery] = useState("");
     const [sort, setSort] = useState<Sort>("name");
     const [category, setCategory] = useState("all");
     const [status, setStatus] = useState<"all" | "enabled" | "disabled">("all");
     const [grid, setGrid] = useState(false);
 
-    const refresh = () => VencordNative.themes.getThemesList().then(setThemes);
-    useEffect(() => { refresh(); fetchStore().then(setStore, () => { }); }, []);
+    const refresh = async () => {
+        setThemesLoading(true);
+        setThemesError("");
+        try {
+            setThemes(await VencordNative.themes.getThemesList());
+        } catch (error) {
+            setThemesError(String(error?.message ?? error));
+        } finally {
+            setThemesLoading(false);
+        }
+    };
     useEffect(() => {
-        if (mode === "browse" && !store) fetchStore().then(setStore, e => setStoreError(String(e?.message ?? e)));
-    }, [mode]);
+        void refresh();
+        fetchStore().then(setStore, error => setStoreError(String(error?.message ?? error)));
+    }, []);
 
     const isOn = (f: string) => settings.enabledThemes.includes(f);
     const setOn = (f: string, on: boolean) => {
@@ -359,18 +371,22 @@ export function ThemesPage() {
                 </div>
             </div>
 
-            {mode === "installed" && (installed.length === 0
-                ? (
-                    <div className={cl("empty")}>
-                        {q || status !== "all"
-                            ? <>No installed themes match your filters.</>
-                            : <>No themes yet. Open <b>Browse</b> to install one, or put <code>.theme.css</code> files in your themes folder.</>}
-                    </div>
-                )
-                : (
-                    <div className={cl("list", { grid })}>
-                        {installed.map(r => (
-                            <AddonCard
+            {mode === "installed" && (themesError
+                ? <div className={cl("empty")}>Couldn't load installed themes: {themesError} <button className={cl("install")} onClick={() => void refresh()}>Retry</button></div>
+                : themesLoading && themes === null
+                    ? <div className={cl("empty")}>Loading installed themes…</div>
+                    : installed.length === 0
+                        ? (
+                            <div className={cl("empty")}>
+                                {q || status !== "all"
+                                    ? <>No installed themes match your filters.</>
+                                    : <>No themes yet. Open <b>Browse</b> to install one, or put <code>.theme.css</code> files in your themes folder.</>}
+                            </div>
+                        )
+                        : (
+                            <div className={cl("list", { grid })}>
+                                {installed.map(r => (
+                                    <AddonCard
                                 key={r.key}
                                 name={r.name}
                                 author={r.author}
