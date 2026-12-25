@@ -34,5 +34,5 @@ jobs:
                       echo "No formatting changes to commit."
                   else
                       git commit -m "style: apply automated lint fixes"
-                      git push
+                      git push origin "HEAD:${{ github.head_ref }}"
                   fi
