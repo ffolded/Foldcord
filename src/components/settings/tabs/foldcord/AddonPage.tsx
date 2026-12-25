@@ -216,6 +216,18 @@ const safeHttpsUrl = (value: string) => {
     }
 };
 
+/** Keep the browse UI aligned with the native installer source allowlist. */
+const safeThemeDownloadUrl = (value: string) => {
+    const safe = safeHttpsUrl(value);
+    if (!safe) return null;
+    try {
+        const url = new URL(safe);
+        return url.hostname === "raw.githubusercontent.com" ? url.toString() : null;
+    } catch {
+        return null;
+    }
+};
+
 /** Theme thumbnails are served by the BetterDiscord catalog; reject unsafe or off-origin URLs. */
 const safeThemeThumbnail = (value: string | null) => {
     if (!value) return null;
@@ -318,7 +330,7 @@ export function ThemesPage() {
         if (busy !== null) return;
         setBusy(t.file_name);
         try {
-            const source = safeHttpsUrl(t.latest_source_url);
+            const source = safeThemeDownloadUrl(t.latest_source_url);
             if (!source) throw new Error("Theme downloads must use HTTPS.");
             if (!safeThemeFileName(t.file_name)) {
                 throw new Error("The theme filename is not safe.");
