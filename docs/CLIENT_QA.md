@@ -7,7 +7,7 @@ This checklist is for manual verification in a running Discord client. CI valida
 - [ ] Install over an existing Foldcord installation and confirm the legacy install directory, `foldcord.asar`, plugin settings, and profile data are preserved.
 - [ ] Confirm the installer identifies itself as Lolcord and offers install, repair, and uninstall actions.
 - [ ] Complete the first-run tour, close it, and confirm it does not unexpectedly repeat.
-- [ ] Replay the tour from Lolcord Home.
+- [ ] Replay the tour from Lolcord Home and confirm the illustrations/screenshots show the Lolcord identity rather than Foldcord branding.
 
 ## Plugin manager
 
