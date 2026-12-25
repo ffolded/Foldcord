@@ -40,7 +40,7 @@ export function AddonHeader({ title, count, query, setQuery }: { title: string; 
             <h2 className={cl("title")}>{title}<span className={cl("count")}>{count}</span></h2>
             <label className={cl("search")}>
                 <SearchIcon width={16} height={16} />
-                <input value={query} onChange={e => setQuery(e.currentTarget.value)} placeholder={`Search ${count} ${title.toLowerCase()}...`} />
+                <input type="search" aria-label={`Search ${title}`} value={query} onChange={e => setQuery(e.currentTarget.value)} placeholder={`Search ${count} ${title.toLowerCase()}...`} />
             </label>
         </div>
     );
@@ -89,7 +89,7 @@ export function PluginsPage() {
         .filter(p => (status === "all" || isPluginEnabled(p.name) === (status === "enabled")) && (category === "all" || p.tags?.some(tag => tag === category)) && (!q || (p.displayName || p.name).toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.tags?.some(t => t.toLowerCase().includes(q))))
         .sort((a, b) => sort === "enabled"
             ? Number(isPluginEnabled(b.name)) - Number(isPluginEnabled(a.name)) || (a.displayName || a.name).localeCompare(b.displayName || b.name)
-            : a.name.localeCompare(b.name));
+            : (a.displayName || a.name).localeCompare(b.displayName || b.name));
 
     const onRestartNeeded = () => promptToRestart("reload", { subtitle: "Reload Discord to finish turning this plugin on or off." });
 
@@ -141,7 +141,7 @@ export function PluginsPage() {
             </div>
 
             {shown.length === 0
-                ? <div className={cl("empty")}>{query ? <>No plugins match “{query}”.</> : <>No plugins match these filters.</>}</div>
+                ? <div className={cl("empty")}>{query ? <>No plugins match “{query}”.</> : <>No plugins match these filters.</>} <button className={cl("install")} onClick={() => { setQuery(""); setCategory("all"); setStatus("all"); }}>Clear filters</button></div>
                 : (
                     <div className={cl("list", { grid })}>
                         {shown.slice(0, limit).map(p => <PluginCard key={p.name} plugin={p} disabled={false} onRestartNeeded={onRestartNeeded} />)}
