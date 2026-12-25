@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="branding/logo-original.webp" width="120" alt="Foldcord logo">
+<img src="src/components/settings/tabs/foldcord/lolcord-mark.svg" width="120" alt="Lolcord logo">
 
-# Foldcord
+# Lolcord
 
-**A light, good-looking Discord client mod by xohus & folded.**
+**A customizable Discord client mod with a clean, focused interface.**
 
 Hundreds of plugins, a whole theme store, and a clean UI, without the bloat.
 
@@ -14,10 +14,10 @@ Hundreds of plugins, a whole theme store, and a clean UI, without the bloat.
 
 ## What you get
 
-- **480+ plugins** from Vencord, Equicord and Endcord, all in one place, with search, sorting and list or grid view.
-- **A theme store.** Browse 100+ themes with previews and install one in a click. BetterDiscord `.theme.css` files work too.
-- **Fake Profile** by CloudCord: custom avatar, banner, badges, name style, effects and more, synced with CloudCord users.
-- **A clean settings layout.** Just two entries in Discord settings: **Foldcord** for your home and settings, and **Addons** for plugins and themes.
+- **A large plugin library** from Vencord, Equicord and Endcord, with search, category filters, sorting and list or grid view.
+- **Theme management.** Browse the available theme catalog, search and filter by category, and manage installed BetterDiscord `.theme.css` themes.
+- **Lolcord Profile Studio.** Preview profile cosmetics locally by default. Sharing is optional and uploads profile customization and images to the CloudCord service.
+- **A clean settings layout.** **Lolcord** holds your home and settings; **Addons** is where plugins and themes live.
 - **A quick tour** the first time you open it, so you know where everything is.
 - **An animated installer** for Discord, PTB and Canary that can also repair or uninstall.
 
@@ -28,13 +28,13 @@ Hundreds of plugins, a whole theme store, and a clean UI, without the bloat.
 
 ## Install
 
-1. Download `FoldcordInstaller.exe` from [Releases](https://github.com/ffolded/Foldcord/releases).
-2. Open it, pick your Discord, and click **Install Foldcord**.
+1. Download `LolcordInstaller.exe` from [Lolcord Releases](https://github.com/unguents/lolcord/releases) when a verified release is published.
+2. Open it, pick your Discord, and click **Install Lolcord**.
 3. Open Discord. The tour shows you around.
 
 Windows may warn you the first time because the installer isn't signed yet. Click **More info → Run anyway**.
 
-To remove Foldcord, open the installer again and click **Uninstall**.
+To remove Lolcord, open the installer again and click **Uninstall**.
 
 ## Build it yourself
 
@@ -51,11 +51,11 @@ Then build the installer (Windows, no extra tools needed):
 bash installer/build.sh
 ```
 
-It writes `installer/out/FoldcordInstaller.exe`.
+It writes `installer/out/LolcordInstaller.exe`.
 
 ## Credits
 
-Foldcord stands on a lot of great work:
+Lolcord builds on a lot of great work:
 
 - [Vencord](https://github.com/Vendicated/Vencord) by Vendicated and contributors
 - [Equicord](https://github.com/Equicord/Equicord) and its contributors
@@ -68,6 +68,6 @@ Every plugin keeps its authors' names. See [`NOTICE.md`](NOTICE.md) for the full
 ## License
 
 - **Code:** GNU GPL v3.0 or later, see [`LICENSE`](LICENSE). BetterDiscord's card styles stay under Apache 2.0, see [`licenses/`](licenses/).
-- **Foldcord name, logo and branding, and the CloudCord profile sync service:** © 2026 xohus & folded, see [`FOLDCORD-LICENSE.md`](FOLDCORD-LICENSE.md).
+- **Original Foldcord name, logo and branding, and the CloudCord profile sync service:** © 2026 xohus & folded, see [`FOLDCORD-LICENSE.md`](FOLDCORD-LICENSE.md). Lolcord’s new mark and product identity are separate from those historical Foldcord assets.
 
-Foldcord isn't affiliated with Discord. Client mods are against Discord's Terms of Service, so use it at your own risk.
+Lolcord isn't affiliated with Discord. Client mods are against Discord's Terms of Service, so use it at your own risk.
