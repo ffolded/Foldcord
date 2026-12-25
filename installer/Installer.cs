@@ -59,7 +59,7 @@ namespace Foldcord.Installer
             {
                 if (!Exists) return false;
                 var index = IOPath.Combine(Resources, "app", "index.js");
-                return File.Exists(index) && File.ReadAllText(index).Contains("Foldcord");
+                return File.Exists(index) && (File.ReadAllText(index).Contains("Lolcord") || File.ReadAllText(index).Contains("Foldcord"));
             }
         }
     }
@@ -132,11 +132,11 @@ namespace Foldcord.Installer
             var asarPath = AsarPath.Replace('\\', '/');
             // If Foldcord can't load, start plain Discord instead of showing a crash dialog.
             File.WriteAllText(IOPath.Combine(app, "index.js"),
-                "// Foldcord\n" +
+                "// Lolcord\n" +
                 "try {\n" +
                 "    require(\"" + asarPath + "\");\n" +
                 "} catch (e) {\n" +
-                "    console.error(\"[Foldcord] failed to load, starting Discord without it\", e);\n" +
+                "    console.error(\"[Lolcord] failed to load, starting Discord without it\", e);\n" +
                 "    const path = require(\"path\");\n" +
                 "    const asar = path.join(__dirname, \"..\", \"_app.asar\");\n" +
                 "    require(\"electron\").app.setAppPath(asar);\n" +
@@ -190,7 +190,7 @@ namespace Foldcord.Installer
 
         public MainWindow()
         {
-            Title = "Foldcord Installer";
+            Title = "Lolcord Installer";
             Width = 860; Height = 540;
             WindowStyle = WindowStyle.None;
             AllowsTransparency = true;
@@ -383,7 +383,7 @@ namespace Foldcord.Installer
 
             logo = new Image { Source = LoadImage("logo.png"), Width = 120, Height = 120, RenderTransformOrigin = new Point(0.5, 0.5) };
             logo.Effect = new DropShadowEffect { BlurRadius = 50, ShadowDepth = 0, Color = Accent, Opacity = 0.9 };
-            var title = new TextBlock { Text = "Foldcord", FontSize = 46, FontWeight = FontWeights.Bold, Foreground = TextBrush, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 18, 0, 0) };
+            var title = new TextBlock { Text = "Lolcord", FontSize = 46, FontWeight = FontWeights.Bold, Foreground = TextBrush, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 18, 0, 0) };
             var sub = new TextBlock { Text = "Light, fast, and yours.", FontSize = 16, Foreground = MutedBrush, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 0) };
             brand = new StackPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
             brand.Children.Add(logo); brand.Children.Add(title); brand.Children.Add(sub);
@@ -467,7 +467,7 @@ namespace Foldcord.Installer
                 row.Children.Add(box);
                 var status = new TextBlock
                 {
-                    Text = b.IsInstalled ? "● Foldcord installed" : "Not installed",
+                    Text = b.IsInstalled ? "● Lolcord installed" : "Not installed",
                     Foreground = b.IsInstalled ? new SolidColorBrush(Color.FromRgb(87, 242, 135)) : MutedBrush,
                     FontSize = 13, VerticalAlignment = VerticalAlignment.Center
                 };
@@ -487,7 +487,7 @@ namespace Foldcord.Installer
             var uninstall = GhostButton("Uninstall", () => Run(false));
             uninstall.Margin = new Thickness(0, 0, 10, 0);
             buttons.Children.Add(uninstall);
-            buttons.Children.Add(PrimaryButton(found.Any(b => b.IsInstalled) ? "Repair / Update" : "Install Foldcord", () => Run(true)));
+            buttons.Children.Add(PrimaryButton(found.Any(b => b.IsInstalled) ? "Repair / Update" : "Install Lolcord", () => Run(true)));
             if (found.Count > 0) stack.Children.Add(buttons);
 
             SetPanel(stack);
@@ -538,7 +538,7 @@ namespace Foldcord.Installer
             if (targets.Count == 0) return;
 
             var stack = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 0, 70), Width = 520 };
-            var label = new TextBlock { Text = install ? "Getting things ready…" : "Removing Foldcord…", FontSize = 16, FontWeight = FontWeights.SemiBold, Foreground = TextBrush, Margin = new Thickness(0, 0, 0, 14) };
+            var label = new TextBlock { Text = install ? "Getting things ready…" : "Removing Lolcord…", FontSize = 16, FontWeight = FontWeights.SemiBold, Foreground = TextBrush, Margin = new Thickness(0, 0, 0, 14) };
             stack.Children.Add(label);
             var track = new Border { Height = 10, CornerRadius = new CornerRadius(5), Background = new SolidColorBrush(Color.FromArgb(30, 255, 255, 255)), ClipToBounds = true };
             var fill = new Border { Height = 10, CornerRadius = new CornerRadius(5), HorizontalAlignment = HorizontalAlignment.Left, Width = 0, Background = new LinearGradientBrush(Color.FromRgb(160, 130, 255), Accent2, 0) };
@@ -567,7 +567,7 @@ namespace Foldcord.Installer
                     step(0.15, "Closing Discord…");
                     foreach (var b in builds) Core.KillDiscord(b);
                     System.Threading.Thread.Sleep(800);
-                    if (install) { step(0.3, "Unpacking Foldcord…"); Core.WriteDist(); System.Threading.Thread.Sleep(300); }
+                    if (install) { step(0.3, "Unpacking Lolcord…"); Core.WriteDist(); System.Threading.Thread.Sleep(300); }
                     var n = 0;
                     foreach (var b in targets)
                     {
@@ -611,7 +611,7 @@ namespace Foldcord.Installer
 
             stack.Children.Add(new TextBlock
             {
-                Text = installed ? "Foldcord is installed" : "Foldcord was removed",
+                Text = installed ? "Lolcord is installed" : "Lolcord was removed",
                 FontSize = 24, FontWeight = FontWeights.Bold, Foreground = TextBrush, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 18, 0, 4)
             });
             stack.Children.Add(new TextBlock
