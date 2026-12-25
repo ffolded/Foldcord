@@ -175,10 +175,10 @@ namespace Foldcord.Installer
 
     public class MainWindow : Window
     {
-        static readonly Color Accent = Color.FromRgb(124, 92, 255);
-        static readonly Color Accent2 = Color.FromRgb(91, 60, 230);
+        static readonly Color Accent = Color.FromRgb(203, 208, 215);
+        static readonly Color Accent2 = Color.FromRgb(112, 120, 132);
         static readonly Brush TextBrush = new SolidColorBrush(Color.FromRgb(242, 243, 245));
-        static readonly Brush MutedBrush = new SolidColorBrush(Color.FromRgb(160, 160, 180));
+        static readonly Brush MutedBrush = new SolidColorBrush(Color.FromRgb(160, 166, 175));
         static readonly FontFamily Font = new FontFamily("Segoe UI Variable Display, Segoe UI");
 
         readonly Grid root = new Grid();
@@ -205,7 +205,7 @@ namespace Foldcord.Installer
                 Margin = new Thickness(20),
                 CornerRadius = new CornerRadius(22),
                 ClipToBounds = true,
-                Background = new LinearGradientBrush(Color.FromRgb(26, 16, 54), Color.FromRgb(10, 8, 20), 65),
+                Background = new LinearGradientBrush(Color.FromRgb(31, 34, 40), Color.FromRgb(12, 14, 18), 65),
                 Effect = new DropShadowEffect { BlurRadius = 40, ShadowDepth = 0, Opacity = 0.6, Color = Colors.Black },
                 Child = root,
                 Opacity = 0,
@@ -264,8 +264,8 @@ namespace Foldcord.Installer
             var canvas = new Canvas { IsHitTestVisible = false };
             root.Children.Add(canvas);
             AddOrb(canvas, 420, Accent, -120, -160, 60, 40, 9);
-            AddOrb(canvas, 360, Color.FromRgb(196, 77, 255), 520, 260, -70, -50, 11);
-            AddOrb(canvas, 260, Color.FromRgb(70, 120, 255), 600, -120, -40, 70, 13);
+            AddOrb(canvas, 360, Color.FromRgb(188, 195, 205), 520, 260, -70, -50, 11);
+            AddOrb(canvas, 260, Color.FromRgb(91, 99, 111), 600, -120, -40, 70, 13);
         }
 
         void AddOrb(Canvas c, double size, Color color, double x, double y, double dx, double dy, double seconds)
@@ -343,7 +343,7 @@ namespace Foldcord.Installer
             {
                 Content = new TextBlock { Text = text, FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White },
                 Height = 46, MinWidth = 160, Padding = new Thickness(26, 0, 26, 0), Cursor = Cursors.Hand,
-                Background = new LinearGradientBrush(Color.FromRgb(146, 118, 255), Accent2, 30),
+                Background = new LinearGradientBrush(Color.FromRgb(211, 216, 224), Accent2, 30),
                 Template = FlatTemplate(12, Accent),
                 Effect = new DropShadowEffect { BlurRadius = 24, ShadowDepth = 0, Opacity = 0.55, Color = Accent },
             };
@@ -493,7 +493,7 @@ namespace Foldcord.Installer
             SetPanel(stack);
         }
 
-        // Rounded check box: outlined when off, purple with a white tick when on.
+        // Rounded check box: outlined when off, silver with a dark tick when on.
         static ControlTemplate CheckTemplate()
         {
             var t = new ControlTemplate(typeof(CheckBox));
@@ -541,7 +541,7 @@ namespace Foldcord.Installer
             var label = new TextBlock { Text = install ? "Getting things ready…" : "Removing Lolcord…", FontSize = 16, FontWeight = FontWeights.SemiBold, Foreground = TextBrush, Margin = new Thickness(0, 0, 0, 14) };
             stack.Children.Add(label);
             var track = new Border { Height = 10, CornerRadius = new CornerRadius(5), Background = new SolidColorBrush(Color.FromArgb(30, 255, 255, 255)), ClipToBounds = true };
-            var fill = new Border { Height = 10, CornerRadius = new CornerRadius(5), HorizontalAlignment = HorizontalAlignment.Left, Width = 0, Background = new LinearGradientBrush(Color.FromRgb(160, 130, 255), Accent2, 0) };
+            var fill = new Border { Height = 10, CornerRadius = new CornerRadius(5), HorizontalAlignment = HorizontalAlignment.Left, Width = 0, Background = new LinearGradientBrush(Color.FromRgb(190, 197, 207), Accent2, 0) };
             var shimmer = new Border { Width = 120, Background = new LinearGradientBrush(Color.FromArgb(0, 255, 255, 255), Color.FromArgb(90, 255, 255, 255), 0), HorizontalAlignment = HorizontalAlignment.Left };
             var st = new TranslateTransform(-120, 0);
             shimmer.RenderTransform = st;
@@ -592,7 +592,7 @@ namespace Foldcord.Installer
             var stack = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 0, 40) };
 
             var check = new Grid { Width = 74, Height = 74, HorizontalAlignment = HorizontalAlignment.Center };
-            var circle = new Ellipse { Fill = new LinearGradientBrush(Color.FromRgb(146, 118, 255), Accent2, 45), Effect = new DropShadowEffect { BlurRadius = 30, ShadowDepth = 0, Color = Accent, Opacity = 0.8 } };
+            var circle = new Ellipse { Fill = new LinearGradientBrush(Color.FromRgb(203, 208, 215), Accent2, 45), Effect = new DropShadowEffect { BlurRadius = 30, ShadowDepth = 0, Color = Accent, Opacity = 0.8 } };
             var tick = new System.Windows.Shapes.Path
             {
                 Data = Geometry.Parse("M 22,38 L 33,49 L 53,27"), Stroke = Brushes.White, StrokeThickness = 6,
