@@ -292,7 +292,10 @@ export function ThemesPage() {
     const [themeLimit, setThemeLimit] = useState(PAGE);
     useEffect(() => setThemeLimit(PAGE), [query, sort, category, status, mode]);
 
+    const refreshLock = useRef(false);
     const refresh = async () => {
+        if (refreshLock.current) return;
+        refreshLock.current = true;
         setThemesLoading(true);
         setThemesError("");
         try {
@@ -300,6 +303,7 @@ export function ThemesPage() {
         } catch (error) {
             setThemesError(error instanceof Error ? error.message : String(error));
         } finally {
+            refreshLock.current = false;
             setThemesLoading(false);
         }
     };
@@ -327,9 +331,11 @@ export function ThemesPage() {
         settings.enabledThemeLinks = on ? [...new Set([...settings.enabledThemeLinks, url])] : settings.enabledThemeLinks.filter(x => x !== url);
     };
     const [busy, setBusy] = useState<string | null>(null);
+    const operationLock = useRef(false);
     const installedFiles = new Set((themes ?? []).map(t => t.fileName));
     const install = async (t: StoreTheme) => {
-        if (busy !== null) return;
+        if (operationLock.current || busy !== null) return;
+        operationLock.current = true;
         setBusy(t.file_name);
         try {
             const source = safeThemeDownloadUrl(t.latest_source_url);
@@ -343,10 +349,11 @@ export function ThemesPage() {
         } catch (e) {
             const reason = e instanceof Error ? e.message : String(e);
             showToast({ text: "Couldn't install " + t.name + (reason ? ": " + reason.slice(0, 160) : ""), variant: "critical" } as any);
-        } finally { setBusy(null); }
+        } finally { operationLock.current = false; setBusy(null); }
     };
     const uninstall = async (fileName: string) => {
-        if (busy !== null) return;
+        if (operationLock.current || busy !== null) return;
+        operationLock.current = true;
         setBusy(fileName);
         try {
             await Native.uninstallTheme(fileName);
@@ -356,6 +363,7 @@ export function ThemesPage() {
             const reason = error instanceof Error ? error.message : String(error);
             showToast({ text: "Couldn’t remove " + fileName + (reason ? ": " + reason.slice(0, 160) : ""), variant: "critical" } as any);
         } finally {
+            operationLock.current = false;
             setBusy(null);
         }
     };
