@@ -42,7 +42,7 @@ export function FoldcordIcon({ width = 20, height = 20, className }: IconProps) 
 }
 
 const FEATURED: { name: string; label: string; blurb: string; }[] = [
-    { name: "ProfileSpoofer", label: "Profile Studio", blurb: "Preview profile cosmetics and layout" },
+    { name: "ProfileSpoofer", label: "Fake Profile", blurb: "Custom avatar, banner, badges and effects" },
     { name: "FakeNitro", label: "Nitro Preview", blurb: "Client-side cosmetic preview; no real subscription" },
     { name: "MessageLogger", label: "Message Logger", blurb: "Keep deleted and edited messages" },
     { name: "ShowHiddenChannels", label: "Hidden Channels", blurb: "See channels you can't open" },
