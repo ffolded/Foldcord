@@ -1462,7 +1462,7 @@ async function loadData() {
 function realProfileMenuItem(userId: string) {
     const viewingReal = isRealProfileView(userId);
     if (!viewingReal && (!sharedProfiles.has(userId) || storedData.hideOtherProfiles)) return null;
-    return <Menu.MenuItem id="cloudcord-profile-view" label={viewingReal ? "Return to CloudCord profile" : "Show real profile"} action={() => {
+    return <Menu.MenuItem id="cloudcord-profile-view" label={viewingReal ? "Return to shared profile preview" : "Show real profile"} action={() => {
         setRealProfileView(userId, !viewingReal);
         invalidateOwnUser();
         try { UserProfileStore.emitChange?.(); } catch (e) { logger.warn("Refreshing UserProfileStore failed", e); }
@@ -1957,9 +1957,9 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
         status: <Section title="Status & activity"><StatusEditor data={data} set={set as any} /></Section>,
         badges: <>
             <Section title="Badges" description="Pick the badges shown on your profile.">
-                <Switch label="Hide CloudCord badges while sync is off" description="When you save on this device only, show no CloudCord badges on your profile." checked={data.hideBadgesWhenSyncOff === true} onChange={value => set("hideBadgesWhenSyncOff", value)} />
+                <Switch label="Hide shared preview badges in local-only mode" description="When you save on this device only, hide badges added by shared profile previews." checked={data.hideBadgesWhenSyncOff === true} onChange={value => set("hideBadgesWhenSyncOff", value)} />
                 <Switch label="Use Discord's Edit Profile for picture and banner" description="While your custom profile is on, a picture or banner you pick in Discord's own Edit Profile is saved here instead, GIFs included." checked={data.nativeEditorImages !== false} onChange={value => set("nativeEditorImages", value)} />
-                <Switch label="Hide other CloudCord profiles" description="Show everyone with their real Discord profile. You can still open one person's real profile from the three-dot menu on their profile." checked={data.hideOtherProfiles === true} onChange={value => set("hideOtherProfiles", value)} />
+                <Switch label="Hide other shared profile previews" description="Show everyone with their real Discord profile. You can still open one person's real profile from the three-dot menu on their profile." checked={data.hideOtherProfiles === true} onChange={value => set("hideOtherProfiles", value)} />
                 <BadgePicker selected={data.badgeFlags ?? 0} onChange={v => set("badgeFlags", v)} nitroType={nitroLevel} onNitroType={v => { set("nitroLevel", v); set("nitro", v >= 0); }} giftLevel={giftLevel} onGiftLevel={v => set("giftLevel", v)} boostLevel={boostLevel} onBoostLevel={v => set("boostMonths", v)} customIds={customIds} onCustomIds={v => set("customBadgeIds", v)} oldName={oldName} onOldName={v => set("oldName", v)} replaceRealBadges={data.replaceRealBadges === true} onReplaceRealBadges={v => set("replaceRealBadges", v)} activityAmounts={data.activityAmounts ?? {}} onActivityAmounts={v => set("activityAmounts", v)} />
             </Section>
             <Section title="Badge order" description="Hide badges or change their order.">
@@ -1988,7 +1988,7 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
                     return { username: shared?.username || user?.username || "", displayName: shared?.globalName || user?.globalName || "", avatar: shared?.avatar || (user ? IconUtils.getUserAvatarURL(user) : ""), banner: shared?.banner || customDiscordMediaURL("banners", userId, profile?.banner ?? (user as any)?.banner), bio: shared?.bio || profile?.bio || "", badges: user ? badgeLayoutRows(shared || {}, userId).map(badge => ({ name: badge.description || badge.key || "Badge", icon: badge.iconSrc || "" })) : [] };
                 }} />
             </Section>
-            <Section title="Custom images & badges" description="Upload your own badge, profile picture or banner on the CloudCord website.">
+            <Section title="Custom images & badges" description="Upload cosmetic badges, profile pictures and banners for compatible profile previews.">
                 <div className="cpx-inline"><button type="button" className="cpx-btn" onClick={() => window.open("https://getcloudcord.com/upload", "_blank", "noopener,noreferrer")}>Open upload page</button></div>
             </Section>
         </>
@@ -2047,7 +2047,7 @@ const openProfileEditor = () => openModal(props => <CustomProfileModal rootProps
 const HeaderEditIcon = () => <EditIcon size={18} />;
 
 function CustomProfileButton() {
-    return <HeaderBarButton tooltip="Custom Profile" icon={HeaderEditIcon} onClick={openProfileEditor} />;
+    return <HeaderBarButton tooltip="Profile Studio" icon={HeaderEditIcon} onClick={openProfileEditor} />;
 }
 
 const splitOnce = (text: string, separator: string): [string, string | undefined] => {
@@ -2510,7 +2510,7 @@ export default definePlugin({
         if (this._origGetAvatarDecorationURL && IconUtils) { (IconUtils as any).getAvatarDecorationURL = this._origGetAvatarDecorationURL; this._origGetAvatarDecorationURL = null; }
     },
 
-    settingsAboutComponent() { return <Button onClick={() => openModal(props => <CustomProfileModal rootProps={props} />)}>Open Profile Editor</Button>; },
+    settingsAboutComponent() { return <Button onClick={() => openModal(props => <CustomProfileModal rootProps={props} />)}>Open Profile Studio</Button>; },
 });
 
 // Every badge CloudCord shows for a user (fake Discord badges plus uploaded ones),
