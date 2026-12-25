@@ -106,9 +106,9 @@ export function PluginsPage() {
             <div className={cl("controls")}>
                 <div className={cl("basic")}>
                     {!IS_WEB && (
-                        <button className={cl("icon-btn")} title="Open settings folder" onClick={() => VencordNative.settings.openFolder()}><FolderIcon width={20} height={20} /></button>
+                        <button type="button" className={cl("icon-btn")} title="Open settings folder" aria-label="Open settings folder" onClick={() => VencordNative.settings.openFolder()}><FolderIcon width={20} height={20} /></button>
                     )}
-                    <button className={cl("icon-btn")} title="Disable all" onClick={disableAll}><OffIcon /></button>
+                    <button type="button" className={cl("icon-btn")} title="Disable all" aria-label="Disable all plugins" onClick={disableAll}><OffIcon /></button>
                 </div>
                 <div className={cl("advanced")}>
                     <label className={cl("select")}>
@@ -134,8 +134,8 @@ export function PluginsPage() {
                         </select>
                     </label>
                     <div className={cl("views")}>
-                        <button type="button" className={cl("view", { "view-on": !grid })} title="List view" aria-pressed={!grid} onClick={() => setGrid(false)}><ListIcon /></button>
-                        <button type="button" className={cl("view", { "view-on": grid })} title="Grid view" aria-pressed={grid} onClick={() => setGrid(true)}><GridIcon /></button>
+                        <button type="button" className={cl("view", { "view-on": !grid })} title="List view" aria-label="List view" aria-pressed={!grid} onClick={() => setGrid(false)}><ListIcon /></button>
+                        <button type="button" className={cl("view", { "view-on": grid })} title="Grid view" aria-label="Grid view" aria-pressed={grid} onClick={() => setGrid(true)}><GridIcon /></button>
                     </div>
                 </div>
             </div>
@@ -394,10 +394,10 @@ export function ThemesPage() {
                         <button type="button" className={cl("mode", { "mode-on": mode === "browse" })} aria-pressed={mode === "browse"} onClick={() => setMode("browse")}>Browse</button>
                     </div>
                     {!IS_WEB && (
-                        <button className={cl("icon-btn")} title="Open themes folder" onClick={() => VencordNative.themes.openFolder()}><FolderIcon width={20} height={20} /></button>
+                        <button type="button" className={cl("icon-btn")} title="Open themes folder" aria-label="Open themes folder" onClick={() => VencordNative.themes.openFolder()}><FolderIcon width={20} height={20} /></button>
                     )}
-                    <button className={cl("icon-btn")} title="Reload themes" onClick={refresh}><RefreshIcon /></button>
-                    <button className={cl("icon-btn")} title="Theme links and advanced options" onClick={() => openSettingsTabModal(ThemesTab)}><LinkIcon /></button>
+                    <button type="button" className={cl("icon-btn")} title="Reload themes" aria-label="Reload themes" onClick={refresh}><RefreshIcon /></button>
+                    <button type="button" className={cl("icon-btn")} title="Theme links and advanced options" aria-label="Theme links and advanced options" onClick={() => openSettingsTabModal(ThemesTab)}><LinkIcon /></button>
                 </div>
                 <div className={cl("advanced")}>
                     {mode === "installed" && <label className={cl("select")}>
