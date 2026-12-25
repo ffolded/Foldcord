@@ -79,17 +79,18 @@ export function PluginsPage() {
     const [query, setQuery] = useState("");
     const [sort, setSort] = useState<Sort>("name");
     const [category, setCategory] = useState("all");
+    const [status, setStatus] = useState<"all" | "enabled" | "disabled">("all");
     const [grid, setGrid] = useState(false);
     const [, force] = useState(0);
     const [limit, setLimit] = useState(PAGE);
-    useEffect(() => setLimit(PAGE), [query, sort, category]);
+    useEffect(() => setLimit(PAGE), [query, sort, category, status]);
 
     const visible = useMemo(listablePlugins, []);
     const categories = useMemo(() => uniqueTags(visible.map(plugin => plugin.tags)), [visible]);
 
     const q = query.trim().toLowerCase();
     const shown = visible
-        .filter(p => (category === "all" || p.tags?.some(tag => tag === category)) && (!q || (p.displayName || p.name).toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.tags?.some(t => t.toLowerCase().includes(q))))
+        .filter(p => (status === "all" || isPluginEnabled(p.name) === (status === "enabled")) && (category === "all" || p.tags?.some(tag => tag === category)) && (!q || (p.displayName || p.name).toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.tags?.some(t => t.toLowerCase().includes(q))))
         .sort((a, b) => sort === "enabled"
             ? Number(isPluginEnabled(b.name)) - Number(isPluginEnabled(a.name)) || (a.displayName || a.name).localeCompare(b.displayName || b.name)
             : a.name.localeCompare(b.name));
@@ -114,6 +115,14 @@ export function PluginsPage() {
                     <button className={cl("icon-btn")} title="Disable all" onClick={disableAll}><OffIcon /></button>
                 </div>
                 <div className={cl("advanced")}>
+                    <label className={cl("select")}>
+                        Status:
+                        <select value={status} onChange={e => setStatus(e.currentTarget.value as typeof status)}>
+                            <option value="all">All</option>
+                            <option value="enabled">Enabled</option>
+                            <option value="disabled">Disabled</option>
+                        </select>
+                    </label>
                     <label className={cl("select")}>
                         Category:
                         <select value={category} onChange={e => setCategory(e.currentTarget.value)}>
@@ -222,6 +231,7 @@ export function ThemesPage() {
     const [query, setQuery] = useState("");
     const [sort, setSort] = useState<Sort>("name");
     const [category, setCategory] = useState("all");
+    const [status, setStatus] = useState<"all" | "enabled" | "disabled">("all");
     const [grid, setGrid] = useState(false);
 
     const refresh = () => VencordNative.themes.getThemesList().then(setThemes);
@@ -281,7 +291,7 @@ export function ThemesPage() {
             on: linkOn(url), set: (on: boolean) => setLinkOn(url, on), remove: () => removeLink(url)
         }))
     ]
-        .filter(r => match(r.name, r.author, r.description))
+        .filter(r => (status === "all" || r.on === (status === "enabled")) && match(r.name, r.author, r.description))
         .sort((a, b) => sort === "enabled" ? Number(b.on) - Number(a.on) || a.name.localeCompare(b.name) : a.name.localeCompare(b.name));
 
     const categories = uniqueTags((store ?? []).map(theme => theme.tags));
@@ -307,6 +317,14 @@ export function ThemesPage() {
                     <button className={cl("icon-btn")} title="Theme links and advanced options" onClick={() => openSettingsTabModal(ThemesTab)}><LinkIcon /></button>
                 </div>
                 <div className={cl("advanced")}>
+                    {mode === "installed" && <label className={cl("select")}>
+                        Status:
+                        <select value={status} onChange={e => setStatus(e.currentTarget.value as typeof status)}>
+                            <option value="all">All</option>
+                            <option value="enabled">Enabled</option>
+                            <option value="disabled">Disabled</option>
+                        </select>
+                    </label>}
                     {mode === "browse" && <label className={cl("select")}>
                         Category:
                         <select value={category} onChange={e => setCategory(e.currentTarget.value)}>
