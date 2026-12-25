@@ -31,7 +31,7 @@ function BackupAndRestoreTab() {
         <SettingsTab>
             <Heading className={Margins.top16}>Backup & Restore</Heading>
             <Paragraph className={Margins.bottom20}>
-                Import and export your Foldcord settings as a JSON file. This allows you to easily transfer your settings to another device, or recover them after reinstalling Foldcord or Discord.
+                Import and export your Lolcord settings as a JSON file. This allows you to easily transfer your settings to another device, or recover them after reinstalling Lolcord or Discord.
             </Paragraph>
 
             <Notice.Warning className={Margins.bottom20}>
