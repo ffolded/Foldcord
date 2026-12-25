@@ -1,6 +1,6 @@
 # CloudCord UI icons
 
-These three SVG UI icons are sourced from the CloudCord repository, with the original CloudCord blue retained:
+These three SVG UI icons are sourced from the CloudCord repository and recolored to Lolcord's silver accent:
 - `plugins.svg` — `assets/readme/tabs/plugins.svg`
 - `themes.svg` — `assets/readme/tabs/themes.svg`
 - `cloud-sync.svg` — `assets/readme/tabs/cloud-sync.svg`
