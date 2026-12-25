@@ -243,6 +243,8 @@ export function ThemesPage() {
     const [category, setCategory] = useState("all");
     const [status, setStatus] = useState<"all" | "enabled" | "disabled">("all");
     const [grid, setGrid] = useState(false);
+    const [themeLimit, setThemeLimit] = useState(PAGE);
+    useEffect(() => setThemeLimit(PAGE), [query, sort, category, status, mode]);
 
     const refresh = async () => {
         setThemesLoading(true);
@@ -325,6 +327,12 @@ export function ThemesPage() {
         .sort((a, b) => sort === "enabled" ? b.downloads - a.downloads : a.name.localeCompare(b.name));
 
     const count = mode === "installed" ? installed.length : browse.length;
+    const visibleBrowse = browse.slice(0, themeLimit);
+    const retryStore = () => {
+        setStoreError("");
+        storeCache = null;
+        fetchStore().then(data => { setStore(data); }, error => setStoreError(String(error?.message ?? error)));
+    };
 
     return (
         <SettingsTab>
@@ -405,14 +413,14 @@ export function ThemesPage() {
                 ))}
 
             {mode === "browse" && (storeError
-                ? <div className={cl("empty")}>Couldn't load the theme store: {storeError}</div>
+                ? <div className={cl("empty")}>Unable to load the theme store: {storeError} <button className={cl("install")} onClick={retryStore}>Retry</button></div>
                 : !store
                     ? <div className={cl("empty")}>Loading themes…</div>
                     : browse.length === 0
                         ? <div className={cl("empty")}>No themes match your filters.</div>
                         : (
                             <div className={cl("store", { "store-list": !grid })}>
-                            {browse.map(t => {
+                            {visibleBrowse.map(t => {
                                 const have = installedFiles.has(t.file_name);
                                 const source = safeHttpsUrl(t.latest_source_url);
                                 return (
@@ -441,6 +449,7 @@ export function ThemesPage() {
                             })}
                         </div>
                     ))}
+            {mode === "browse" && browse.length > themeLimit && <LoadMore onVisible={() => setThemeLimit(limit => limit + PAGE)} />}
         </SettingsTab>
     );
 }
