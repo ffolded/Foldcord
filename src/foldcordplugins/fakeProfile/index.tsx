@@ -949,7 +949,7 @@ function onPendingProfileChange(action: any) {
     setTimeout(() => {
         try { FluxDispatcher.dispatch({ type: "USER_PROFILE_SETTINGS_SET_PENDING_CHANGES", pendingAvatar: undefined, pendingBanner: undefined }); } catch (e) { logger.warn("Clearing pending avatar/banner failed", e); }
     }, 0);
-    try { showToast(isImageUri(banner) && isImageUri(avatar) ? "Saved as your CloudCord picture and banner." : isImageUri(banner) ? "Saved as your CloudCord banner." : "Saved as your CloudCord profile picture.", Toasts.Type.SUCCESS); } catch (e) { logger.warn("Showing save toast failed", e); }
+    try { showToast(isImageUri(banner) && isImageUri(avatar) ? "Saved as your Lolcord picture and banner." : isImageUri(banner) ? "Saved as your Lolcord banner." : "Saved as your Lolcord profile picture.", Toasts.Type.SUCCESS); } catch (e) { logger.warn("Showing save toast failed", e); }
 }
 
 function queueSharedPublish() {
@@ -1512,7 +1512,7 @@ function copyProfileItems(user: any) {
     }
     const hasCloudProfile = hasCloudCordProfile(user.id);
     const sources: [CopySource, string][] = hasCloudProfile
-        ? [["discord", "Copy Discord profile"], ["cloudcord", "Copy CloudCord profile"]]
+        ? [["discord", "Copy Discord profile"], ["cloudcord", "Copy shared profile"]]
         : [["discord", "Copy this profile"]];
     return sources.map(([source, label]) => (
         <Menu.MenuItem key={source} id={`copy-user-profile-${source}`} label={label}
@@ -1732,7 +1732,7 @@ function badgeLayoutRows(data: CustomProfileData, userId: string): ProfileBadge[
     for (const badge of special) if (data.customBadgeIds?.includes(badge.id)) rows.push({ id: badge.id, description: badge.label, iconSrc: badge.icon });
     rows.push(...uploadedUserBadges(userId));
     const role = CLOUDCORD_STAFF_ROLES[userId];
-    if (role) rows.unshift({ id: `cloudcord-official-${role.toLowerCase()}`, description: `CloudCord ${role}` });
+    if (role) rows.unshift({ id: `cloudcord-official-${role.toLowerCase()}`, description: `Lolcord ${role}` });
     const unique = new Map<string, ProfileBadge>();
     for (const badge of rows) { const key = badgeLayoutKey(badge); if (key && !unique.has(key)) unique.set(key, { ...badge, id: key }); }
     for (const id of data.hiddenBadgeIds || []) if (!unique.has(id)) unique.set(id, { id, description: id });
@@ -3106,7 +3106,7 @@ function hasCloudCordProfile(userId: string) { return sharedProfiles.has(userId)
 async function buildCopiedProfile(userId: string, source: "discord" | "cloudcord" = "discord"): Promise<CustomProfileData> {
     if (source === "cloudcord") {
         const shared = sharedProfiles.get(userId);
-        if (!shared) throw new Error("This person doesn't have a CloudCord profile.");
+        if (!shared) throw new Error("This person doesn't have a shared profile.");
         return { ...JSON.parse(JSON.stringify(shared)), copiedUserId: userId };
     }
     // Ask Discord for their real profile. The API answer has no CloudCord look drawn over it.
@@ -3180,10 +3180,10 @@ function CopyProfileSection({ onCopy }: { onCopy: (data: CustomProfileData) => v
         <div className="cpx-inline">
             <input className="cpx-input" value={query} placeholder="User ID, @username or profile link" onChange={event => { setQuery(event.currentTarget.value); setError(""); }} onKeyDown={event => { if (event.key === "Enter") void copy(); }} />
             <button type="button" className="cpx-btn" disabled={!query.trim() || busy} onClick={() => void copy("discord")}>{busy ? "Copying…" : both ? "Copy Discord profile" : "Copy profile"}</button>
-            {both && <button type="button" className="cpx-btn cpx-btn-primary" disabled={busy} onClick={() => void copy("cloudcord")}>Copy CloudCord profile</button>}
+            {both && <button type="button" className="cpx-btn cpx-btn-primary" disabled={busy} onClick={() => void copy("cloudcord")}>Copy shared profile</button>}
         </div>
         {error && <span className="cpx-hint cpx-error" role="alert">{error}</span>}
-        {both && <span className="cpx-hint">This person uses CloudCord. Copy their real Discord profile, or the custom profile they show with CloudCord.</span>}
+        {both && <span className="cpx-hint">This person has a shared profile. Copy their real Discord profile or their cosmetic profile preview.</span>}
     </Section>;
 }
 
@@ -3358,7 +3358,7 @@ function TemplatesPanel({ current, onApply }: { current: CustomProfileData; onAp
                 <button type="button" className="cpx-btn" onClick={stopPreview}>Stop preview</button>
             </div>
         </Section>}
-        <Section title="Profile templates" description="Looks made by the CloudCord community. Preview one on your profile, use it, or save it for later. Also at getcloudcord.com/templates.">
+        <Section title="Profile templates" description="Looks made by the Lolcord community. Preview one on your profile, use it, or save it for later. Also at getcloudcord.com/templates.">
             <div className="cpx-inline">
                 <input className="cpx-input" value={query} maxLength={60} placeholder="Search templates" onChange={event => setQuery(event.currentTarget.value)} />
                 <button type="button" className={`cpx-btn ${sort === "popular" ? "cpx-btn-primary" : "cpx-btn-ghost"}`} onClick={() => setSort("popular")}>Popular</button>
