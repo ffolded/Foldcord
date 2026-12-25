@@ -16,7 +16,7 @@ Hundreds of plugins, a whole theme store, and a clean UI, without the bloat.
 
 - **A large plugin library** from Vencord, Equicord and Endcord, with search, category filters, sorting and list or grid view.
 - **Theme management.** Browse the available theme catalog, search and filter by category, and manage installed BetterDiscord `.theme.css` themes.
-- **Lolcord Profile Studio.** Preview profile cosmetics locally by default. Sharing is optional and uploads profile customization and images to the CloudCord service.
+- **Lolcord Profile Studio.** Preview profile cosmetics locally by default. Sharing is optional and sends the Discord user ID, profile customization, and images to the CloudCord service. For another signed-in account, sync waits until you switch to it.
 - **A clean settings layout.** **Lolcord** holds your home and settings; **Addons** is where plugins and themes live.
 - **A quick tour** the first time you open it, so you know where everything is.
 - **An animated installer** for Discord, PTB and Canary that can also repair or uninstall.
