@@ -83,6 +83,7 @@ export function PluginsPage() {
 
     const visible = useMemo(listablePlugins, []);
     const categories = useMemo(() => uniqueTags(visible.map(plugin => plugin.tags)), [visible]);
+    const enabledPluginCount = visible.filter(plugin => isPluginEnabled(plugin.name)).length;
 
     const q = query.trim().toLowerCase();
     const shown = visible
@@ -108,7 +109,7 @@ export function PluginsPage() {
                     {!IS_WEB && (
                         <button type="button" className={cl("icon-btn")} title="Open settings folder" aria-label="Open settings folder" onClick={() => VencordNative.settings.openFolder()}><FolderIcon width={20} height={20} /></button>
                     )}
-                    <button type="button" className={cl("icon-btn")} title="Disable all" aria-label="Disable all plugins" onClick={disableAll}><OffIcon /></button>
+                    <button type="button" className={cl("icon-btn")} title={enabledPluginCount ? `Disable all (${enabledPluginCount} enabled)` : "All plugins are already disabled"} aria-label="Disable all plugins" disabled={!enabledPluginCount} onClick={disableAll}><OffIcon /></button>
                 </div>
                 <div className={cl("advanced")}>
                     <label className={cl("select")}>
