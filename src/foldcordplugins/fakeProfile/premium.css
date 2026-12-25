@@ -54,6 +54,7 @@
 
 /* Round image slots and cards inside panels */
 .cpx-root .cpx-image-banner { border-radius: 20px; }
+
 .cpx-root .cpx-badge-card, .cpx-root .cpx-saved-item, .cpx-root .cpx-tpl-card,
 .cpx-root .cpx-social-row, .cpx-root .cpx-order-row, .cpx-root .cpx-result { border-radius: 20px !important; }
 
