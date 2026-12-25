@@ -182,9 +182,9 @@ export function ProfilePreview({ data, fallbackName, fallbackUsername, fallbackA
     const name = data.globalName || fallbackName;
     const username = data.username || fallbackUsername;
     const avatar = data.avatar || fallbackAvatar;
-    const banner = data.banner || "";
-    const color = data.nitro && data.accentColor != null ? `#${Number(data.accentColor).toString(16).padStart(6, "0")}` : "#5865f2";
-    const color2 = data.nitro && data.accentColor2 != null ? `#${Number(data.accentColor2).toString(16).padStart(6, "0")}` : color;
+    const banner = data.nitro && data.banner ? data.banner : "";
+    const color = data.accentColor != null ? `#${Number(data.accentColor).toString(16).padStart(6, "0")}` : "#5865f2";
+    const color2 = data.accentColor2 != null ? `#${Number(data.accentColor2).toString(16).padStart(6, "0")}` : color;
     const tag = data.serverTag;
     const tagIcon = tag ? serverTagCustomIcon(tag.icon) || serverTagIconURL(tag) : "";
     const status = data.presenceStatus || "online";
@@ -223,8 +223,8 @@ export function DiscordProfileCard({ data, fallbackName, fallbackUsername, fallb
     data: any; fallbackName: string; fallbackUsername: string; fallbackAvatar: string; decorationUrl?: string; badges?: { id: string; icon: string; label: string; }[];
 }) {
     const hexOf = (value: any) => value != null ? `#${Number(value).toString(16).padStart(6, "0")}` : null;
-    const primary = data.nitro ? hexOf(data.accentColor) : null;
-    const secondary = data.nitro ? hexOf(data.accentColor2) || primary : primary;
+    const primary = hexOf(data.accentColor);
+    const secondary = hexOf(data.accentColor2) || primary;
     const themed = !!primary;
     const banner = data.banner || "";
     const status = data.customActivity?.type === 1 && data.customActivity?.url ? "streaming" : data.presenceStatus || "online";
