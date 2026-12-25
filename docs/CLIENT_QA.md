@@ -27,19 +27,14 @@ This checklist is for manual verification in a running Discord client. CI valida
 - [ ] Enable, disable, reload, and remove an installed theme.
 - [ ] Confirm concurrent install/remove/refresh actions are prevented and errors can be retried.
 
-## Profile Studio
+## CloudCord Fake Profile (separate plugin)
 
-- [ ] Confirm the live preview updates while editing without saving.
-- [ ] Preview a banner with Simulate Nitro both enabled and disabled.
-- [ ] Confirm profile colors only appear in the preview when Simulate Nitro is enabled.
-- [ ] Preview avatar decoration, nameplate, profile effect, and frame.
-- [ ] Save locally and confirm no profile-sharing request is made.
-- [ ] Save everywhere and confirm the disclosure matches the data sent to the authorized CloudCord service.
-- [ ] Confirm the Connections editor explains that resolving a linked account may fetch that user's shared profile from CloudCord.
-- [ ] Confirm custom image and badge uploads clearly identify CloudCord as the hosting service.
+- [ ] Confirm the plugin keeps its original CloudCord name, author attribution, source notices, and independent identity.
+- [ ] Save locally and confirm the local-save path does not publish the profile.
+- [ ] Use shared save only with the service owner's authorization and confirm the UI's cloud-sync behavior matches the service request.
 - [ ] Test a second signed-in account and confirm its changes remain local until switching to that account.
-- [ ] Confirm save errors remain visible and reset/close controls stay disabled during an active save.
-- [ ] Confirm cosmetic previews are never presented as real Discord subscriptions, official badges, or account privileges.
+- [ ] Test custom image/badge uploads, shared-profile lookups, and templates against the authorized CloudCord service.
+- [ ] Confirm cosmetic simulations are clearly identified as previews, not real Discord subscriptions, official badges, or account privileges.
 
 ## Backup and restore
 
@@ -49,7 +44,7 @@ This checklist is for manual verification in a running Discord client. CI valida
 
 ## Responsive and accessibility checks
 
-- [ ] Check Profile Studio at wide, medium (801–1000px), and narrow (800px or less) window widths.
+- [ ] Check the Lolcord first-run tour at wide and narrow window widths.
 - [ ] Check add-on manager cards and controls at phone-sized widths.
 - [ ] Navigate tabs and controls with the keyboard; confirm visible focus and accurate accessible names.
 - [ ] Confirm disabled actions look disabled and cannot be activated.
