@@ -222,7 +222,7 @@ const safeThemeDownloadUrl = (value: string) => {
     if (!safe) return null;
     try {
         const url = new URL(safe);
-        return url.hostname === "raw.githubusercontent.com" ? url.toString() : null;
+        return value.startsWith("https://raw.githubusercontent.com/") && url.hostname === "raw.githubusercontent.com" && !url.username && !url.password ? url.toString() : null;
     } catch {
         return null;
     }
