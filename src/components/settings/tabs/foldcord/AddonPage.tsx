@@ -134,8 +134,8 @@ export function PluginsPage() {
                         </select>
                     </label>
                     <div className={cl("views")}>
-                        <button className={cl("view", { "view-on": !grid })} title="List view" onClick={() => setGrid(false)}><ListIcon /></button>
-                        <button className={cl("view", { "view-on": grid })} title="Grid view" onClick={() => setGrid(true)}><GridIcon /></button>
+                        <button type="button" className={cl("view", { "view-on": !grid })} title="List view" aria-pressed={!grid} onClick={() => setGrid(false)}><ListIcon /></button>
+                        <button type="button" className={cl("view", { "view-on": grid })} title="Grid view" aria-pressed={grid} onClick={() => setGrid(true)}><GridIcon /></button>
                     </div>
                 </div>
             </div>
@@ -388,8 +388,8 @@ export function ThemesPage() {
             <div className={cl("controls")}>
                 <div className={cl("basic")}>
                     <div className={cl("modes")}>
-                        <button className={cl("mode", { "mode-on": mode === "installed" })} onClick={() => setMode("installed")}>Installed</button>
-                        <button className={cl("mode", { "mode-on": mode === "browse" })} onClick={() => setMode("browse")}>Browse</button>
+                        <button type="button" className={cl("mode", { "mode-on": mode === "installed" })} aria-pressed={mode === "installed"} onClick={() => setMode("installed")}>Installed</button>
+                        <button type="button" className={cl("mode", { "mode-on": mode === "browse" })} aria-pressed={mode === "browse"} onClick={() => setMode("browse")}>Browse</button>
                     </div>
                     {!IS_WEB && (
                         <button className={cl("icon-btn")} title="Open themes folder" onClick={() => VencordNative.themes.openFolder()}><FolderIcon width={20} height={20} /></button>
@@ -421,8 +421,8 @@ export function ThemesPage() {
                         </select>
                     </label>
                     <div className={cl("views")}>
-                        <button className={cl("view", { "view-on": !grid })} title="List view" onClick={() => setGrid(false)}><ListIcon /></button>
-                        <button className={cl("view", { "view-on": grid })} title="Grid view" onClick={() => setGrid(true)}><GridIcon /></button>
+                        <button type="button" className={cl("view", { "view-on": !grid })} title="List view" aria-pressed={!grid} onClick={() => setGrid(false)}><ListIcon /></button>
+                        <button type="button" className={cl("view", { "view-on": grid })} title="Grid view" aria-pressed={grid} onClick={() => setGrid(true)}><GridIcon /></button>
                     </div>
                 </div>
             </div>
