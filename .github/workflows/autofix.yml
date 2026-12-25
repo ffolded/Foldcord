@@ -1,4 +1,4 @@
-name: autofix.ci
+name: Stylelint
 
 on:
     pull_request:
@@ -7,8 +7,8 @@ permissions:
     contents: read
 
 jobs:
-    autofix:
-        name: autofix
+    stylelint:
+        name: Stylelint
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v6
@@ -19,10 +19,5 @@ jobs:
                   runtime: node@v24
                   require-lockfile: true
 
-            - name: Run lint fix
-              run: pnpm lint:fix
-
-            - name: Run stylelint fix
-              run: pnpm lint-styles:fix
-
-            - uses: autofix-ci/action@v1
+            - name: Check styles
+              run: pnpm lint-styles

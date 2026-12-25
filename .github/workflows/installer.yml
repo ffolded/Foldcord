@@ -1,0 +1,39 @@
+name: Windows installer
+
+on:
+    pull_request:
+        branches:
+            - main
+            - dev
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    build:
+        name: Build Windows installer
+        runs-on: windows-latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+            - name: Setup PNPM
+              uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
+              with:
+                  runtime: node@v24
+                  require-lockfile: true
+
+            - name: Build installer
+              shell: bash
+              run: bash installer/build.sh
+
+            - name: Verify installer artifacts
+              shell: pwsh
+              run: |
+                  if (!(Test-Path "installer/out/LolcordInstaller.exe")) {
+                      throw "LolcordInstaller.exe was not produced."
+                  }
+                  if (!(Test-Path "installer/out/desktop.asar")) {
+                      throw "desktop.asar was not produced."
+                  }

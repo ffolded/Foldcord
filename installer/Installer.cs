@@ -1,5 +1,5 @@
 /*
- * Foldcord Installer
+ * Lolcord Installer
  * Copyright (c) 2026 xohus and CloudCord
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
@@ -59,7 +59,7 @@ namespace Foldcord.Installer
             {
                 if (!Exists) return false;
                 var index = IOPath.Combine(Resources, "app", "index.js");
-                return File.Exists(index) && File.ReadAllText(index).Contains("Foldcord");
+                return File.Exists(index) && (File.ReadAllText(index).Contains("Lolcord") || File.ReadAllText(index).Contains("Foldcord"));
             }
         }
     }
@@ -69,7 +69,7 @@ namespace Foldcord.Installer
         static readonly string DataDir = IOPath.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Foldcord");
 
-        // Foldcord ships as one asar so its built-in updater can replace it from GitHub Releases.
+        // Lolcord ships as one asar so its built-in updater can replace it from GitHub Releases.
         public static readonly string AsarPath = IOPath.Combine(DataDir, "foldcord.asar");
 
         public static List<DiscordBuild> FindBuilds()
@@ -130,13 +130,13 @@ namespace Foldcord.Installer
 
             Directory.CreateDirectory(app);
             var asarPath = AsarPath.Replace('\\', '/');
-            // If Foldcord can't load, start plain Discord instead of showing a crash dialog.
+            // If Lolcord can't load, start plain Discord instead of showing a crash dialog.
             File.WriteAllText(IOPath.Combine(app, "index.js"),
-                "// Foldcord\n" +
+                "// Lolcord\n" +
                 "try {\n" +
                 "    require(\"" + asarPath + "\");\n" +
                 "} catch (e) {\n" +
-                "    console.error(\"[Foldcord] failed to load, starting Discord without it\", e);\n" +
+                "    console.error(\"[Lolcord] failed to load, starting Discord without it\", e);\n" +
                 "    const path = require(\"path\");\n" +
                 "    const asar = path.join(__dirname, \"..\", \"_app.asar\");\n" +
                 "    require(\"electron\").app.setAppPath(asar);\n" +
@@ -175,10 +175,10 @@ namespace Foldcord.Installer
 
     public class MainWindow : Window
     {
-        static readonly Color Accent = Color.FromRgb(124, 92, 255);
-        static readonly Color Accent2 = Color.FromRgb(91, 60, 230);
+        static readonly Color Accent = Color.FromRgb(203, 208, 215);
+        static readonly Color Accent2 = Color.FromRgb(112, 120, 132);
         static readonly Brush TextBrush = new SolidColorBrush(Color.FromRgb(242, 243, 245));
-        static readonly Brush MutedBrush = new SolidColorBrush(Color.FromRgb(160, 160, 180));
+        static readonly Brush MutedBrush = new SolidColorBrush(Color.FromRgb(160, 166, 175));
         static readonly FontFamily Font = new FontFamily("Segoe UI Variable Display, Segoe UI");
 
         readonly Grid root = new Grid();
@@ -190,7 +190,7 @@ namespace Foldcord.Installer
 
         public MainWindow()
         {
-            Title = "Foldcord Installer";
+            Title = "Lolcord Installer";
             Width = 860; Height = 540;
             WindowStyle = WindowStyle.None;
             AllowsTransparency = true;
@@ -205,7 +205,7 @@ namespace Foldcord.Installer
                 Margin = new Thickness(20),
                 CornerRadius = new CornerRadius(22),
                 ClipToBounds = true,
-                Background = new LinearGradientBrush(Color.FromRgb(26, 16, 54), Color.FromRgb(10, 8, 20), 65),
+                Background = new LinearGradientBrush(Color.FromRgb(31, 34, 40), Color.FromRgb(12, 14, 18), 65),
                 Effect = new DropShadowEffect { BlurRadius = 40, ShadowDepth = 0, Opacity = 0.6, Color = Colors.Black },
                 Child = root,
                 Opacity = 0,
@@ -264,8 +264,8 @@ namespace Foldcord.Installer
             var canvas = new Canvas { IsHitTestVisible = false };
             root.Children.Add(canvas);
             AddOrb(canvas, 420, Accent, -120, -160, 60, 40, 9);
-            AddOrb(canvas, 360, Color.FromRgb(196, 77, 255), 520, 260, -70, -50, 11);
-            AddOrb(canvas, 260, Color.FromRgb(70, 120, 255), 600, -120, -40, 70, 13);
+            AddOrb(canvas, 360, Color.FromRgb(188, 195, 205), 520, 260, -70, -50, 11);
+            AddOrb(canvas, 260, Color.FromRgb(91, 99, 111), 600, -120, -40, 70, 13);
         }
 
         void AddOrb(Canvas c, double size, Color color, double x, double y, double dx, double dy, double seconds)
@@ -341,9 +341,9 @@ namespace Foldcord.Installer
         {
             var b = new Button
             {
-                Content = new TextBlock { Text = text, FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = Brushes.White },
+                Content = new TextBlock { Text = text, FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = new SolidColorBrush(Color.FromRgb(20, 22, 26)) },
                 Height = 46, MinWidth = 160, Padding = new Thickness(26, 0, 26, 0), Cursor = Cursors.Hand,
-                Background = new LinearGradientBrush(Color.FromRgb(146, 118, 255), Accent2, 30),
+                Background = new LinearGradientBrush(Color.FromRgb(211, 216, 224), Accent2, 30),
                 Template = FlatTemplate(12, Accent),
                 Effect = new DropShadowEffect { BlurRadius = 24, ShadowDepth = 0, Opacity = 0.55, Color = Accent },
             };
@@ -383,7 +383,7 @@ namespace Foldcord.Installer
 
             logo = new Image { Source = LoadImage("logo.png"), Width = 120, Height = 120, RenderTransformOrigin = new Point(0.5, 0.5) };
             logo.Effect = new DropShadowEffect { BlurRadius = 50, ShadowDepth = 0, Color = Accent, Opacity = 0.9 };
-            var title = new TextBlock { Text = "Foldcord", FontSize = 46, FontWeight = FontWeights.Bold, Foreground = TextBrush, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 18, 0, 0) };
+            var title = new TextBlock { Text = "Lolcord", FontSize = 46, FontWeight = FontWeights.Bold, Foreground = TextBrush, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 18, 0, 0) };
             var sub = new TextBlock { Text = "Light, fast, and yours.", FontSize = 16, Foreground = MutedBrush, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 0) };
             brand = new StackPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
             brand.Children.Add(logo); brand.Children.Add(title); brand.Children.Add(sub);
@@ -467,7 +467,7 @@ namespace Foldcord.Installer
                 row.Children.Add(box);
                 var status = new TextBlock
                 {
-                    Text = b.IsInstalled ? "● Foldcord installed" : "Not installed",
+                    Text = b.IsInstalled ? "● Lolcord installed" : "Not installed",
                     Foreground = b.IsInstalled ? new SolidColorBrush(Color.FromRgb(87, 242, 135)) : MutedBrush,
                     FontSize = 13, VerticalAlignment = VerticalAlignment.Center
                 };
@@ -487,13 +487,13 @@ namespace Foldcord.Installer
             var uninstall = GhostButton("Uninstall", () => Run(false));
             uninstall.Margin = new Thickness(0, 0, 10, 0);
             buttons.Children.Add(uninstall);
-            buttons.Children.Add(PrimaryButton(found.Any(b => b.IsInstalled) ? "Repair / Update" : "Install Foldcord", () => Run(true)));
+            buttons.Children.Add(PrimaryButton(found.Any(b => b.IsInstalled) ? "Repair / Update" : "Install Lolcord", () => Run(true)));
             if (found.Count > 0) stack.Children.Add(buttons);
 
             SetPanel(stack);
         }
 
-        // Rounded check box: outlined when off, purple with a white tick when on.
+        // Rounded check box: outlined when off, silver with a dark tick when on.
         static ControlTemplate CheckTemplate()
         {
             var t = new ControlTemplate(typeof(CheckBox));
@@ -538,10 +538,10 @@ namespace Foldcord.Installer
             if (targets.Count == 0) return;
 
             var stack = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 0, 70), Width = 520 };
-            var label = new TextBlock { Text = install ? "Getting things ready…" : "Removing Foldcord…", FontSize = 16, FontWeight = FontWeights.SemiBold, Foreground = TextBrush, Margin = new Thickness(0, 0, 0, 14) };
+            var label = new TextBlock { Text = install ? "Getting things ready…" : "Removing Lolcord…", FontSize = 16, FontWeight = FontWeights.SemiBold, Foreground = TextBrush, Margin = new Thickness(0, 0, 0, 14) };
             stack.Children.Add(label);
             var track = new Border { Height = 10, CornerRadius = new CornerRadius(5), Background = new SolidColorBrush(Color.FromArgb(30, 255, 255, 255)), ClipToBounds = true };
-            var fill = new Border { Height = 10, CornerRadius = new CornerRadius(5), HorizontalAlignment = HorizontalAlignment.Left, Width = 0, Background = new LinearGradientBrush(Color.FromRgb(160, 130, 255), Accent2, 0) };
+            var fill = new Border { Height = 10, CornerRadius = new CornerRadius(5), HorizontalAlignment = HorizontalAlignment.Left, Width = 0, Background = new LinearGradientBrush(Color.FromRgb(190, 197, 207), Accent2, 0) };
             var shimmer = new Border { Width = 120, Background = new LinearGradientBrush(Color.FromArgb(0, 255, 255, 255), Color.FromArgb(90, 255, 255, 255), 0), HorizontalAlignment = HorizontalAlignment.Left };
             var st = new TranslateTransform(-120, 0);
             shimmer.RenderTransform = st;
@@ -562,12 +562,12 @@ namespace Foldcord.Installer
                 try
                 {
                     System.Threading.Thread.Sleep(350);
-                    // Every Discord build loads the same foldcord.asar, so close them all before
+                    // Every Discord build loads the same legacy foldcord.asar, so close them all before
                     // touching it; a running one keeps the file locked.
                     step(0.15, "Closing Discord…");
                     foreach (var b in builds) Core.KillDiscord(b);
                     System.Threading.Thread.Sleep(800);
-                    if (install) { step(0.3, "Unpacking Foldcord…"); Core.WriteDist(); System.Threading.Thread.Sleep(300); }
+                    if (install) { step(0.3, "Unpacking Lolcord…"); Core.WriteDist(); System.Threading.Thread.Sleep(300); }
                     var n = 0;
                     foreach (var b in targets)
                     {
@@ -592,7 +592,7 @@ namespace Foldcord.Installer
             var stack = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 0, 40) };
 
             var check = new Grid { Width = 74, Height = 74, HorizontalAlignment = HorizontalAlignment.Center };
-            var circle = new Ellipse { Fill = new LinearGradientBrush(Color.FromRgb(146, 118, 255), Accent2, 45), Effect = new DropShadowEffect { BlurRadius = 30, ShadowDepth = 0, Color = Accent, Opacity = 0.8 } };
+            var circle = new Ellipse { Fill = new LinearGradientBrush(Color.FromRgb(203, 208, 215), Accent2, 45), Effect = new DropShadowEffect { BlurRadius = 30, ShadowDepth = 0, Color = Accent, Opacity = 0.8 } };
             var tick = new System.Windows.Shapes.Path
             {
                 Data = Geometry.Parse("M 22,38 L 33,49 L 53,27"), Stroke = Brushes.White, StrokeThickness = 6,
@@ -611,7 +611,7 @@ namespace Foldcord.Installer
 
             stack.Children.Add(new TextBlock
             {
-                Text = installed ? "Foldcord is installed" : "Foldcord was removed",
+                Text = installed ? "Lolcord is installed" : "Lolcord was removed",
                 FontSize = 24, FontWeight = FontWeights.Bold, Foreground = TextBrush, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 18, 0, 4)
             });
             stack.Children.Add(new TextBlock

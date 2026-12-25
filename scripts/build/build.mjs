@@ -231,7 +231,7 @@ await buildOrWatchAll(buildConfigs);
 
 await Promise.all([
     writeFile("dist/desktop/package.json", JSON.stringify({
-        name: "equicord",
+        name: "lolcord",
         main: "patcher.js"
     })),
     writeFile("dist/equibop/package.json", JSON.stringify({

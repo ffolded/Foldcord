@@ -1,13 +1,13 @@
 /*
- * Foldcord
+ * Lolcord
  * Copyright (c) 2026 xohus and CloudCord
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// English-only stand-in for Endcord's i18n module, so its plugins in src/endcordplugins build in Foldcord.
+// English-only stand-in for Endcord's i18n module, so its plugins in src/endcordplugins build in Lolcord.
 export function t(key: string, vars?: Record<string, string | number>): string {
     if (!vars) return key;
-    return Object.entries(vars).reduce((s, [k, v]) => s.replace(new RegExp(`\{${k}\}`, "g"), String(v)), key);
+    return Object.entries(vars).reduce((s, [k, v]) => s.replace(new RegExp(String.fromCharCode(123) + k + String.fromCharCode(125), "g"), String(v)), key);
 }
 
 export const tPluginDesc = (_name: string, description: string) => description;

@@ -1,6 +1,6 @@
 /*
- * Foldcord
- * Copyright (c) 2026 xohus and CloudCord
+ * Vencord, a Discord client mod
+ * Copyright (c) 2026 Vendicated and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -8,26 +8,34 @@ import "./styles.css";
 
 import { plugins } from "@api/PluginManager";
 import { Settings, useSettings } from "@api/Settings";
+import { FolderIcon, LogIcon, MainSettingsIcon, PaintbrushIcon, PatchHelperIcon, PluginsIcon, RestartIcon, UpdaterIcon } from "@components/Icons";
 import { SettingsTab, wrapTab } from "@components/settings/tabs/BaseTab";
-import { BackupRestoreIcon, FolderIcon, LogIcon, MainSettingsIcon, PaintbrushIcon, PatchHelperIcon, PluginsIcon, RestartIcon, UpdaterIcon } from "@components/Icons";
 import { classNameFactory } from "@utils/css";
 import { relaunch } from "@utils/native";
 import { IconProps } from "@utils/types";
 import { SettingsRouter, useState } from "@webpack/common";
+import cloudCordSync from "file://./cloudcord-icons/cloud-sync.svg?base64";
+import cloudCordPlugins from "file://./cloudcord-icons/plugins.svg?base64";
+import cloudCordThemes from "file://./cloudcord-icons/themes.svg?base64";
+import lolcordMark from "file://./lolcord-mark.svg?base64";
 import type { ComponentType } from "react";
 
 import ChangelogTab from "../changelog";
 import PatchHelperTab from "../patchHelper";
-import { listablePlugins, PluginsPage, ThemesPage } from "./AddonPage";
-import { openTutorial } from "./Tutorial";
 import { openPluginModal } from "../plugins/PluginModal";
 import BackupAndRestoreTab from "../sync/BackupAndRestoreTab";
 import UpdaterTab from "../updater";
 import VencordTab from "../vencord";
-import logo from "file://logo-white.png?base64";
+import { listablePlugins, PluginsPage, ThemesPage } from "./AddonPage";
+import { openTutorial } from "./Tutorial";
+
+const cloudCordIcon = (source: string) => `data:image/svg+xml;base64,${source}`;
+const CloudCordSyncIcon = ({ width = 16, height = 16, className }: IconProps) => (
+    <img src={cloudCordIcon(cloudCordSync)} width={width} height={height} className={className} alt="" draggable={false} />
+);
 
 const cl = classNameFactory("fc-");
-export const FOLDCORD_LOGO = `data:image/png;base64,${logo}`;
+export const FOLDCORD_LOGO = `data:image/svg+xml;base64,${lolcordMark}`;
 
 export function FoldcordIcon({ width = 20, height = 20, className }: IconProps) {
     return <img src={FOLDCORD_LOGO} width={width} height={height} className={className} alt="" draggable={false} />;
@@ -35,7 +43,7 @@ export function FoldcordIcon({ width = 20, height = 20, className }: IconProps) 
 
 const FEATURED: { name: string; label: string; blurb: string; }[] = [
     { name: "ProfileSpoofer", label: "Fake Profile", blurb: "Custom avatar, banner, badges and effects" },
-    { name: "FakeNitro", label: "Fake Nitro", blurb: "Use any emoji and sticker, stream in HD" },
+    { name: "FakeNitro", label: "Nitro Preview", blurb: "Client-side cosmetic preview; no real subscription" },
     { name: "MessageLogger", label: "Message Logger", blurb: "Keep deleted and edited messages" },
     { name: "ShowHiddenChannels", label: "Hidden Channels", blurb: "See channels you can't open" },
     { name: "BetterFolders", label: "Better Folders", blurb: "Server folders in their own sidebar" },
@@ -52,9 +60,10 @@ const TourIcon = () => (
 
 const openAddons = () => SettingsRouter.openUserSettings("foldcord_addons_panel");
 
-function AddonTile({ title, count, sub, onClick }: { title: string; count: number | string; sub: string; onClick(): void; }) {
+function AddonTile({ title, count, sub, onClick, icon }: { title: string; count: number | string; sub: string; onClick(): void; icon?: string; }) {
     return (
         <button className={cl("tile")} onClick={onClick}>
+            {icon && <img className={cl("tile-icon")} src={icon} alt="" draggable={false} />}
             <span className={cl("tile-count")}>{count}</span>
             <span className={cl("tile-title")}>{title}</span>
             <span className={cl("tile-sub")}>{sub}</span>
@@ -72,15 +81,15 @@ function HomeTab() {
             <div className={cl("hero")}>
                 <img src={FOLDCORD_LOGO} className={cl("hero-logo")} alt="" />
                 <div className={cl("hero-text")}>
-                    <div className={cl("hero-title")}>Foldcord</div>
+                    <div className={cl("hero-title")}>Lolcord</div>
                     <div className={cl("hero-sub")}>{enabledCount} of {userFacing.length} plugins on</div>
                 </div>
             </div>
 
             <div className={cl("label")}>Addons</div>
             <div className={cl("tiles")}>
-                <AddonTile title="Plugins" count={userFacing.length} sub={enabledCount + " enabled"} onClick={openAddons} />
-                <AddonTile title="Themes" count={enabledThemes.length + themeLinks.length} sub="in use" onClick={openAddons} />
+                <AddonTile title="Plugins" count={userFacing.length} sub={enabledCount + " enabled"} onClick={openAddons} icon={cloudCordIcon(cloudCordPlugins)} />
+                <AddonTile title="Themes" count={enabledThemes.length + themeLinks.length} sub="in use" onClick={openAddons} icon={cloudCordIcon(cloudCordThemes)} />
             </div>
 
             <div className={cl("label")}>Quick actions</div>
@@ -109,7 +118,7 @@ function HomeTab() {
                 })}
             </div>
 
-            <p className={cl("license")}>© 2026 Foldcord. Other parts are under their own licenses.</p>
+            <p className={cl("license")}>Lolcord is an independent Discord client mod. Third-party components retain their own licenses.</p>
         </SettingsTab>
     );
 }
@@ -144,13 +153,13 @@ function TabbedPage({ tabs }: { tabs: SubTab[]; }) {
     );
 }
 
-// Two sidebar entries: Foldcord (home and settings) and Addons (plugins and themes).
+// Two sidebar entries: Lolcord (home and settings) and Addons (plugins and themes).
 const FoldcordPage = () => <TabbedPage tabs={[
     ["Home", HomeTab, HomeIcon],
     ["Settings", VencordTab, MainSettingsIcon],
     ["Updater", UpdaterTab, UpdaterIcon],
     ["Changelog", ChangelogTab, LogIcon],
-    ["Backup", BackupAndRestoreTab, BackupRestoreIcon],
+    ["Backup", BackupAndRestoreTab, CloudCordSyncIcon],
     ["Patch Helper", PatchHelperTab, PatchHelperIcon],
 ]} />;
 
@@ -160,4 +169,4 @@ const AddonsPage = () => <TabbedPage tabs={[
 ]} />;
 
 export const AddonsTab = wrapTab(AddonsPage, "Addons");
-export default wrapTab(FoldcordPage, "Foldcord");
+export default wrapTab(FoldcordPage, "Lolcord");
