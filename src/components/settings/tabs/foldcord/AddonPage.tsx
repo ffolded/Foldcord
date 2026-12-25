@@ -375,6 +375,13 @@ export function ThemesPage() {
         setStoreAttempt(attempt => attempt + 1);
     };
 
+    const clearFilters = () => {
+        setQuery("");
+        setCategory("all");
+        setStatus("all");
+        setSort("name");
+    };
+
     return (
         <SettingsTab>
             <AddonHeader title="Themes" count={count} query={query} setQuery={setQuery} />
@@ -428,7 +435,7 @@ export function ThemesPage() {
                         ? (
                             <div className={cl("empty")}>
                                 {q || status !== "all"
-                                    ? <>No installed themes match your filters.</>
+                                    ? <>No installed themes match your filters. <button className={cl("install")} onClick={clearFilters}>Clear filters</button></>
                                     : <>No themes yet. Open <b>Browse</b> to install one, or put <code>.theme.css</code> files in your themes folder.</>}
                             </div>
                         )
@@ -458,7 +465,7 @@ export function ThemesPage() {
                 : !store
                     ? <div className={cl("empty")}>Loading themes…</div>
                     : browse.length === 0
-                        ? <div className={cl("empty")}>No themes match your filters.</div>
+                        ? <div className={cl("empty")}>No themes match your filters. {(q || category !== "all") && <button className={cl("install")} onClick={clearFilters}>Clear filters</button>}</div>
                         : (
                             <div className={cl("store", { "store-list": !grid })}>
                             {visibleBrowse.map(t => {
