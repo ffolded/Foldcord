@@ -562,7 +562,7 @@ namespace Foldcord.Installer
                 try
                 {
                     System.Threading.Thread.Sleep(350);
-                    // Every Discord build loads the same foldcord.asar, so close them all before
+                    // Every Discord build loads the same legacy foldcord.asar, so close them all before
                     // touching it; a running one keeps the file locked.
                     step(0.15, "Closing Discord…");
                     foreach (var b in builds) Core.KillDiscord(b);
