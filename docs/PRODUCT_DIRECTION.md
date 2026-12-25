@@ -16,7 +16,7 @@ The public CloudCord experience makes several product areas easy to discover: do
 
 The desktop client also separates major settings areas and gives add-ons consistent descriptions and enable controls. Its profile editor groups related controls and provides a preview alongside the editor.
 
-Lolcord can independently use these general product patterns. This project must not copy CloudCord's proprietary branding, artwork, site copy, or CloudCord-only implementation details. Existing third-party code already present in this repository must retain its applicable license and copyright notices.
+Lolcord can independently use these general product patterns. CloudCord-owned assets may be reused where the owner has explicitly authorized it; preserve source attribution and all third-party license and copyright notices. Do not copy CloudCord site copy or private implementation details.
 
 ## Lolcord workstreams
 
