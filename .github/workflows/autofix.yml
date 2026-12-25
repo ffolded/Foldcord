@@ -25,4 +25,14 @@ jobs:
             - name: Run stylelint fix
               run: pnpm lint-styles:fix
 
-            - uses: autofix-ci/action@v1
+            - name: Commit formatting fixes
+              run: |
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git add -u
+                  if git diff --cached --quiet; then
+                      echo "No formatting changes to commit."
+                  else
+                      git commit -m "style: apply automated lint fixes"
+                      git push
+                  fi
