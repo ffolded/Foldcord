@@ -1108,6 +1108,7 @@
 .cp-cos-state { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--background-tertiary, rgb(0 0 0 / 20%)); color: var(--text-muted, #b5bac1); font-size: 13px; }
 .cp-cos-error { color: var(--text-normal, #f2f3f5); border: 1px solid rgb(242 63 67 / 40%); }
 .cp-cos-spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgb(255 255 255 / 15%); border-top-color: var(--brand-experiment, #5865f2); animation: cp-cos-spin 0.8s linear infinite; }
+
 @keyframes cp-cos-spin { to { transform: rotate(360deg); } }
 
 .cp-cos-current { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 10px; border-radius: 10px; background: var(--background-tertiary, rgb(0 0 0 / 20%)); }
@@ -1146,6 +1147,7 @@
 .cp-content .cp-field > .cp-section-label + * { margin-top: 0; }
 .cp-content .cp-decoration-grid { margin-bottom: 0; }
 .cp-content .cp-color-row { flex-wrap: wrap; }
+
 @media (prefers-reduced-motion: reduce) { .cp-cos-spinner { animation-duration: 3s; } .cp-cos-card { transition: none; } }
 .cp-cos-segment.cp-cos-on, .cp-cos-card.cp-cos-on { border-color: var(--brand-experiment, #5865f2); background: rgb(88 101 242 / 16%); }
 .cp-cos-label > span.cp-cos-muted { display: inline; }
