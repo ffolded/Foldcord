@@ -31,7 +31,7 @@ Lolcord can independently use these general product patterns. This project must 
 - Improve the live preview, field validation, image feedback, and responsive layout.
 - Add dependable local presets and explicit import/export.
 - Keep local data local by default and explain exactly what export or sharing actions do.
-- Do not depend on CloudCord-hosted endpoints without written permission.
+- Do not depend on CloudCord-hosted endpoints unless the service owner has explicitly authorized the integration and its data handling has been reviewed.
 - Do not represent cosmetic previews as real Discord subscriptions, official badges, or account privileges.
 
 ### 3. Add-ons
