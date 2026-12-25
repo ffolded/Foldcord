@@ -2018,7 +2018,7 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
         </ModalContent>
 
         <div className="cpx-notice" role="note">
-            <strong>Cosmetic preview only.</strong> These edits change how profiles appear in compatible clients; they do not update your Discord account or grant real Nitro, subscriptions, or official badges. <strong>Save on this device</strong> stays local. <strong>Save everywhere</strong> uploads your profile customization and images to getcloudcord.com so compatible clients can load the shared profile.
+            <strong>Cosmetic preview only.</strong> These edits change how profiles appear in compatible clients; they do not update your Discord account or grant real Nitro, subscriptions, or official badges. <strong>Save on this device</strong> stays local. <strong>Save everywhere</strong> uploads your profile customization and images to getcloudcord.com so compatible clients can load the shared profile. If you save for a different signed-in account, the profile stays on this device until you switch to that account.
         </div>
 
         <ModalFooter className="cpx-footer">
@@ -2031,7 +2031,7 @@ function CustomProfileModal({ rootProps }: { rootProps: any; }) {
             <div className="cpx-footer-right">
                 <button type="button" className="cpx-btn cpx-btn-ghost" onClick={rootProps.onClose}>Cancel</button>
                 <button type="button" className="cpx-btn" onClick={() => void save(false)} disabled={saving} title="Stores this profile on this device only. Nothing is uploaded.">Save on this device</button>
-                <button type="button" className="cpx-btn cpx-btn-primary" title="Uploads your profile customization and images to getcloudcord.com for compatible clients to load." onClick={() => void save(true)} disabled={saving}><SaveIcon /><span>{saving ? "Syncing…" : "Save everywhere"}</span></button>
+                <button type="button" className="cpx-btn cpx-btn-primary" title={selectedAccountId !== myId ? "Saves for the selected account on this device; cloud sharing starts when you switch to it." : "Uploads your profile customization and images to getcloudcord.com for compatible clients to load."} onClick={() => void save(true)} disabled={saving}><SaveIcon /><span>{saving ? "Saving…" : selectedAccountId !== myId ? "Save for this account" : "Save everywhere"}</span></button>
             </div>
         </ModalFooter>
     </ModalRoot>);
