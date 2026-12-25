@@ -6,10 +6,12 @@
 /* Sub-tab selector: segmented control */
 .fc-seg { position: sticky; top: 0; z-index: 2; display: flex; gap: 2px; padding: 4px; margin-bottom: 22px; border-radius: 12px; overflow-x: auto; scrollbar-width: none;
     background: var(--background-base-lowest, var(--background-tertiary)); border: 1px solid var(--border-subtle, transparent); box-shadow: 0 4px 14px rgb(0 0 0 / 18%); }
+
 .fc-seg-item { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 12px; border-radius: 8px;
     background: none; color: var(--text-muted); font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: color .15s, background .15s; }
 .fc-seg-item:hover { color: var(--text-default, var(--text-normal)); background: var(--background-modifier-hover); }
 .fc-seg-icon { flex: none; opacity: .8; }
+
 .fc-seg-active, .fc-seg-active:hover { color: var(--text-strong, var(--header-primary)); background: var(--background-base-lower, var(--background-secondary));
     box-shadow: 0 1px 2px rgb(0 0 0 / 25%), inset 0 -2px 0 var(--fc-accent); }
 .fc-seg-active .fc-seg-icon { color: var(--fc-accent); opacity: 1; }
@@ -18,6 +20,7 @@
 
 /* Quick actions */
 .fc-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 28px; }
+
 .fc-action { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; border-radius: 10px; cursor: pointer;
     background: var(--background-base-lower, var(--background-secondary)); color: var(--text-default, var(--text-normal)); font-size: 14px; font-weight: 600; transition: background .15s, color .15s; }
 .fc-action:hover { background: var(--fc-accent-soft); color: var(--text-strong, var(--header-primary)); }
@@ -35,6 +38,7 @@
 
 /* Addon tiles */
 .fc-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 28px; }
+
 .fc-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 16px; border-radius: 12px; text-align: left; cursor: pointer;
     background: var(--background-base-lower, var(--background-secondary)); border: 1px solid var(--border-subtle, transparent); transition: border-color .15s, transform .15s; }
 .fc-tile:hover { border-color: var(--fc-accent); transform: translateY(-1px); }
@@ -44,6 +48,7 @@
 
 /* Featured plugins */
 .fc-featured { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
 .fc-feat { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; text-align: left; cursor: pointer;
     background: var(--background-base-lower, var(--background-secondary)); transition: background .15s; }
 .fc-feat:hover { background: var(--fc-accent-soft); }
@@ -70,7 +75,7 @@
 .fc-card-body { padding: 12px 16px; color: var(--text-default, var(--text-normal)); font-size: 14px; }
 .fc-card-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 8px 16px; border-top: 1px solid var(--border-subtle, var(--background-modifier-accent)); }
 
-@media (max-width: 640px) {
+@media (width <= 640px) {
     .fc-actions { grid-template-columns: 1fr; }
     .fc-seg-item span { display: none; }
     .fc-tiles { grid-template-columns: 1fr; }
@@ -81,6 +86,7 @@
 .fc-addons-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .fc-addons-title { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; color: var(--text-strong, var(--header-primary)); }
 .fc-addons-count { padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; color: #17191d; background: var(--fc-accent); }
+
 .fc-addons-search { display: flex; align-items: center; gap: 6px; width: 220px; padding: 6px 10px; border-radius: 6px; color: var(--interactive-normal, var(--text-muted));
     background: var(--background-base-lowest, var(--background-tertiary)); }
 .fc-addons-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text-default, var(--text-normal)); font-size: 13px; }
@@ -106,6 +112,7 @@
 .fc-addons-remove { padding: 4px 10px; border-radius: 4px; background: none; color: var(--text-feedback-critical, #f23f43); font-size: 13px; font-weight: 600; cursor: pointer; }
 .fc-addons-remove:hover { background: rgb(242 63 67 / 12%); }
 .fc-addons-store { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
 .fc-addons-store-card { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-sm, 8px); border: 1px solid var(--border-subtle);
     background: var(--background-mod-subtle, var(--background-base-lower)); transition: border-color .15s, transform .15s; }
 .fc-addons-store-card:hover { border-color: var(--fc-accent); transform: translateY(-1px); }
@@ -125,4 +132,5 @@
 .fc-addons-store-list .fc-addons-thumb { width: 200px; flex: none; }
 .fc-addons-more { display: block; width: 100%; padding: 10px 14px; border: 1px solid var(--border-subtle); border-radius: 8px; margin: 14px 0; background: var(--background-base-lowest, var(--background-tertiary)); color: var(--text-default, var(--text-normal)); font-size: 13px; font-weight: 600; cursor: pointer; }
 .fc-addons-more:hover { background: var(--background-modifier-hover); }
-@media (max-width: 720px) { .fc-addons-header { align-items: stretch; flex-direction: column; } .fc-addons-search { width: auto; } .fc-addons-advanced { flex-wrap: wrap; gap: 8px; } .fc-addons-grid { grid-template-columns: 1fr; } .fc-addons-store-list .fc-addons-thumb { width: 120px; } }
+
+@media (width <= 720px) { .fc-addons-header { align-items: stretch; flex-direction: column; } .fc-addons-search { width: auto; } .fc-addons-advanced { flex-wrap: wrap; gap: 8px; } .fc-addons-grid { grid-template-columns: 1fr; } .fc-addons-store-list .fc-addons-thumb { width: 120px; } }
