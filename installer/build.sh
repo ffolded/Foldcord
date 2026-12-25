@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds installer/out/FoldcordInstaller.exe with the C# compiler that ships with
+# Builds installer/out/LolcordInstaller.exe with the C# compiler that ships with
 # Windows (.NET Framework 4.8). Runs a standalone build first, so Foldcord uses the
 # GitHub Releases updater instead of git, and embeds dist/desktop.asar.
 set -euo pipefail
@@ -20,7 +20,7 @@ for f in ../dist/desktop/*; do case "$f" in *.map) ;; *) cp "$f" "$OUT/lean/" ;;
 rm -rf "$OUT/lean"
 [ -f "$ASAR" ] || { echo "missing $ASAR" >&2; exit 1; }
 
-"$FW/csc.exe" -nologo -target:winexe -optimize+ -out:"$OUT/FoldcordInstaller.exe" \
+"$FW/csc.exe" -nologo -target:winexe -optimize+ -out:"$OUT/LolcordInstaller.exe" \
     -win32icon:icon.ico \
     -r:"$FW/WPF/PresentationCore.dll" -r:"$FW/WPF/PresentationFramework.dll" -r:"$FW/WPF/WindowsBase.dll" \
     -r:"$FW/System.Xaml.dll" -r:System.dll -r:System.Core.dll \
@@ -30,4 +30,4 @@ rm -rf "$OUT/lean"
 
 # The same asar, named desktop.asar, goes on a GitHub release for the in-app updater.
 cp "$ASAR" "$OUT/desktop.asar"
-ls -la "$OUT/FoldcordInstaller.exe" "$OUT/desktop.asar"
+ls -la "$OUT/LolcordInstaller.exe" "$OUT/desktop.asar"
