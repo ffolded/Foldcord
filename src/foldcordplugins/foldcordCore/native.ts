@@ -1,5 +1,5 @@
 /*
- * Foldcord
+ * Lolcord
  * Copyright (c) 2026 xohus and CloudCord
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
